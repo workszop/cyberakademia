@@ -101,7 +101,7 @@ export const DEFENSE_LAYERS = [
     name: 'Zarządzanie podatnościami / patching',
     category: 'hardening',
     description: 'Systematyczne wyszukiwanie i usuwanie podatności, zanim wykorzystają je atakujący.',
-    detail: 'Większość skutecznych ataków wykorzystuje znane podatności, na które jest już patch: atakujący liczą na to, że organizacje nie aktualizują oprogramowania na czas. Cykl: skanowanie (co jest podatne?) → priorytetyzacja (CVSS + ekspozycja) → patch w terminie (krytyczne: 24-72h, wysokie: 7 dni, średnie: 30 dni) → weryfikacja. Zarządzanie podatnościami zmniejsza powierzchnię ataku systematycznie i mierzalnie.',
+    detail: 'Większość skutecznych ataków wykorzystuje znane podatności, na które jest już patch: atakujący liczą na to, że organizacje nie aktualizują oprogramowania na czas. Cykl: skanowanie (co jest podatne?) → priorytetyzacja (CVSS + ekspozycja) → patch w terminie (krytyczne: 24-72 h, wysokie: 7 dni, średnie: 30 dni) → weryfikacja. Zarządzanie podatnościami zmniejsza powierzchnię ataku systematycznie i mierzalnie.',
     blocks: ['atak na łańcuch dostaw', 'ransomware', 'APT', 'ataki z zewnątrz'],
     doesNotBlock: ['Podatności zero-day (jeszcze nieznanych), błędów konfiguracji, które nie wynikają z podatności']
   },
@@ -370,12 +370,12 @@ export const DATA_PROTECTION = [
       { rule: '1 kopia poza siedzibą', explanation: 'Kopia w innej lokalizacji ogranicza skutki np. pożaru lub zalania siedziby. Poza siedzibą nie znaczy offline ani niezmienialna.' },
     ],
     extensions: [
-      { name: '3-2-1-1-0', description: 'Oprócz kopii poza siedzibą: 1 kopia offline, odizolowana lub niezmienialna oraz 0 błędów w zweryfikowanym odtwarzaniu. Ochrona wymaga właściwej konfiguracji i rozdzielenia uprawnień.' },
+      { name: '3-2-1-1-0', description: 'Oprócz kopii poza siedzibą: 1 kopia offline, odizolowana lub niezmienialna oraz 0 błędów w zweryfikowanym odtwarzaniu.', caveat: 'Ochrona wymaga właściwej konfiguracji i rozdzielenia uprawnień.' },
       { name: 'Testowanie odtwarzania', description: 'Bez testu nie wiadomo, czy kopia pozwala przywrócić usługę. Ustal częstotliwość według ryzyka i zmian systemu; test co kwartał to przykład harmonogramu, nie uniwersalny wymóg prawny.' },
     ],
     rtoRpo: {
-      rto: 'RTO (Recovery Time Objective) – jak długo system może być niedostępny? Wyznacza wymagania dla architektury i procedur odtwarzania.',
-      rpo: 'RPO (Recovery Point Objective) – ile danych możemy stracić (do którego momentu cofamy się przy odtwarzaniu)? Definiuje, jak często robić backup.'
+      rto: { full: 'Recovery Time Objective', text: 'Jak długo system może być niedostępny? Wyznacza wymagania dla architektury i procedur odtwarzania.' },
+      rpo: { full: 'Recovery Point Objective', text: 'Ile danych możemy stracić (do którego momentu cofamy się przy odtwarzaniu)? Definiuje, jak często robić backup.' }
     }
   },
   {

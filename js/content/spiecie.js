@@ -25,7 +25,7 @@ export const CONNECTIONS = [
     regulatory: 'Zgłaszaj poważne incydenty w terminie (NIS2/KSC: 24 h / 72 h / miesiąc; DORA: 4 h / 72 h / miesiąc)',
     organizational: 'Udokumentowany proces Incident Response, playbooki IR, przypisane role, kontakty CSIRT/KNF',
     technology: 'SOAR (automatyzacja reagowania), system ticketowy (dokumentacja), alerty SIEM, komunikacja',
-    example: 'Bez procesu IR i jasnych ról firma nie zdąży zgłosić incydentu w 24h. Narzędzia mogą działać bez zarzutu, a i tak nikt nie będzie wiedział, co robić.',
+    example: 'Bez procesu IR i jasnych ról firma nie zdąży zgłosić incydentu w 24 h. Narzędzia mogą działać bez zarzutu, a i tak nikt nie będzie wiedział, co robić.',
     regulatoryDetail: 'NIS2/KSC: wczesne ostrzeżenie w 24 h, zgłoszenie incydentu w 72 h, sprawozdanie końcowe w ciągu miesiąca od zgłoszenia (do CSIRT). DORA: wstępne powiadomienie w 4 h od uznania incydentu za poważny (najpóźniej 24 h od jego wykrycia), sprawozdanie śródokresowe w 72 h, sprawozdanie końcowe w ciągu miesiąca (do KNF).',
     wrongApproach: 'SOAR bez playbooka IR to jak samochód bez kierowcy. SOAR wykonuje kroki z playbooka, więc playbook musi powstać wcześniej.'
   },
@@ -47,7 +47,7 @@ export const CONNECTIONS = [
     technology: 'Backup 3-2-1 (1 kopia poza siedzibą) z osobnym zabezpieczeniem offline lub immutable, infrastruktura redundantna (HA/DR), system backupu chmurowego',
     example: 'Szpital bez działającego DRP po ataku ransomware: systemy niedostępne przez tydzień, bo backup był, ale nikt go nigdy nie przetestował. Odtworzenie trwało 4x dłużej, niż planowano.',
     regulatoryDetail: 'NIS2/KSC: BCP/DRP jako obowiązkowy element SZBI. DORA: plany ciągłości działania ICT w ramach zarządzania ryzykiem ICT, testowanie planów odtwarzania.',
-    wrongApproach: 'Backup bez DRP i testów odtwarzania to fałszywe poczucie bezpieczeństwa. „Backup mamy” ≠ „możemy odtworzyć w 4h”.'
+    wrongApproach: 'Backup bez DRP i testów odtwarzania to fałszywe poczucie bezpieczeństwa. „Backup mamy” ≠ „możemy odtworzyć w 4 h”.'
   },
   {
     id: 'c5',

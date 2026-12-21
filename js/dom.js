@@ -3,6 +3,8 @@
 // Tiny DOM helpers - no framework
 // ============================================================
 
+import { bindOrphans } from './text.js';
+
 /**
  * Creates a DOM element with properties and children.
  * @param {string} tag - HTML tag name
@@ -36,12 +38,6 @@ export function el(tag, props = {}, ...children) {
     // className alias
     if (key === 'class') {
       node.className = val;
-      continue;
-    }
-
-    // innerHTML (escape hatch - use sparingly)
-    if (key === 'html') {
-      node.innerHTML = val;
       continue;
     }
 
@@ -82,6 +78,6 @@ function appendChildren(node, children) {
     if (child === null || child === undefined) continue;
     if (Array.isArray(child)) appendChildren(node, child);
     else if (child instanceof Node) node.appendChild(child);
-    else if (typeof child === 'string' || typeof child === 'number') node.appendChild(document.createTextNode(String(child)));
+    else if (typeof child === 'string' || typeof child === 'number') node.appendChild(document.createTextNode(typeof child === 'string' ? bindOrphans(child) : String(child)));
   }
 }

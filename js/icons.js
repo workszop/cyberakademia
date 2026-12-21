@@ -1,5 +1,5 @@
 // icons.js - Lucide icon factory for CyberAkademia
-// Lucide loaded via CDN as window.lucide (UMD build)
+// Icons bundled below (copied from Lucide), no runtime CDN dependency
 // Usage: icon('shield', 20) → SVG element with stroke style
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -19,7 +19,7 @@ export function icon(name, size = 18) {
   svg.style.verticalAlign = 'middle';
   svg.style.flexShrink = '0';
 
-  (iconNodes(name) || []).forEach(([tag, attrs]) => {
+  (ICONS[name] || []).forEach(([tag, attrs]) => {
     const child = document.createElementNS(SVG_NS, tag);
     Object.entries(attrs || {}).forEach(([k, v]) => child.setAttribute(k, v));
     svg.appendChild(child);
@@ -27,21 +27,10 @@ export function icon(name, size = 18) {
   return svg;
 }
 
-/** Child nodes [[tag, attrs], …] from Lucide, or the bundled copy when the CDN fails. */
-function iconNodes(name) {
-  const def = window.lucide?.[toPascalCase(name)];
-  // Lucide UMD exports either ['svg', attrs, children] or the bare children array
-  if (Array.isArray(def)) return def[0] === 'svg' ? def[2] : def;
-  return FALLBACK_ICONS[name];
-}
-
-function toPascalCase(str) {
-  return str.split('-').map(s => s.charAt(0).toUpperCase() + s.slice(1)).join('');
-}
-
-// Every icon the app uses (incl. module icons in course.js), copied from lucide@0.468.0 (same version as index.html),
-// so the UI keeps its icons when the CDN is blocked or offline
-const FALLBACK_ICONS = {
+// Every icon the app uses (incl. module icons in course.js), copied from lucide@0.468.0,
+// so the app has no third-party script at runtime
+const ICONS = {
+  'arrow-up-right': [['path',{d:'M7 7h10v10'}],['path',{d:'M7 17 17 7'}]],
   'alert-triangle': [['path',{d:'m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3'}],['path',{d:'M12 9v4'}],['path',{d:'M12 17h.01'}]],
   'arrow-down': [['path',{d:'M12 5v14'}],['path',{d:'m19 12-7 7-7-7'}]],
   'arrow-right': [['path',{d:'M5 12h14'}],['path',{d:'m12 5 7 7-7 7'}]],

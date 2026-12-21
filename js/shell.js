@@ -33,6 +33,7 @@ const shell = {
   helpOpen: false,
   menuTrigger: null,
   helpTrigger: null,
+  leaveGuard: null,    // page hook: returns false to stay (unsaved worksheet)
 };
 
 // ─── DOM refs ─────────────────────────────────────────────
@@ -81,16 +82,26 @@ function nextSectionHref() {
   return next ? `${next.module.route}?s=${next.section.id}` : '#/slownik';
 }
 
+/** Asks the current page whether it may be left (e.g. a worksheet with typed notes). */
+function mayLeave() {
+  return !shell.leaveGuard || shell.leaveGuard();
+}
+
+/** Lets the current page veto leaving it; cleared on every route change. */
+export function setLeaveGuard(fn) {
+  shell.leaveGuard = fn;
+}
+
 /**
- * Follows an in-app link. Within the current page it scrolls right away (with a
- * normal history entry) instead of waiting for hashchange, which an unchanged
- * hash never fires.
+ * Follows an in-app link. A changed hash goes through the router (hashchange),
+ * so Back/Forward replay it the same way; an unchanged hash fires no hashchange,
+ * so the section is scrolled to directly.
  */
 function navigate(href) {
   const target = parseHash(href);
-  if (target.route !== shell.route) { location.hash = href; return; }
-  if (href !== location.hash) history.pushState(null, '', href);
-  onSectionParam(target.params);
+  if (target.route !== shell.route && !mayLeave()) return;
+  if (href !== location.hash) location.hash = href;
+  else onSectionParam(target.params);
 }
 
 function statusEl(mod) {
@@ -190,10 +201,10 @@ function renderTopbar() {
   const group = mod ? getGroupOf(mod.id) : null;
   const crumbs = el('nav', { class: 'crumbs', 'aria-label': 'Okruszki' },
     el('a', { href: '#/' }, 'CyberAkademia'),
-    el('span', { class: 'crumb-separator' }, icon('chevron-right', 14)),
+    el('span', { class: 'crumb-separator', 'aria-hidden': 'true' }, icon('chevron-right', 14)),
     mod
-      ? [el('span', { class: 'hide-m' }, group.title), el('span', { class: 'hide-m' }, icon('chevron-right', 14)), el('b', {}, mod.title)]
-      : el('b', {}, 'Mapa kursu'),
+      ? [el('span', { class: 'hide-m' }, group.title), el('span', { class: 'hide-m', 'aria-hidden': 'true' }, icon('chevron-right', 14)), el('b', { 'aria-current': 'page' }, mod.title)]
+      : el('b', { 'aria-current': 'page' }, 'Mapa kursu'),
   );
   const layer = mod ? LAYERS[mod.layer] : null;
   refs.topbar.replaceChildren(...[
@@ -337,8 +348,9 @@ function observeSections() {
   }, { rootMargin: '-20% 0px -55% 0px' });
   sections.forEach(s => spy.observe(s));
 
-  // A section counts as read when its end passes the middle of the viewport. The top
-  // band is excluded: after a jump, the previous section's end sits just above the target.
+  // A section counts as read when its end enters the band from 15% to 92% of the
+  // viewport height. The top band is excluded: after a jump, the previous section's
+  // end sits just above the target. Jumps pause reading until the scroll ends.
   const reader = new IntersectionObserver(entries => {
     if (shell.readingPaused) return;
     entries.forEach(e => {
@@ -429,7 +441,7 @@ function renderHelp() {
       row(['K'], 'poprzednia sekcja'),
       row(['N'], 'następny krok w kursie'),
       row(['M'], 'menu modułów'),
-      row(['←', '→'], 'oś czasu: poprzednie / następne zdarzenie'),
+      row(['←', '→'], 'oś czasu (po zaznaczeniu daty): poprzednie / następne zdarzenie'),
       row(['?'], 'ta pomoc'),
       row(['Esc'], 'zamknij'),
     ),
@@ -468,10 +480,15 @@ function bindListeners() {
       e.preventDefault();
       const sec = scrollToSection(tocLink.dataset.toc);
       if (sec) setActive(sec);
-    } else if (link && !e.defaultPrevented && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)
-      && parseHash(link.getAttribute('href')).route === shell.route) {
-      e.preventDefault();
-      navigate(link.getAttribute('href'));
+    } else if (link && !e.defaultPrevented && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) {
+      const sameRoute = parseHash(link.getAttribute('href')).route === shell.route;
+      if (sameRoute) {
+        e.preventDefault();
+        navigate(link.getAttribute('href'));
+      } else if (!mayLeave()) {
+        e.preventDefault();
+        return;
+      }
     }
     // Close the mobile menu after choosing a module
     if (e.target.closest('.sidebar a')) setMenu(false);
@@ -485,6 +502,9 @@ function bindListeners() {
       if (e.key === 'Escape') {
         e.preventDefault();
         if (shell.helpOpen) setHelp(false); else setMenu(false);
+      } else if ((e.key === 'm' || e.key === 'M') && !shell.helpOpen && !(e.metaKey || e.ctrlKey || e.altKey)) {
+        e.preventDefault();
+        setMenu(false);
       } else if (e.key === 'Tab') {
         const targets = focusableIn(modal);
         const first = targets[0];
@@ -547,6 +567,7 @@ export function initShell() {
 /** Called by the router after a page has been rendered into #app. */
 export function onRoute({ route, params, module }) {
   setHelp(false);
+  shell.leaveGuard = null;
   // The focused element (a link in the old page or the topbar) is gone after a page change
   const focusLost = shell.hasRouted && (!document.activeElement || document.activeElement === document.body);
   shell.hasRouted = true;

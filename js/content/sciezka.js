@@ -56,7 +56,7 @@ export const STEPS = [
     n: 4,
     name: 'Wdróż SZBI i podstawowe kontrole techniczne',
     description: 'System Zarządzania Bezpieczeństwem Informacji + podstawowe „cyber hygiene”: MFA, backup, EDR, patching.',
-    detail: 'Wdrożenie SZBI to największy krok i wymaga czasu oraz zasobów. Zacznij od „cyber hygiene”, która daje efekt od razu: (1) MFA wszędzie, szczególnie na kontach administratorów, w poczcie, VPN i aplikacjach biznesowych. (2) Backup 3-2-1 z testami odtwarzania. (3) EDR zamiast antywirusa na wszystkich stacjach i serwerach. (4) Zarządzanie podatnościami: regularny patching z SLA (krytyczne: 24-72h). (5) Segmentacja sieci: co najmniej podział na sieć użytkowników, serwery i sieć zarządzania. (6) Polityki: hasła, BYOD, praca zdalna, klasyfikacja danych. Równolegle: dokumentacja SZBI wg ISO 27001 (polityki, procedury, rejestry ryzyk, aktywa).',
+    detail: 'Wdrożenie SZBI to największy krok i wymaga czasu oraz zasobów. Zacznij od „cyber hygiene”, która daje efekt od razu: (1) MFA wszędzie, szczególnie na kontach administratorów, w poczcie, VPN i aplikacjach biznesowych. (2) Backup 3-2-1 z testami odtwarzania. (3) EDR zamiast antywirusa na wszystkich stacjach i serwerach. (4) Zarządzanie podatnościami: regularny patching z SLA (krytyczne: 24-72 h). (5) Segmentacja sieci: co najmniej podział na sieć użytkowników, serwery i sieć zarządzania. (6) Polityki: hasła, BYOD, praca zdalna, klasyfikacja danych. Równolegle: dokumentacja SZBI wg ISO 27001 (polityki, procedury, rejestry ryzyk, aktywa).',
     tools: ['Microsoft Defender for Endpoint / inny EDR', 'Narzędzie MFA (Microsoft Authenticator, Duo)', 'System backupu (Veeam, Azure Backup)', 'Skaner podatności (Tenable, Qualys)', 'CIS Controls IG1 jako minimalna lista kontrolna'],
     keyQuestions: [
       'Czy MFA jest włączone dla wszystkich kont administracyjnych?',
@@ -71,12 +71,12 @@ export const STEPS = [
     n: 5,
     name: 'Uruchom monitoring i reagowanie na incydenty',
     description: 'SOC lub MSSP/MDR, playbooki IR, procesy zgłaszania incydentów do CSIRT/KNF.',
-    detail: 'Bez monitoringu organizacja nie widzi ataków, a bez procesu IR nie spełni wymagań regulacyjnych (NIS2/KSC: 24 h i 72 h, DORA: 4 h). Kroki: (1) Wybór modelu SOC: własny (duże organizacje), MSSP/MDR (MŚP, szybki start), hybrydowy (przejściowo). (2) Konfiguracja SIEM (lub zapewnienie przez MSSP). (3) Wdrożenie SOAR dla automatyzacji podstawowych odpowiedzi. (4) Opracowanie playbooków IR dla minimum: ransomware, phishing/BEC, kradzież danych, atak DDoS. (5) Procedury zgłaszania incydentów do CSIRT (NIS2) lub KNF (DORA) z przypisanymi rolami i wzorami zgłoszeń. (6) Kontakt z właściwym CSIRT: warto go nawiązać przed incydentem, a nie w jego trakcie.',
+    detail: 'Bez monitoringu organizacja nie widzi ataków, a bez procesu IR nie spełni wymagań regulacyjnych (NIS2/KSC: 24 h i 72 h; DORA: 4 h od uznania incydentu za poważny, najpóźniej 24 h od wykrycia). Kroki: (1) Wybór modelu SOC: własny (duże organizacje), MSSP/MDR (MŚP, szybki start), hybrydowy (przejściowo). (2) Konfiguracja SIEM (lub zapewnienie przez MSSP). (3) Wdrożenie SOAR dla automatyzacji podstawowych odpowiedzi. (4) Opracowanie playbooków IR dla minimum: ransomware, phishing/BEC, kradzież danych, atak DDoS. (5) Procedury zgłaszania incydentów do CSIRT (NIS2) lub KNF (DORA) z przypisanymi rolami i wzorami zgłoszeń. (6) Kontakt z właściwym CSIRT: warto go nawiązać przed incydentem, a nie w jego trakcie.',
     tools: ['SIEM (Microsoft Sentinel, Splunk lub przez MSSP)', 'SOAR (opcjonalnie na początku)', 'Playbooki IR (szablony ENISA, CERT Polska)', 'Wzory zgłoszeń incydentów do CSIRT NASK/GOV', 'Retainer z firmą Incident Response (na wypadek poważnego ataku)'],
     keyQuestions: [
       'Kto monitoruje alerty bezpieczeństwa poza godzinami pracy?',
       'Ile czasu zajmie nam wykrycie ataku (MTTD)?',
-      'Czy wiemy, jak zgłosić incydent do CSIRT w 24h?',
+      'Czy wiemy, jak zgłosić incydent do CSIRT w 24 h?',
       'Czy mamy playbook dla ransomware, który mówi, co robić krok po kroku?'
     ],
     output: 'Działający monitoring 24/7 (własny lub MSSP), playbooki IR dla kluczowych scenariuszy, procedury zgłaszania incydentów z przypisanymi rolami.',

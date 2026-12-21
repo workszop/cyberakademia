@@ -37,14 +37,12 @@ export function initGlossary() {
     tip.setAttribute('aria-hidden', 'false');
     tip.classList.add('visible');
     target.setAttribute('aria-describedby', tip.id);
-    target.setAttribute('aria-expanded', 'true');
     positionTip();
   }
 
   function hideTip() {
     clearTimeout(hideTimer);
     activeTarget?.removeAttribute('aria-describedby');
-    activeTarget?.setAttribute('aria-expanded', 'false');
     tip.classList.remove('visible');
     tip.setAttribute('aria-hidden', 'true');
     tip.hidden = true;
@@ -130,7 +128,7 @@ const TERM_PATTERN = (() => {
   const escaped = Object.keys(GLOSSARY)
     .sort((a, b) => b.length - a.length)
     .map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-  return new RegExp(`(?<![\\w])(${escaped.join('|')})(?![\\w])`, 'g');
+  return new RegExp(`(?<![\\p{L}\\p{N}_])(${escaped.join('|')})(?![\\p{L}\\p{N}_])`, 'gu');
 })();
 
 // ─── Meaning in parentheses at the first occurrence ───────
@@ -138,8 +136,16 @@ const TERM_PATTERN = (() => {
 // Terms already explained on the current page
 let explained = new Set();
 
+/**
+ * Forgets the terms whose meaning was shown inside `root`, before a block
+ * (timeline, temple) replaces that part, so the new content explains them again.
+ */
+export function forgetExplained(root) {
+  root.querySelectorAll('[data-term-meaning]').forEach(n => explained.delete(n.dataset.termMeaning));
+}
+
 // Spots too tight for an inserted explanation (labels, tags, table headers)
-const NO_ROOM = 'th, label, .chip, .node, .mono, .eyebrow, .cell-tag, .cell-sub, .times, .tl-label, .tl-detail-date, .stat, .ls-cat, .pillar, .split-sub, .step-meta, .prop-sub';
+const NO_ROOM = 'th, dt, label, .chip, .node, .mono, .eyebrow, .cell-tag, .cell-sub, .times, .tl-label, .tl-detail-date, .stat, .ls-cat, .pillar, .split-sub, .step-meta, .prop-sub';
 
 // The explanation fits only before a space or punctuation, not in 'NIS2/KSC' or 'SIEM-a'
 const ROOM_AFTER = /^($|[\s.,;:!?])/;
@@ -163,7 +169,7 @@ function explain(span) {
   const before = textBefore(span);
   const after = span.nextSibling?.nodeType === Node.TEXT_NODE ? span.nextSibling.nodeValue : '';
   // The meaning is already spelled out here: 'System Zarządzania … (ISMS)', 'NGFW – zapora …'
-  if (span.parentElement.textContent.toLowerCase().includes(meaning.toLowerCase())) {
+  if (span.parentElement.textContent.replace(/\u00A0/g, ' ').toLowerCase().includes(meaning.toLowerCase())) {
     explained.add(term);
     return;
   }
@@ -244,7 +250,6 @@ export function enrichGlossaryDom(root, { newPage = false } = {}) {
       span.tabIndex = 0;
       span.setAttribute('role', 'button');
       span.setAttribute('aria-label', `Wyjaśnienie pojęcia: ${m[1]}`);
-      span.setAttribute('aria-expanded', 'false');
       frag.appendChild(span);
       last = m.index + m[1].length;
     }

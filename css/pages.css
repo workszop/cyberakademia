@@ -17,7 +17,7 @@
 .progress-strip { display: grid; gap: var(--space-2); max-width: 520px; }
 .ps-summary { font-size: var(--fs-caption); color: var(--fg-3); }
 .ps-bar { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 4px; }
-.ps-seg { height: 6px; border-radius: 3px; background: var(--bg-2); position: relative; overflow: hidden; }
+.ps-seg { height: 6px; border-radius: 3px; background: var(--border-2); position: relative; overflow: hidden; }
 .ps-seg i { position: absolute; inset: 0; width: calc(var(--p) * 1%); background: var(--lc); }
 .start-details { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); font-size: var(--fs-sm); color: var(--fg-2); }
 .start-details h2 { font-size: var(--fs-sm); color: var(--fg-1); }
@@ -122,7 +122,8 @@
   .start-details { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
   .next-panel { flex-direction: column; align-items: flex-start; }
   .start-body { display: flex; flex-direction: column; }
-  .side { display: none; }
+  .howto li.howto-keys { display: none; }
+  .side { padding: var(--space-5) var(--gutter); }
   .map { padding: var(--space-5) var(--gutter); }
   .map-head { flex-direction: column; gap: var(--space-1); }
   .stratum { grid-template-columns: minmax(0, 1fr); }

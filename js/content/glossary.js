@@ -141,7 +141,7 @@ export const GLOSSARY = {
     full: 'Network and Information Security Directive 2',
     meaning: 'dyrektywa o bezpieczeństwie sieci i systemów informacyjnych',
     short: 'Unijna dyrektywa o bezpieczeństwie sieci i systemów informacyjnych, która zastąpiła NIS z 2016 r.',
-    long: 'NIS2 (Dyrektywa 2022/2555) to unijna dyrektywa, która znacznie poszerzyła obowiązki z zakresu cyberbezpieczeństwa w porównaniu z pierwotną NIS. Objęła nowe sektory (produkcja, poczta, wodociągi), rozszerzyła kategorie podmiotów i zaostrzyła wymogi: wdrożenie SZBI, szacowanie ryzyka, zgłaszanie incydentów w 24h/72h, zarządzanie ryzykiem dostawców. Polska wdrożyła ją nowelizacją KSC, która weszła w życie 3.04.2026.'
+    long: 'NIS2 (Dyrektywa 2022/2555) to unijna dyrektywa, która znacznie poszerzyła obowiązki z zakresu cyberbezpieczeństwa w porównaniu z pierwotną NIS. Objęła nowe sektory (produkcja, poczta, wodociągi), rozszerzyła kategorie podmiotów i zaostrzyła wymogi: wdrożenie SZBI, szacowanie ryzyka, zgłaszanie incydentów (wczesne ostrzeżenie w 24 h, zgłoszenie w 72 h, sprawozdanie końcowe w ciągu miesiąca), zarządzanie ryzykiem dostawców. Polska wdrożyła ją nowelizacją KSC, która weszła w życie 3.04.2026.'
   },
   NIST: {
     full: 'National Institute of Standards and Technology',
@@ -208,6 +208,72 @@ export const GLOSSARY = {
     meaning: 'wirtualna sieć prywatna',
     short: 'Wirtualna sieć prywatna: szyfrowany tunel do bezpiecznego zdalnego dostępu.',
     long: 'VPN (Virtual Private Network) tworzy przez internet szyfrowany tunel, który umożliwia bezpieczny zdalny dostęp do zasobów organizacji. Klasyczny VPN (site-to-site lub client-to-site) zapewnia dostęp do całej sieci korporacyjnej po uwierzytelnieniu. W modelu Zero Trust zastępuje go ZTNA (Zero Trust Network Access), które daje dostęp tylko do konkretnych aplikacji, a nie do całej sieci.'
+  },
+  ICT: {
+    full: 'Information and Communication Technologies',
+    meaning: 'technologie informacyjno-komunikacyjne',
+    short: 'Technologie informacyjno-komunikacyjne: systemy, sieci, oprogramowanie i usługi IT.',
+    long: 'ICT (Information and Communication Technologies) to wszystkie technologie służące do przetwarzania i przesyłania informacji: sprzęt, oprogramowanie, sieci, usługi chmurowe i telekomunikacyjne. DORA używa pojęcia „ryzyko ICT” i nakłada na podmioty finansowe obowiązki zarządzania nim, w tym ryzykiem związanym z zewnętrznymi dostawcami usług ICT.'
+  },
+  SZBI: {
+    full: 'System Zarządzania Bezpieczeństwem Informacji',
+    meaning: 'system zarządzania bezpieczeństwem informacji',
+    short: 'System zarządzania bezpieczeństwem informacji: polski odpowiednik ISMS.',
+    long: 'SZBI to uporządkowany zestaw polityk, procedur, ról i środków, dzięki któremu organizacja szacuje ryzyko i zarządza bezpieczeństwem informacji w sposób ciągły. To polski odpowiednik angielskiego ISMS; wymagania dla takiego systemu opisuje norma ISO/IEC 27001. Ustawa o KSC wymaga wdrożenia SZBI od podmiotów kluczowych i ważnych.'
+  },
+  KNF: {
+    full: 'Komisja Nadzoru Finansowego',
+    meaning: 'Komisja Nadzoru Finansowego',
+    short: 'Polski nadzorca rynku finansowego, właściwy organ dla DORA w Polsce.',
+    long: 'KNF (Komisja Nadzoru Finansowego) nadzoruje w Polsce banki, ubezpieczycieli, rynek kapitałowy i inne instytucje finansowe. W zakresie DORA jest właściwym organem: przyjmuje zgłoszenia poważnych incydentów związanych z ICT od nadzorowanych podmiotów finansowych i sprawdza, czy spełniają one wymagania rozporządzenia.'
+  },
+  UODO: {
+    full: 'Urząd Ochrony Danych Osobowych',
+    meaning: 'Urząd Ochrony Danych Osobowych',
+    short: 'Polski organ nadzorczy w sprawach ochrony danych osobowych (RODO).',
+    long: 'UODO (Urząd Ochrony Danych Osobowych) to polski organ nadzorczy w rozumieniu RODO, kierowany przez Prezesa UODO. Przyjmuje zgłoszenia naruszeń ochrony danych osobowych (art. 33 RODO), rozpatruje skargi, prowadzi kontrole i nakłada administracyjne kary pieniężne.'
+  },
+  DPIA: {
+    full: 'Data Protection Impact Assessment',
+    meaning: 'ocena skutków dla ochrony danych',
+    short: 'Ocena skutków dla ochrony danych: analiza ryzyka przed przetwarzaniem wysokiego ryzyka (RODO).',
+    long: 'DPIA (Data Protection Impact Assessment) to ocena skutków planowanych operacji przetwarzania dla ochrony danych osobowych. Art. 35 RODO wymaga jej przed rozpoczęciem przetwarzania, które może powodować wysokie ryzyko naruszenia praw lub wolności osób fizycznych, np. przy monitorowaniu na dużą skalę lub przetwarzaniu danych szczególnych kategorii.'
+  },
+  SLA: {
+    full: 'Service Level Agreement',
+    meaning: 'umowa o poziomie usług',
+    short: 'Umowa o poziomie usług: mierzalne zobowiązania dostawcy, np. czas reakcji.',
+    long: 'SLA (Service Level Agreement) określa mierzalne parametry usługi, do których zobowiązuje się dostawca lub zespół wewnętrzny: dostępność, czas reakcji, czas usunięcia awarii, konsekwencje niedotrzymania. W bezpieczeństwie SLA dotyczy np. czasu reakcji MSSP na alert albo terminu wdrożenia poprawek dla podatności krytycznych.'
+  },
+  ZTNA: {
+    full: 'Zero Trust Network Access',
+    meaning: 'dostęp sieciowy w modelu Zero Trust',
+    short: 'Dostęp do konkretnych aplikacji po weryfikacji tożsamości i urządzenia, zamiast dostępu do całej sieci.',
+    long: 'ZTNA (Zero Trust Network Access) udostępnia użytkownikowi tylko te aplikacje, do których ma uprawnienia, i dopiero po sprawdzeniu tożsamości, stanu urządzenia i kontekstu połączenia. W odróżnieniu od klasycznego VPN nie wpuszcza do całej sieci, co ogranicza przemieszczanie się atakującego po przejęciu konta.'
+  },
+  RPO: {
+    full: 'Recovery Point Objective',
+    meaning: 'dopuszczalna utrata danych',
+    short: 'Docelowy punkt odtworzenia: ile danych (z jakiego okresu) organizacja może stracić.',
+    long: 'RPO (Recovery Point Objective) określa, do którego momentu w przeszłości można cofnąć dane przy odtwarzaniu, czyli jaką utratę danych organizacja akceptuje. RPO równe 4 godzinom oznacza, że kopie trzeba robić co najmniej co 4 godziny. Wyznacza częstotliwość backupu i replikacji.'
+  },
+  RTO: {
+    full: 'Recovery Time Objective',
+    meaning: 'dopuszczalny czas przestoju',
+    short: 'Docelowy czas odtworzenia: jak długo system może być niedostępny.',
+    long: 'RTO (Recovery Time Objective) określa maksymalny akceptowalny czas od awarii do przywrócenia usługi. Krótkie RTO wymaga odpowiedniej architektury (np. zapasowego środowiska), przećwiczonych procedur odtwarzania i ludzi gotowych je wykonać.'
+  },
+  MTTD: {
+    full: 'Mean Time to Detect',
+    meaning: 'średni czas wykrycia',
+    short: 'Średni czas od początku incydentu do jego wykrycia: miara skuteczności monitoringu.',
+    long: 'MTTD (Mean Time to Detect) to średni czas, jaki mija od rozpoczęcia ataku lub incydentu do jego wykrycia. To jeden z podstawowych wskaźników (KPI) pracy SOC: im krótszy, tym mniej czasu ma atakujący na działanie w sieci.'
+  },
+  MTTR: {
+    full: 'Mean Time to Respond / Recover',
+    meaning: 'średni czas reakcji lub odtworzenia',
+    short: 'Średni czas reakcji na incydent albo przywrócenia usługi, zależnie od przyjętej definicji.',
+    long: 'MTTR to średni czas reakcji na wykryty incydent (Mean Time to Respond) albo przywrócenia normalnego działania (Mean Time to Recover). Organizacja powinna ustalić, którą definicję stosuje, i mierzyć ją razem z MTTD, aby widzieć cały czas od wykrycia do opanowania incydentu.'
   },
   ISO: {
     full: 'International Organization for Standardization',

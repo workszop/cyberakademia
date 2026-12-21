@@ -9,7 +9,7 @@ import { el } from './dom.js';
 import { icon } from './icons.js';
 import { getModule, getNeighbours, LAYERS } from './course.js';
 import { MODULE_NOTES, SOURCES } from './editorial.js';
-import { enrichGlossaryDom } from './glossary.js';
+import { enrichGlossaryDom, forgetExplained } from './glossary.js';
 import { pluralPl, SECTION_FORMS } from './text.js';
 
 // ─── Helpers ──────────────────────────────────────────────
@@ -168,10 +168,26 @@ export function moduleFooter(moduleId) {
 
 export function sourceLink(key, label) {
   const source = SOURCES[key];
-  return el('a', { href: source.url, class: 'source-link', target: '_blank', rel: 'noopener noreferrer' }, label || source.label);
+  if (!source) {
+    console.warn('[sources] unknown source key:', key);
+    return label ? el('span', { class: 'source-link' }, label) : null;
+  }
+  return el('a', { href: source.url, class: 'source-link', target: '_blank', rel: 'noopener noreferrer' },
+    label || source.label,
+    el('span', { class: 'ext-mark', 'aria-hidden': 'true' }, icon('arrow-up-right', 12)),
+    el('span', { class: 'sr-only' }, ' (otwiera się w nowej karcie)'));
 }
 
 // ─── Blocks ───────────────────────────────────────────────
+
+/** Text of a node with its text pieces separated by spaces ('NIS2 / Ustawa o KSC dyrektywa'). */
+function spacedText(node) {
+  if (typeof node === 'string') return node;
+  const parts = [];
+  const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) if (n.nodeValue.trim()) parts.push(n.nodeValue.trim());
+  return parts.join(' ');
+}
 
 /**
  * Comparison table.
@@ -205,7 +221,7 @@ export function compareTable({ head, rows, caption, minWidth = 720, cls = '', mo
       tbody.appendChild(tr);
     }
     tr.appendChild(el('th', { scope: 'row' }, el('div', { class: 'row-head' }, toggle, el('div', {}, r.th))));
-    r.cells.forEach((c, i) => tr.appendChild(el('td', { 'data-label': typeof head[i + 1] === 'string' ? head[i + 1] : head[i + 1].textContent }, c)));
+    r.cells.forEach((c, i) => tr.appendChild(el('td', { 'data-label': spacedText(head[i + 1]) }, c)));
   });
   table.appendChild(tbody);
   const mobile = mobileMode === 'columns' && !rows.some(r => r.detail)
@@ -320,6 +336,8 @@ export function timeline(events, { today = new Date() } = {}) {
   function select(i) {
     nodes.forEach((n, j) => n.setAttribute('aria-pressed', String(i === j)));
     const ev = sorted[i];
+    // Meanings shown only in the old detail go with it; let the new one explain them again
+    forgetExplained(detail);
     detail.replaceChildren(
       el('div', { class: 'tl-detail-date mono' }, formatDate(ev.date), ev.tag ? el('small', {}, ev.tag) : null),
       el('div', {}, el('b', {}, ev.label), el('p', {}, ev.description)),
@@ -341,6 +359,7 @@ export function timeline(events, { today = new Date() } = {}) {
       class: `tl-node${past ? ' past' : ''}${ev.important ? ' key' : ''}`,
       'aria-pressed': 'false',
       'data-date': ev.date,
+      'aria-label': `${formatDate(ev.date)}: ${ev.label}`,
     },
       el('span', { class: 'tl-year no-terms' }, year !== prevYear ? year : ''),
       el('span', { class: 'tl-dot' }),
@@ -490,6 +509,7 @@ export function temple({ roof, roofSub, pillars, base }) {
   const buttons = [];
   function select(i) {
     buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+    forgetExplained(detail);
     detail.replaceChildren(el('b', {}, `Filar ${i + 1}: ${pillars[i].title}. `), pillars[i].detail);
     enrichGlossaryDom(detail);
   }

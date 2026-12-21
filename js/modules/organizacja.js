@@ -109,7 +109,7 @@ function renderIrCycle(s) {
       p.regulatoryLink ? labelled('Wymóg: ', p.regulatoryLink) : null,
     ].filter(Boolean),
   }));
-  return section({ ...s, intro: INTROS[s.id], block: 'process' }, process(steps, { direction: 'horizontal' }));
+  return section({ ...s, intro: INTROS[s.id], block: 'process' }, process(steps, { direction: 'vertical' }));
 }
 
 function renderGovernance(s) {

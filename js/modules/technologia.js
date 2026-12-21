@@ -369,11 +369,7 @@ function renderBackup(meta) {
   const [r3, r2, r1] = backup.rules;
   const testing = backup.extensions.find(e => e.name === 'Testowanie odtwarzania');
   const ext = backup.extensions.find(e => e.name === '3-2-1-1-0');
-  const objective = (abbr, text) => {
-    const [head, rest = ''] = text.split(' – ');
-    const full = head.replace(abbr, '').trim().replace(/^\(|\)$/g, '');
-    return { label: abbr, value: el('span', {}, el('b', {}, full + '. '), rest.charAt(0).toUpperCase() + rest.slice(1)) };
-  };
+  const objective = (abbr, { full, text }) => ({ label: abbr, value: el('span', {}, el('b', {}, full + '. '), text) });
   return section({
     id: meta.id,
     title: meta.title,
@@ -389,7 +385,7 @@ function renderBackup(meta) {
     callout({ title: 'Kopia bez testu odtwarzania nie chroni', text: testing.description, tone: 'warn', iconName: 'alert-triangle' }),
     callout({
       title: 'Rozszerzenie 3-2-1-1-0',
-      text: `3 kopie, 2 nośniki, 1 poza siedzibą, 1 offline lub immutable (niezmienialna), 0 błędów przy testach odtwarzania. ${ext.description.split('. ').slice(1).join('. ')}`,
+      text: `3 kopie, 2 nośniki, 1 poza siedzibą, 1 offline lub immutable (niezmienialna), 0 błędów przy testach odtwarzania. ${ext.caveat}`,
     }),
     el('p', { class: 'source-note' }, sourceLink('backupExtension')),
     el('h3', { class: 'sub-h' }, 'RPO i RTO'),

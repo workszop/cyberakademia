@@ -10,6 +10,8 @@ import { getModule } from '../course.js';
 import { eyebrow } from '../sections.js';
 import { pluralPl, TERM_FORMS } from '../text.js';
 
+const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)');
+
 // ─── Helpers ──────────────────────────────────────────────
 
 function normalize(text) {
@@ -55,7 +57,13 @@ export function renderSlownik() {
   });
 
   const letterBar = el('nav', { class: 'gl-letters', 'aria-label': 'Litery' },
-    letters.map(letter => el('a', { href: `#/slownik`, 'data-jump': letter }, letter)));
+    letters.map(letter => el('a', { href: `#/slownik`, 'data-jump': letter, 'aria-label': `Litera ${letter}` }, letter)));
+
+  const tools = el('div', { class: 'gl-tools' },
+    el('label', { class: 'gl-search' }, icon('search', 18), input),
+    count,
+    letterBar,
+  );
 
   function applyFilter() {
     const q = normalize(input.value.trim());
@@ -69,6 +77,9 @@ export function renderSlownik() {
       });
       g.hidden = inGroup === 0;
       visible += inGroup;
+      // A letter whose group is filtered out has nowhere to jump to
+      const jump = letterBar.querySelector(`[data-jump="${g.dataset.letter}"]`);
+      jump.hidden = g.hidden;
     });
     count.textContent = q
       ? `${pluralPl(visible, TERM_FORMS)} z ${terms.length}`
@@ -81,7 +92,12 @@ export function renderSlownik() {
     const a = e.target.closest('[data-jump]');
     if (!a) return;
     e.preventDefault();
-    document.getElementById(`l-${a.dataset.jump}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const group = document.getElementById(`l-${a.dataset.jump}`);
+    if (!group || group.hidden) return;
+    // Clear the sticky topbar and filter bar, whatever their height after wrapping
+    const topbar = document.getElementById('topbar')?.getBoundingClientRect().height || 0;
+    group.style.scrollMarginTop = `${topbar + tools.getBoundingClientRect().height + 8}px`;
+    group.scrollIntoView({ behavior: REDUCED_MOTION.matches ? 'instant' : 'smooth', block: 'start' });
   });
 
   return el('div', { class: 'module-page glossary-page' },
@@ -92,11 +108,7 @@ export function renderSlownik() {
         el('p', { class: 'lead' }, mod.lead),
       ),
     ),
-    el('div', { class: 'gl-tools' },
-      el('label', { class: 'gl-search' }, icon('search', 18), input),
-      count,
-      letterBar,
-    ),
+    tools,
     empty,
     el('div', { class: 'gl-list' }, groups),
   );

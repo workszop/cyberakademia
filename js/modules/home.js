@@ -6,7 +6,7 @@
 import { el } from '../dom.js';
 import { icon } from '../icons.js';
 import { getModule, COURSE_MODULES, LAYERS } from '../course.js';
-import { getModuleProgress, getCourseProgress, getNextSection } from '../store.js';
+import { getModuleProgress, getCourseProgress, getNextSection, subscribe } from '../store.js';
 import { eyebrow, chips } from '../sections.js';
 
 // ─── Helpers ──────────────────────────────────────────────
@@ -80,6 +80,21 @@ function nextPanel() {
   );
 }
 
+// ─── Progress refresh ─────────────────────────────────────
+
+/** Progress changed (e.g. in another tab): patch the Start page in place if it is shown. */
+function refreshHome() {
+  const root = document.querySelector('#app .start');
+  if (!root) return;
+  root.querySelector('.next-panel')?.replaceWith(nextPanel());
+  root.querySelector('.progress-strip')?.replaceWith(progressStrip());
+  root.querySelectorAll('.stratum[data-module]').forEach(a => {
+    a.querySelector('.st-meta')?.replaceWith(progressLine(getModule(a.dataset.module)));
+  });
+}
+
+subscribe(refreshHome);
+
 // ─── Render: page ─────────────────────────────────────────
 
 export function renderHome() {
@@ -149,7 +164,7 @@ export function renderHome() {
         el('li', {}, el('span', { class: 'mono' }, '02'),
           el('div', {}, el('b', {}, 'Skróty z podpowiedziami'),
             el('span', {}, 'Podkreślone pojęcia pokazują definicję po najechaniu, kliknięciu lub dotknięciu. Z klawiatury wybierz pojęcie klawiszem Tab. Escape zamyka definicję.'))),
-        el('li', {}, el('span', { class: 'mono' }, '03'),
+        el('li', { class: 'howto-keys' }, el('span', { class: 'mono' }, '03'),
           el('div', {}, el('b', {}, 'Klawiatura'),
             el('span', {}, 'J i K przechodzą między sekcjami, N otwiera następny krok, ? pokazuje wszystkie skróty.'))),
       ),

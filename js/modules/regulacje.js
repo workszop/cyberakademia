@@ -99,7 +99,8 @@ function secDirective(s) {
 
 function secCompare(s) {
   const row = (th, fn) => ({ th, cells: REGULATIONS.map(fn) });
-  const sourced = (r, field, content) => [content, el('span', { class: 'cell-source' },
+  // ISO 27001 sets no reporting deadlines or fines: those cells state an absence, not a sourced fact
+  const sourced = (r, field, content) => r.id === 'iso27001' && field !== 'since' ? content : [content, el('span', { class: 'cell-source' },
     sourceLink(REG_SOURCES[r.id][field]),
     r.id === 'dora' && field === 'fines' ? [' · ', sourceLink('dora', 'Dostawcy ICT: art. 35 DORA')] : null)];
   return section({ ...s, block: 'compareTable', tone: 'tint' },

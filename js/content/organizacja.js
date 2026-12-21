@@ -18,7 +18,7 @@ export const ROLES = [
       'Odbiera regularne raporty od CISO',
       'Odpowiada osobiście za naruszenia (NIS2/DORA)'
     ],
-    trap: 'Błąd: „To sprawa IT – my nie musimy się tym zajmować”. NIS2 i DORA wprost nakładają odpowiedzialność osobistą na zarząd!'
+    trap: '„To sprawa IT – my nie musimy się tym zajmować”. NIS2 i DORA wprost nakładają odpowiedzialność osobistą na zarząd!'
   },
   {
     id: 'ciso',
@@ -32,7 +32,7 @@ export const ROLES = [
       'Raportuje zarządowi o stanie bezpieczeństwa',
       'Zapewnia zgodność z NIS2, DORA, RODO'
     ],
-    trap: 'Błąd: „CISO = DPO”. To zupełnie różne funkcje! CISO odpowiada za całe bezpieczeństwo informacji i systemów IT, a DPO wyłącznie za ochronę danych osobowych (RODO).'
+    trap: '„CISO = DPO”. To zupełnie różne funkcje! CISO odpowiada za całe bezpieczeństwo informacji i systemów IT, a DPO wyłącznie za ochronę danych osobowych (RODO).'
   },
   {
     id: 'cso-cio-cto',
@@ -117,7 +117,7 @@ export const SOC_COMPONENTS = {
       id: 'incident-response',
       name: 'Incident Response (IR)',
       description: 'Uporządkowany proces reagowania na incydenty, od wykrycia do wniosków.',
-      detail: 'Proces IR przebiega w fazach: Przygotowanie → Wykrycie → Analiza → Powstrzymanie → Usunięcie → Odtworzenie → Wnioski. Każda faza ma zdefiniowane działania i kryteria przejścia. Każdy krok trzeba dokumentować (chain of custody) na potrzeby prawne i regulacyjne. DORA wymaga zgłoszenia poważnych incydentów do KNF w 4h/24h.'
+      detail: 'Proces IR przebiega w fazach: Przygotowanie → Wykrycie → Analiza → Powstrzymanie → Usunięcie → Odtworzenie → Wnioski. Każda faza ma zdefiniowane działania i kryteria przejścia. Każdy krok trzeba dokumentować (chain of custody) na potrzeby prawne i regulacyjne. DORA wymaga wstępnego powiadomienia KNF o poważnym incydencie w ciągu 4 h od uznania go za poważny, najpóźniej 24 h od jego wykrycia.'
     },
     {
       id: 'threat-intel',
@@ -261,7 +261,7 @@ export const IR_PHASES = [
     name: 'Odtworzenie (Recovery)',
     description: 'Przywrócenie systemów do normalnego działania: odtworzenie z backupów, monitorowanie po odtworzeniu.',
     detail: 'Systemy odtwarza się dopiero po potwierdzeniu, że zagrożenie usunięto: przywracanie z backupów (sprawdź, czy backup nie jest zainfekowany!), odtwarzanie w izolowanym środowisku → weryfikacja → podłączenie do sieci, wzmocniony monitoring po odtworzeniu (atakujący mogą wracać). Użytkownicy i klienci dostają informację o przywróceniu usług. RTO i RPO określają oczekiwany czas odtworzenia.',
-    regulatoryLink: 'NIS2/KSC i DORA: wymagają planów BCP/DRP i testowania odtwarzania. Raport końcowy do CSIRT po odtworzeniu.'
+    regulatoryLink: 'NIS2/KSC i DORA: wymagają planów BCP/DRP i testowania odtwarzania. Sprawozdanie końcowe do CSIRT (NIS2/KSC) składa się w ciągu miesiąca od zgłoszenia incydentu; jeśli incydent wciąż trwa, najpierw sprawozdanie z postępów.'
   },
   {
     id: 'lessons-learned',
@@ -279,7 +279,7 @@ export const PROCESSES = [
     id: 'incident-response',
     name: 'Incident Response (IR)',
     description: 'Uporządkowany proces reagowania na incydenty bezpieczeństwa od wykrycia do wniosków.',
-    fullDescription: 'IR to udokumentowany proces zarządzania incydentami bezpieczeństwa, złożony z 7 faz opisanych w cyklu reagowania na incydenty. Dobrze wdrożony IR skraca czas od wykrycia do opanowania (MTTD, MTTC, MTTR), ogranicza straty, spełnia wymagania regulacyjne (24h/72h zgłoszenia do CSIRT) i dostarcza dowodów do postępowań prawnych i dla ubezpieczycieli.',
+    fullDescription: 'IR to udokumentowany proces zarządzania incydentami bezpieczeństwa, złożony z 7 faz opisanych w cyklu reagowania na incydenty. Dobrze wdrożony IR skraca czas od wykrycia do opanowania (MTTD, MTTC, MTTR), ogranicza straty, spełnia wymagania regulacyjne (zgłoszenia do CSIRT: wczesne ostrzeżenie w 24 h, zgłoszenie w 72 h, sprawozdanie końcowe w ciągu miesiąca) i dostarcza dowodów do postępowań prawnych i dla ubezpieczycieli.',
     regulatoryReq: 'NIS2/KSC: obowiązkowe procesy IR i zgłaszanie incydentów. DORA: zarządzanie incydentami to jeden z 5 filarów, z rygorystycznymi terminami zgłoszeń.',
     keyMetrics: ['MTTD – Mean Time to Detect', 'MTTC – Mean Time to Contain', 'MTTR – Mean Time to Respond/Recover', 'Liczba incydentów na kwartał', 'Accuracy (false positive ratio)']
   },
