@@ -71,7 +71,7 @@ export const STEPS = [
     n: 5,
     name: 'Uruchom monitoring i reagowanie na incydenty',
     description: 'SOC lub MSSP/MDR, playbooki IR, procesy zgłaszania incydentów do CSIRT/KNF.',
-    detail: 'Bez monitoringu organizacja nie widzi ataków, a bez procesu IR nie spełni wymagań regulacyjnych (NIS2/KSC: 24 h i 72 h; DORA: 4 h od uznania incydentu za poważny, najpóźniej 24 h od wykrycia). Kroki: (1) Wybór modelu SOC: własny (duże organizacje), MSSP/MDR (MŚP, szybki start), hybrydowy (przejściowo). (2) Konfiguracja SIEM (lub zapewnienie przez MSSP). (3) Wdrożenie SOAR dla automatyzacji podstawowych odpowiedzi. (4) Opracowanie playbooków IR dla minimum: ransomware, phishing/BEC, kradzież danych, atak DDoS. (5) Procedury zgłaszania incydentów do CSIRT (NIS2) lub KNF (DORA) z przypisanymi rolami i wzorami zgłoszeń. (6) Kontakt z właściwym CSIRT: warto go nawiązać przed incydentem, a nie w jego trakcie.',
+    detail: 'Bez monitoringu organizacja nie widzi ataków, a bez procesu IR nie spełni wymagań regulacyjnych (NIS2/KSC: 24 h i 72 h; DORA: 4 h od sklasyfikowania incydentu jako poważny, najpóźniej 24 h od powzięcia wiedzy o nim). Kroki: (1) Wybór modelu SOC: własny (duże organizacje), MSSP/MDR (MŚP, szybki start), hybrydowy (przejściowo). (2) Konfiguracja SIEM (lub zapewnienie przez MSSP). (3) Wdrożenie SOAR dla automatyzacji podstawowych odpowiedzi. (4) Opracowanie playbooków IR dla minimum: ransomware, phishing/BEC, kradzież danych, atak DDoS. (5) Procedury zgłaszania incydentów do CSIRT (NIS2) lub KNF (DORA) z przypisanymi rolami i wzorami zgłoszeń. (6) Kontakt z właściwym CSIRT: warto go nawiązać przed incydentem, a nie w jego trakcie.',
     tools: ['SIEM (Microsoft Sentinel, Splunk lub przez MSSP)', 'SOAR (opcjonalnie na początku)', 'Playbooki IR (szablony ENISA, CERT Polska)', 'Wzory zgłoszeń incydentów do CSIRT NASK/GOV', 'Retainer z firmą Incident Response (na wypadek poważnego ataku)'],
     keyQuestions: [
       'Kto monitoruje alerty bezpieczeństwa poza godzinami pracy?',
@@ -80,7 +80,7 @@ export const STEPS = [
       'Czy mamy playbook dla ransomware, który mówi, co robić krok po kroku?'
     ],
     output: 'Działający monitoring 24/7 (własny lub MSSP), playbooki IR dla kluczowych scenariuszy, procedury zgłaszania incydentów z przypisanymi rolami.',
-    regulatoryLink: 'NIS2/KSC: wczesne ostrzeżenie w 24 h, zgłoszenie incydentu w 72 h, sprawozdanie końcowe w ciągu miesiąca od zgłoszenia (do CSIRT). DORA: wstępne powiadomienie w 4 h od uznania incydentu za poważny (najpóźniej 24 h od jego wykrycia), sprawozdanie śródokresowe w 72 h, sprawozdanie końcowe w ciągu miesiąca (do KNF).'
+    regulatoryLink: 'NIS2/KSC: wczesne ostrzeżenie w 24 h, zgłoszenie incydentu w 72 h, sprawozdanie końcowe w ciągu miesiąca od zgłoszenia (do CSIRT). DORA: wstępne powiadomienie w 4 h od sklasyfikowania incydentu jako poważny (najpóźniej 24 h od powzięcia wiedzy o nim), sprawozdanie śródokresowe w 72 h, sprawozdanie końcowe w ciągu miesiąca (do KNF).'
   },
   {
     n: 6,

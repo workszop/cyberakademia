@@ -11,6 +11,12 @@ export const GLOSSARY = {
     short: 'Zaawansowany, długotrwały atak celowany, często sponsorowany przez państwo.',
     long: 'APT (Advanced Persistent Threat) to zaawansowany, długotrwały atak celowany wymierzony w konkretną organizację. Atakujący penetruje sieć, ukrywa się przez miesiące lub lata i eksfiltruje dane. Często stoją za nim grupy sponsorowane przez państwa, np. Fancy Bear (Rosja) i Lazarus Group (Korea Północna).'
   },
+  BEC: {
+    full: 'Business Email Compromise',
+    meaning: 'wyłudzenie przez podszycie się w e-mailu',
+    short: 'Wyłudzenie przelewu lub danych przez podszycie się w e-mailu pod prezesa, dostawcę lub kontrahenta.',
+    long: 'BEC (Business Email Compromise) to wyłudzenie, w którym przestępca podszywa się w e-mailu pod prezesa, dostawcę lub kontrahenta i prosi o pilny przelew, zmianę numeru konta albo dane. Pisze z domeny łudząco podobnej do prawdziwej albo z przejętej, prawdziwej skrzynki. Wiadomość często nie zawiera złośliwego załącznika ani linku, więc filtry poczty mogą jej nie zatrzymać. Najlepiej chroni procedura: nietypowy przelew i każdą zmianę numeru konta potwierdza się innym kanałem, np. oddzwaniając pod numer znany wcześniej, a nie podany w wiadomości.'
+  },
   BCP: {
     full: 'Business Continuity Plan',
     meaning: 'plan ciągłości działania',
@@ -129,7 +135,7 @@ export const GLOSSARY = {
     full: 'Multi-Factor Authentication',
     meaning: 'uwierzytelnianie wieloskładnikowe',
     short: 'Uwierzytelnianie wieloskładnikowe: samo hasło nie wystarcza, potrzebny jest drugi czynnik.',
-    long: 'MFA (Multi-Factor Authentication) wymaga potwierdzenia tożsamości co najmniej dwoma różnymi czynnikami: coś, co wiesz (hasło), coś, co masz (telefon, token), coś, czym jesteś (biometria). MFA to jedna z najskuteczniejszych i najtańszych kontroli bezpieczeństwa: mocno ogranicza skuteczność ataków na konta z użyciem wykradzionych haseł. Wymagają go NIS2, DORA i standardy branżowe.'
+    long: 'MFA (Multi-Factor Authentication) wymaga potwierdzenia tożsamości co najmniej dwoma różnymi czynnikami: coś, co wiesz (hasło), coś, co masz (telefon, token), coś, czym jesteś (biometria). Potocznie mówi się też o uwierzytelnianiu dwuskładnikowym (2FA) albo weryfikacji dwuetapowej. Czynniki muszą być różnego rodzaju: dwa hasła to nadal jeden czynnik. MFA to jedna z najskuteczniejszych i najtańszych kontroli bezpieczeństwa: mocno ogranicza skuteczność ataków na konta z użyciem wykradzionych haseł. Wymagają go NIS2, DORA i standardy branżowe.'
   },
   MSSP: {
     full: 'Managed Security Service Provider',

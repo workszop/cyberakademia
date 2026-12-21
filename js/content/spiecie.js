@@ -26,7 +26,7 @@ export const CONNECTIONS = [
     organizational: 'Udokumentowany proces Incident Response, playbooki IR, przypisane role, kontakty CSIRT/KNF',
     technology: 'SOAR (automatyzacja reagowania), system ticketowy (dokumentacja), alerty SIEM, komunikacja',
     example: 'Bez procesu IR i jasnych ról firma nie zdąży zgłosić incydentu w 24 h. Narzędzia mogą działać bez zarzutu, a i tak nikt nie będzie wiedział, co robić.',
-    regulatoryDetail: 'NIS2/KSC: wczesne ostrzeżenie w 24 h, zgłoszenie incydentu w 72 h, sprawozdanie końcowe w ciągu miesiąca od zgłoszenia (do CSIRT). DORA: wstępne powiadomienie w 4 h od uznania incydentu za poważny (najpóźniej 24 h od jego wykrycia), sprawozdanie śródokresowe w 72 h, sprawozdanie końcowe w ciągu miesiąca (do KNF).',
+    regulatoryDetail: 'NIS2/KSC: wczesne ostrzeżenie w 24 h, zgłoszenie incydentu w 72 h, sprawozdanie końcowe w ciągu miesiąca od zgłoszenia (do CSIRT). DORA: wstępne powiadomienie w 4 h od sklasyfikowania incydentu jako poważny (najpóźniej 24 h od powzięcia wiedzy o nim), sprawozdanie śródokresowe w 72 h, sprawozdanie końcowe w ciągu miesiąca (do KNF).',
     wrongApproach: 'SOAR bez playbooka IR to jak samochód bez kierowcy. SOAR wykonuje kroki z playbooka, więc playbook musi powstać wcześniej.'
   },
   {

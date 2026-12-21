@@ -21,15 +21,15 @@ const STATUS_CLASS = { open: 'open', passed: 'passed', 'no-fixed-term': 'none' }
 
 const REGIMES = {
   ksc: () => [
-    { authority: 'CSIRT', report: 'Wczesne ostrzeżenie', dueH: 24, anchor: '24 h od wykrycia' },
-    { authority: 'CSIRT', report: 'Zgłoszenie incydentu', dueH: 72, anchor: '72 h od wykrycia' },
+    { authority: 'CSIRT', report: 'Wczesne ostrzeżenie', dueH: 24, anchor: '24 h od powzięcia wiedzy' },
+    { authority: 'CSIRT', report: 'Zgłoszenie incydentu', dueH: 72, anchor: '72 h od powzięcia wiedzy' },
     { authority: 'CSIRT', report: 'Sprawozdanie końcowe', dueH: 72 + MONTH_H, anchor: 'miesiąc od zgłoszenia' },
   ],
   dora: c => {
     const initial = Math.min(c + 4, 24);
     const intermediate = initial + 72;
     return [
-      { authority: 'KNF', report: 'Wstępne powiadomienie', dueH: initial, anchor: '4 h od uznania za poważny, najpóźniej 24 h od wykrycia' },
+      { authority: 'KNF', report: 'Wstępne powiadomienie', dueH: initial, anchor: '4 h od sklasyfikowania jako poważny, najpóźniej 24 h od powzięcia wiedzy' },
       { authority: 'KNF', report: 'Sprawozdanie śródokresowe', dueH: intermediate, anchor: '72 h od wstępnego powiadomienia' },
       { authority: 'KNF', report: 'Sprawozdanie końcowe', dueH: intermediate + MONTH_H, anchor: 'miesiąc od sprawozdania śródokresowego' },
     ];
@@ -72,7 +72,7 @@ export function renderNotificationClock() {
   let root;
 
   const classifySlider = slider({
-    label: 'Uznanie za poważny incydent (od wykrycia)',
+    label: 'Sklasyfikowanie jako poważny incydent',
     min: 0, max: 24, value: state.classifiedAtH, format: v => `T+${formatHours(v)}`,
     onInput: v => { state.classifiedAtH = v; update(); },
   });
@@ -101,10 +101,10 @@ export function renderNotificationClock() {
   root = simFrame({
     id: 'notification-clock',
     title: 'Zegar zgłoszeń',
-    lead: 'Wybierz incydent i przesuwaj czas od wykrycia. Zobaczysz, które zgłoszenia biegną równolegle i ile czasu zostało do każdego terminu.',
+    lead: 'Wybierz incydent i przesuwaj czas. T+0 to chwila, w której organizacja dowiaduje się o incydencie (przepisy mówią o powzięciu wiedzy). Zobaczysz, które zgłoszenia biegną równolegle i ile czasu zostało do każdego terminu.',
     controls: [
       choice({ name: 'nc-scenario', legend: 'Incydent', options: CLOCK_SCENARIOS.map(s => ({ value: s.id, label: s.label })), value: state.scenario, onChange: v => { state.scenario = v; update(); } }),
-      slider({ label: 'Czas od wykrycia', min: 0, max: TIME_STOPS.length - 1, value: state.stop, format: i => `T+${formatHours(TIME_STOPS[i])}`, onInput: v => { state.stop = v; update(); } }),
+      slider({ label: 'Czas od powzięcia wiedzy', min: 0, max: TIME_STOPS.length - 1, value: state.stop, format: i => `T+${formatHours(TIME_STOPS[i])}`, onInput: v => { state.stop = v; update(); } }),
       classifySlider,
     ],
     output,

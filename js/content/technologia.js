@@ -375,7 +375,7 @@ export const DATA_PROTECTION = [
     ],
     rtoRpo: {
       rto: { full: 'Recovery Time Objective', text: 'Jak długo system może być niedostępny? Wyznacza wymagania dla architektury i procedur odtwarzania.' },
-      rpo: { full: 'Recovery Point Objective', text: 'Ile danych możemy stracić (do którego momentu cofamy się przy odtwarzaniu)? Definiuje, jak często robić backup.' }
+      rpo: { full: 'Recovery Point Objective', text: 'Ile danych możemy stracić (do którego momentu cofamy się przy odtwarzaniu)? Definiuje, jak często robić backup. RPO 24 h oznacza kopię co najmniej raz na dobę: w najgorszym razie tracimy dane z ostatniej doby.' }
     }
   },
   {

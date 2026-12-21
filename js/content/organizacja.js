@@ -117,7 +117,7 @@ export const SOC_COMPONENTS = {
       id: 'incident-response',
       name: 'Incident Response (IR)',
       description: 'Uporządkowany proces reagowania na incydenty, od wykrycia do wniosków.',
-      detail: 'Proces IR przebiega w fazach: Przygotowanie → Wykrycie → Analiza → Powstrzymanie → Usunięcie → Odtworzenie → Wnioski. Każda faza ma zdefiniowane działania i kryteria przejścia. Każdy krok trzeba dokumentować (chain of custody) na potrzeby prawne i regulacyjne. DORA wymaga wstępnego powiadomienia KNF o poważnym incydencie w ciągu 4 h od uznania go za poważny, najpóźniej 24 h od jego wykrycia.'
+      detail: 'Proces IR przebiega w fazach: Przygotowanie → Wykrycie → Analiza → Powstrzymanie → Usunięcie → Odtworzenie → Wnioski. Każda faza ma zdefiniowane działania i kryteria przejścia. Każdy krok trzeba dokumentować (chain of custody) na potrzeby prawne i regulacyjne. DORA wymaga wstępnego powiadomienia KNF o poważnym incydencie w ciągu 4 h od sklasyfikowania go jako poważny, najpóźniej 24 h od powzięcia wiedzy o nim.'
     },
     {
       id: 'threat-intel',
@@ -233,7 +233,7 @@ export const IR_PHASES = [
     name: 'Wykrycie i zgłoszenie',
     description: 'Identyfikacja potencjalnego incydentu przez SIEM, EDR, użytkownika lub zewnętrzne zgłoszenie.',
     detail: 'Incydent może zostać wykryty przez: alert SIEM/EDR, zgłoszenie pracownika, kontakt z CSIRT, artykuł w mediach, komunikat dostawcy. Liczy się czas wykrycia (MTTD – Mean Time to Detect). Po wykryciu następuje wstępna ocena: czy to prawdziwy incydent, czy false positive? Im szybsze wykrycie, tym mniejsze szkody. Przy APT od kompromitacji do wykrycia wciąż mijają zwykle tygodnie lub miesiące.',
-    regulatoryLink: 'NIS2/KSC: wczesne ostrzeżenie do CSIRT w 24 h od wykrycia poważnego incydentu. DORA: wstępne powiadomienie KNF w 4 h od uznania incydentu za poważny, najpóźniej 24 h od wykrycia.'
+    regulatoryLink: 'NIS2/KSC: wczesne ostrzeżenie do CSIRT w 24 h od powzięcia wiedzy o poważnym incydencie. DORA: wstępne powiadomienie KNF w 4 h od sklasyfikowania incydentu jako poważny, najpóźniej 24 h od powzięcia wiedzy o nim.'
   },
   {
     id: 'analysis',

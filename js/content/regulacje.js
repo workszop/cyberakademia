@@ -43,7 +43,7 @@ export const REGULATIONS = [
       'Stosowane od 17 stycznia 2025 roku; weszło w życie 16 stycznia 2023 roku, więc sektor miał dwa lata na przygotowanie',
       'Dotyczy też dostawców ICT: kluczowi dostawcy (np. chmury dla banków) podlegają nadzorowi ESA',
       'Filar 1: Zarządzanie ryzykiem ICT – polityki, procedury, ład zarządczy, aktualizacje i szyfrowanie',
-      'Filar 2: Zarządzanie incydentami – klasyfikacja i zgłaszanie poważnych incydentów do KNF: wstępne powiadomienie w 4 h od uznania incydentu za poważny (najpóźniej 24 h od jego wykrycia), sprawozdanie śródokresowe w 72 h, sprawozdanie końcowe w ciągu miesiąca',
+      'Filar 2: Zarządzanie incydentami – klasyfikacja i zgłaszanie poważnych incydentów do KNF: wstępne powiadomienie w 4 h od sklasyfikowania incydentu jako poważny (najpóźniej 24 h od powzięcia wiedzy o nim), sprawozdanie śródokresowe w 72 h, sprawozdanie końcowe w ciągu miesiąca',
       'Filar 3: Testowanie odporności – TLPT co 3 lata dla największych instytucji (standard TIBER-EU)',
       'Filar 4: Ryzyko dostawców ICT – rejestr umów, ocena koncentracji, plany wyjścia, klauzule umowne',
       'Filar 5: Wymiana informacji – udział w strukturach wymiany informacji o zagrożeniach',
@@ -201,7 +201,7 @@ export const DORA_PILLARS = [
     id: 'incident-management',
     name: 'Zarządzanie incydentami ICT',
     description: 'Klasyfikacja, zarządzanie i zgłaszanie incydentów ICT do regulatorów finansowych.',
-    detail: 'Instytucje muszą wdrożyć procesy zarządzania incydentami ICT: wykrywanie, klasyfikację (poważne vs. inne), eskalację i zgłaszanie. Poważne incydenty zgłasza się do właściwego organu nadzoru (w Polsce KNF): wstępne powiadomienie w 4 h od uznania incydentu za poważny (najpóźniej 24 h od jego wykrycia), sprawozdanie śródokresowe w 72 h, sprawozdanie końcowe w ciągu miesiąca. DORA przewiduje też dobrowolne zgłaszanie cyberzagrożeń, które nie spowodowały jeszcze incydentu.'
+    detail: 'Instytucje muszą wdrożyć procesy zarządzania incydentami ICT: wykrywanie, klasyfikację (poważne vs. inne), eskalację i zgłaszanie. Poważne incydenty zgłasza się do właściwego organu nadzoru (w Polsce KNF): wstępne powiadomienie w 4 h od sklasyfikowania incydentu jako poważny (najpóźniej 24 h od powzięcia wiedzy o nim), sprawozdanie śródokresowe w 72 h, sprawozdanie końcowe w ciągu miesiąca. DORA przewiduje też dobrowolne zgłaszanie cyberzagrożeń, które nie spowodowały jeszcze incydentu.'
   },
   {
     id: 'testing',
@@ -236,7 +236,7 @@ export const OBLIGATIONS_NIS2 = [
     id: 'incident-handling',
     name: 'Obsługa incydentów i zgłaszanie',
     description: 'Procesy wykrywania, zarządzania i zgłaszania poważnych incydentów do CSIRT.',
-    detail: 'Podmiot musi wdrożyć procesy zarządzania incydentami i zgłaszać poważne incydenty do właściwego CSIRT: wczesne ostrzeżenie w 24 h od wykrycia, zgłoszenie incydentu w 72 h, sprawozdanie końcowe w ciągu miesiąca od zgłoszenia. „Poważny incydent” to taki, który zakłóca lub może zakłócić świadczenie usług. KSC definiuje kryteria klasyfikacji. Za niezgłoszenie grożą kary administracyjne.'
+    detail: 'Podmiot musi wdrożyć procesy zarządzania incydentami i zgłaszać poważne incydenty do właściwego CSIRT: wczesne ostrzeżenie bez zbędnej zwłoki, najpóźniej w 24 h od powzięcia wiedzy o poważnym incydencie (czyli od chwili, gdy podmiot się o nim dowiedział), zgłoszenie incydentu w 72 h, sprawozdanie końcowe w ciągu miesiąca od zgłoszenia. „Poważny incydent” to taki, który zakłóca lub może zakłócić świadczenie usług. KSC definiuje kryteria klasyfikacji. Za niezgłoszenie grożą kary administracyjne.'
   },
   {
     id: 'supply-chain',

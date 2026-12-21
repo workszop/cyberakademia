@@ -16,7 +16,7 @@ export const THREATS = [
   },
   {
     id: 'phishing',
-    name: 'Phishing / inżynieria społeczna',
+    name: 'Phishing i socjotechnika',
     front: 'Manipulowanie ludźmi, by wyłudzić dane dostępowe albo skłonić ich do szkodliwego działania.',
     entryPoint: 'Fałszywy e-mail udający bank/szefa/IT, SMS (smishing), telefon (vishing), fałszywa strona logowania, spreparowany link lub załącznik.',
     effect: 'Wykradzenie haseł i danych logowania, przejęcie kont (Account Takeover), instalacja złośliwego oprogramowania, autoryzacja fałszywego przelewu (Business Email Compromise, BEC).',
