@@ -6,7 +6,7 @@
 /* ─── Frame ─── */
 .sim {
   margin: var(--space-5) 0; padding: var(--space-5);
-  border: 1px solid var(--border-2); border-top: 3px solid var(--lc);
+  border: 1px solid var(--border-2);
   border-radius: var(--radius-md); background: var(--bg-1);
   display: grid; gap: var(--space-4);
 }
@@ -65,7 +65,7 @@
 .ap-num { font-family: var(--font-mono); color: var(--fg-3); }
 .ap-by { display: block; font-size: var(--fs-caption); color: var(--fg-3); margin-top: 2px; }
 .ap-summary { font-weight: var(--fw-bold); }
-.ap-note { font-size: var(--fs-sm); color: var(--fg-2); border-left: 2px solid var(--lc); padding-left: var(--space-3); }
+.ap-note { font-size: var(--fs-sm); color: var(--fg-2); border: 1px solid var(--border-2); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); }
 
 /* ─── Result grid (key/value) ─── */
 .sim-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-3); }
@@ -142,7 +142,7 @@
 /* ─── Inject deck ─── */
 .sim-buttons { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .ij-count { font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--fg-3); text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 var(--space-2); }
-.ij-card { border: 1px solid var(--border-2); border-left: 4px solid var(--lc); border-radius: var(--radius-sm); padding: var(--space-4); background: var(--bg-1); }
+.ij-card { border: 1px solid var(--border-2); border-radius: var(--radius-sm); padding: var(--space-4); background: var(--bg-1); }
 .ij-at { margin: 0; color: var(--lc); font-weight: 600; }
 .ij-text { font-size: var(--fs-read); margin: var(--space-2) 0 var(--space-4); }
 .ij-prompts { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--space-2) var(--space-4); margin: 0; }

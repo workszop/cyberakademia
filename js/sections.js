@@ -467,7 +467,7 @@ export function caseStudy({ title, intro, stages }) {
  */
 export function layerStack(layers) {
   return el('ol', { class: 'layer-stack' },
-    layers.map((l, i) => el('li', { class: 'ls-row', id: l.id, style: { '--depth': String(i) } },
+    layers.map((l, i) => el('li', { class: 'ls-row', id: l.id },
       el('span', { class: 'ls-num mono no-terms' }, String(i + 1).padStart(2, '0')),
       el('div', { class: 'ls-main' },
         el('div', { class: 'ls-title' }, el('b', {}, l.title), l.category ? el('span', { class: 'ls-cat' }, l.category) : null),
