@@ -26,7 +26,7 @@ const MODULES = [
     fullTitle: 'Fundamenty cyberbezpieczeństwa',
     layer: 'base',
     icon: 'shield',
-    time: '~15 min',
+    time: '~20 min',
     lead: 'Zanim przejdziemy do skrótów: trzy pojęcia, na których opiera się cała reszta.',
     desc: 'Triada CIA, najczęstsze zagrożenia i zarządzanie ryzykiem.',
     concepts: ['Triada CIA', 'Ransomware', 'Phishing', 'Ryzyko'],

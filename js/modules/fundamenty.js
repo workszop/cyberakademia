@@ -12,6 +12,7 @@ import {
 } from '../sections.js';
 import { CIA_TRIAD, CIA_SCENARIOS, RISK_RESPONSES, RISK_SCENARIOS } from '../content/fundamenty.js';
 import { THREATS } from '../content/threats.js';
+import { renderRiskMatrix } from '../demos/risk-matrix.js';
 
 // ─── Constants ────────────────────────────────────────────
 
@@ -144,6 +145,7 @@ export function renderFundamenty() {
         title: 'Ryzyko = prawdopodobieństwo × skutek',
         text: 'Im bardziej prawdopodobne zdarzenie i im dotkliwsze jego skutki, tym wyższe ryzyko. Na tej podstawie wybiera się jedną z czterech odpowiedzi.',
       }),
+      renderRiskMatrix(),
       numberedList(riskItems()),
     ),
 

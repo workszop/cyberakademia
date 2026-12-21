@@ -16,6 +16,7 @@ import {
   DORA_PILLARS,
   OBLIGATIONS_NIS2,
 } from '../content/regulacje.js';
+import { renderNotificationClock } from '../demos/notification-clock.js';
 
 // ─── Constants ────────────────────────────────────────────
 
@@ -118,6 +119,7 @@ function secCompare(s) {
         row('Kary', r => sourced(r, 'fines', r.compare.fines || el('span', { class: 'muted' }, 'brak – norma dobrowolna'))),
       ],
     }),
+    renderNotificationClock(),
     eyebrow('Kluczowe fakty'),
     numberedList(REGULATIONS.map(r => ({
       title: r.name,

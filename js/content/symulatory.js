@@ -148,3 +148,46 @@ export const MFA_ATTACKS = [
     ],
   },
 ];
+
+// ── Macierz ryzyka 5×5 (1.3) ────────────────────────────────────────────────
+// l = prawdopodobieństwo, i = skutek (1–5). Wartości ilustracyjne.
+// mitigated: pozycja po wdrożeniu kontroli (strategia „obniżaj”).
+
+export const RISK_POSITIONS = {
+  podatnosc: { short: 'Krytyczna podatność bez poprawki', inherent: { l: 4, i: 4 }, mitigated: { l: 2, i: 4 } },
+  ransomware: { short: 'Ransomware: odtworzenie za 5 mln PLN', inherent: { l: 3, i: 5 }, mitigated: { l: 2, i: 3 } },
+  legacy: { short: 'Stary system bez wsparcia', inherent: { l: 3, i: 4 }, mitigated: { l: 2, i: 4 } },
+  'chmura-medyczna': { short: 'Dane medyczne w niezbadanej chmurze', inherent: { l: 3, i: 5 }, mitigated: { l: 2, i: 4 } },
+  phishing: { short: 'Kliknięcie w link phishingowy', inherent: { l: 5, i: 3 }, mitigated: { l: 3, i: 3 } },
+};
+
+// ── Zegar zgłoszeń incydentu (2.2) ──────────────────────────────────────────
+// Terminy sprawdzone 21.12.2026 w tekstach: NIS2 art. 23 ust. 4, rozporządzenie
+// delegowane 2025/301 art. 5, RODO art. 33 i 34. T+0 = wykrycie incydentu.
+
+export const CLOCK_SCENARIOS = [
+  {
+    id: 'bank',
+    label: 'Awaria systemu w banku',
+    assumption: 'Założenie: bank jest podmiotem finansowym w rozumieniu DORA, a awaria została uznana za poważny incydent związany z ICT. Zgłoszenia trafiają do KNF według DORA, która w tym zakresie ma pierwszeństwo przed NIS2 i KSC.',
+    regimes: ['dora'],
+  },
+  {
+    id: 'szpital',
+    label: 'Ransomware w szpitalu',
+    assumption: 'Założenie: szpital jest podmiotem kluczowym lub ważnym w rozumieniu KSC, a atak zaszyfrował dane pacjentów. Incydent zgłasza się do właściwego CSIRT według KSC, a naruszenie ochrony danych osobno do UODO według RODO.',
+    regimes: ['ksc', 'rodo'],
+  },
+  {
+    id: 'laptop',
+    label: 'Kradzież niezaszyfrowanego laptopa',
+    assumption: 'Założenie: firma nie podlega KSC ani DORA, a na laptopie były niezaszyfrowane dane klientów. Obowiązki zgłoszenia wynikają tylko z RODO.',
+    regimes: ['rodo'],
+  },
+];
+
+export const CLOCK_NOTES = {
+  ksc: 'Jeśli incydent wciąż trwa, gdy mija termin sprawozdania końcowego, w tym terminie składa się sprawozdanie z postępów, a końcowe w ciągu miesiąca od zakończenia obsługi incydentu.',
+  dora: 'Terminy DORA liczą się od uznania incydentu za poważny, a nie od wykrycia. Przesuń suwak klasyfikacji i zobacz, jak to zmienia termin wstępnego powiadomienia.',
+  rodo: 'Osoby, których dane dotyczą, zawiadamia się bez zbędnej zwłoki, gdy naruszenie może powodować wysokie ryzyko dla ich praw i wolności. Przepis nie podaje liczby godzin.',
+};

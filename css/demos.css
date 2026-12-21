@@ -104,3 +104,36 @@
   .mfa-row { grid-template-columns: minmax(0, 1fr) auto; }
   .mfa-why { grid-column: 1 / -1; }
 }
+
+/* ─── Risk matrix ─── */
+.rm-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.rm-wrap { display: grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr auto; gap: var(--space-2); }
+.rm-y { writing-mode: vertical-rl; transform: rotate(180deg); font-size: var(--fs-micro); color: var(--fg-3); text-align: center; }
+.rm-x { grid-column: 2; font-size: var(--fs-micro); color: var(--fg-3); text-align: center; }
+.rm-grid { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(5, 1fr); gap: 3px; aspect-ratio: 1; }
+.rm-cell { position: relative; border-radius: 3px; display: grid; place-items: center; min-height: 0; overflow: hidden; }
+.rm-cell[data-band="niskie"] { background: color-mix(in srgb, var(--success-strong) 18%, var(--bg-1)); }
+.rm-cell[data-band="średnie"] { background: color-mix(in srgb, var(--warning-ink) 22%, var(--bg-1)); }
+.rm-cell[data-band="wysokie"] { background: color-mix(in srgb, var(--danger) 30%, var(--bg-1)); }
+.rm-cell[data-band="krytyczne"] { background: color-mix(in srgb, var(--danger) 60%, var(--bg-1)); }
+.rm-dot { width: 55%; height: 55%; border-radius: 50%; background: var(--ink); border: 2px solid var(--bg-1); }
+.rm-ghost { background: transparent; border: 2px dashed var(--ink); }
+.rm-text p { margin: 0 0 var(--space-2); }
+.rm-legend { font-size: var(--fs-caption); color: var(--fg-3); }
+@media (max-width: 768px) { .rm-layout { grid-template-columns: 1fr; } .rm-wrap { max-width: 280px; } }
+
+/* ─── Notification clock ─── */
+.nc-rows { list-style: none; margin: var(--space-3) 0; padding: 0; display: grid; gap: 4px; }
+.nc-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) 11rem; gap: var(--space-3); align-items: baseline; padding: var(--space-2) 0; border-bottom: 1px solid var(--border-1); }
+.nc-row[data-state="passed"] { color: var(--fg-3); }
+.nc-who, .nc-when { display: grid; gap: 2px; }
+.nc-when small { color: var(--fg-3); font-size: var(--fs-caption); }
+.nc-row .st { justify-self: end; text-transform: none; letter-spacing: 0; font-family: inherit; font-size: var(--fs-caption); }
+@media (max-width: 768px) {
+  .nc-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .nc-row .st { white-space: nowrap; }
+  .nc-when { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* hidden must win over the display rules above */
+.sim [hidden] { display: none !important; }

@@ -131,26 +131,31 @@ export const CIA_SCENARIOS = [
 
 export const RISK_SCENARIOS = [
   {
+    id: 'podatnosc',
     risk: 'Możliwość włamania przez nieaktualne oprogramowanie z krytyczną podatnością',
     correctResponse: 'obniżać',
     explanation: 'Aktualizowanie zabezpieczeń (zarządzanie poprawkami) bezpośrednio obniża prawdopodobieństwo wykorzystania podatności. To klasyczne i najtańsze działanie mitygacyjne. Ignorowanie aktualizacji to jedno z największych zaniedbań bezpieczeństwa.',
   },
   {
+    id: 'ransomware',
     risk: 'Ryzyko finansowe ataku ransomware: koszt odtworzenia szacowany na 5 mln PLN',
     correctResponse: 'przenosić',
     explanation: 'Ubezpieczenie cybernetyczne przenosi finansowe skutki ataku na ubezpieczyciela. Powinno mu towarzyszyć obniżanie ryzyka (backup, EDR), ale przy dużej ekspozycji finansowej transfer jest ważną częścią strategii.',
   },
   {
+    id: 'legacy',
     risk: 'Bardzo stary system odziedziczony bez wsparcia producenta, którego wymiana kosztuje 10 mln PLN',
     correctResponse: 'akceptować',
     explanation: 'Gdy koszt mitygacji (wymiana systemu) jest nieproporcjonalny do ryzyka lub gdy wymiana jest technicznie niemożliwa (np. sterowanie maszyną przemysłową), formalna akceptacja ryzyka z dokumentacją jest właściwą odpowiedzią. Należy też rozważyć kontrole uzupełniające (segmentacja, monitoring).',
   },
   {
+    id: 'chmura-medyczna',
     risk: 'Planowane wdrożenie aplikacji, która wymaga przetwarzania danych medycznych w niezbadanym środowisku chmurowym',
     correctResponse: 'unikać',
     explanation: 'Rezygnacja z wdrożenia w niezabezpieczonym środowisku eliminuje ryzyko. Dane medyczne podlegają surowym regulacjom (RODO, NIS2), a wdrożenie w środowisku o niezweryfikowanym bezpieczeństwie może mieć poważne skutki regulacyjne i reputacyjne.',
   },
   {
+    id: 'phishing',
     risk: 'Ryzyko, że pracownik biurowy przypadkowo kliknie link phishingowy',
     correctResponse: 'obniżać',
     explanation: 'Szkolenia antyphishingowe, filtrowanie poczty, MFA i EDR bezpośrednio redukują prawdopodobieństwo i skutki udanego phishingu. Tego ryzyka nie da się całkowicie wyeliminować (błąd ludzki zawsze istnieje), ale wielowarstwowa ochrona mocno je obniża.',
