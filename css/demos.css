@@ -1,0 +1,86 @@
+/* ============================================================
+   CyberAkademia - demos.css
+   Simulators: shared frame, controls, status labels.
+   ============================================================ */
+
+/* ─── Frame ─── */
+.sim {
+  margin: var(--space-5) 0; padding: var(--space-5);
+  border: 1px solid var(--border-2); border-top: 3px solid var(--lc);
+  border-radius: var(--radius-md); background: var(--bg-1);
+  display: grid; gap: var(--space-4);
+}
+.sec-tint .sim { background: var(--bg-1); }
+.sim-head { display: grid; gap: var(--space-1); }
+.sim-head b { font-size: var(--fs-app-h3); }
+.sim-head p { font-size: var(--fs-sm); color: var(--fg-2); max-width: var(--measure); }
+.sim-kicker { font-family: var(--font-mono); font-size: var(--fs-micro); text-transform: uppercase; letter-spacing: 0.08em; color: var(--lc); }
+.sim-note { font-size: var(--fs-caption); color: var(--fg-3); font-style: italic; }
+.sim-print { display: none; }
+.sim-out { display: grid; gap: var(--space-3); font-size: var(--fs-sm); }
+
+/* ─── Controls ─── */
+.sim-controls { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-5); align-items: flex-end; }
+.sim-choice { border: 0; margin: 0; padding: 0; display: grid; gap: var(--space-2); min-width: 0; }
+.sim-choice legend, .sim-slider label, .sim-group-label {
+  font-size: var(--fs-caption); color: var(--fg-3); font-weight: var(--fw-medium); padding: 0;
+}
+.sim-seg { display: flex; flex-wrap: wrap; gap: 4px; }
+.sim-seg label { position: relative; }
+.sim-seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.sim-seg span {
+  display: inline-block; padding: 6px 12px; border: 1px solid var(--border-2); border-radius: var(--radius-pill);
+  font-size: var(--fs-sm); color: var(--fg-2); background: var(--bg-1); cursor: pointer;
+}
+.sim-seg input:checked + span { background: var(--lc); border-color: var(--lc); color: var(--fg-on-dark); }
+.sim-seg input:focus-visible + span { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+.sim-toggles { display: grid; gap: var(--space-2); }
+.sim-toggle-list { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.sim-toggle {
+  display: inline-flex; align-items: center; gap: var(--space-2); padding: 5px 10px;
+  border: 1px solid var(--border-2); border-radius: var(--radius-sm); font-size: var(--fs-sm); cursor: pointer;
+}
+.sim-toggle:has(input:checked) { border-color: var(--lc); }
+.sim-toggle input { accent-color: var(--lc); margin: 0; }
+.sim-slider { display: grid; gap: var(--space-1); min-width: 200px; }
+.sim-slider output { font-family: var(--font-mono); color: var(--fg-1); }
+.sim-slider input { accent-color: var(--lc); width: 100%; }
+.sim .btn { align-self: flex-end; }
+
+/* ─── Status labels (always text + colour) ─── */
+.st {
+  display: inline-block; font-family: var(--font-mono); font-size: var(--fs-micro); text-transform: uppercase; letter-spacing: 0.04em;
+  padding: 2px 6px; border-radius: var(--radius-xs); border: 1px solid currentColor; white-space: nowrap;
+}
+.st-stopped, .st-yes, .st-open { color: var(--success-strong); }
+.st-limited, .st-partial { color: var(--warning-ink); }
+.st-passes, .st-no, .st-passed { color: var(--danger); }
+.st-unreached, .st-none { color: var(--fg-3); }
+
+/* ─── Attack path ─── */
+.ap-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.ap-step { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: var(--space-3); align-items: start; padding: var(--space-2) 0; border-bottom: 1px solid var(--border-1); }
+.ap-step[data-status="unreached"] { opacity: 0.55; }
+.ap-num { font-family: var(--font-mono); color: var(--fg-3); }
+.ap-by { display: block; font-size: var(--fs-caption); color: var(--fg-3); margin-top: 2px; }
+.ap-summary { font-weight: var(--fw-bold); }
+.ap-note { font-size: var(--fs-sm); color: var(--fg-2); border-left: 2px solid var(--lc); padding-left: var(--space-3); }
+
+/* ─── Result grid (key/value) ─── */
+.sim-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-3); }
+.sim-fact { background: var(--bg-2); border-radius: var(--radius-sm); padding: var(--space-3); display: grid; gap: 2px; }
+.sim-fact small { font-size: var(--fs-caption); color: var(--fg-3); }
+.sim-fact b { font-size: var(--fs-read); }
+.sim-fact .st { justify-self: start; text-transform: none; letter-spacing: 0; font-family: inherit; font-size: var(--fs-caption); white-space: normal; margin-top: var(--space-1); }
+
+@media (max-width: 768px) {
+  .sim { padding: var(--space-4); }
+  .ap-step { grid-template-columns: 24px minmax(0, 1fr); }
+  .ap-step .st { grid-column: 2; justify-self: start; }
+}
+
+@media print {
+  .sim { border: 1px solid var(--border-2); break-inside: avoid; }
+  .sim-controls, .sim-out, .sim-note, .sim .btn { display: none !important; }
+  .sim-print { display: block; font-size: var(--fs-sm); color: var(--fg-2); }
+}

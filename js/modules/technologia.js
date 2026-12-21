@@ -20,6 +20,8 @@ import {
   DATA_PROTECTION,
   OFFENSIVE_TESTING,
 } from '../content/technologia.js';
+import { renderAttackPath } from '../demos/attack-path.js';
+import { renderBackup as renderBackupSim } from '../demos/backup.js';
 
 // ─── Constants ────────────────────────────────────────────
 
@@ -128,6 +130,7 @@ function renderLayers(meta) {
       text: 'Myślenie warstwami chroni przed kupowaniem narzędzi „bo modne”. Każda warstwa powinna odpowiadać konkretnemu ryzyku i obowiązkowi, a luki jednej warstwy domyka kolejna.',
       iconName: 'layers',
     }),
+    renderAttackPath(),
     el('h3', { class: 'sub-h' }, 'Jak warstwy zatrzymują ataki'),
     el('p', { class: 'intro' }, 'Cztery typowe ataki rozpisane na etapy. Rozwiń przykład, żeby zobaczyć łańcuch ataku i warstwy, które go przerywają.'),
     numberedList(scenarios),
@@ -393,6 +396,7 @@ function renderBackup(meta) {
       objective('RPO', backup.rtoRpo.rpo),
       objective('RTO', backup.rtoRpo.rto),
     ]),
+    renderBackupSim(),
   );
 }
 
