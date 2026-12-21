@@ -22,6 +22,7 @@ import {
   CLOUD_RESPONSIBILITY,
   MAIL_IDENTITY,
   API_SECRETS,
+  OT_SECURITY,
 } from '../content/technologia.js';
 import { renderAttackPath } from '../demos/attack-path.js';
 import { renderBackup as renderBackupSim } from '../demos/backup.js';
@@ -437,6 +438,20 @@ function renderMailIdentity(meta) {
   );
 }
 
+// ─── Render: 4.7 ──────────────────────────────────────────
+
+function renderOt(meta) {
+  const o = OT_SECURITY;
+  const side = (eyebrowText, d, tone) => ({ eyebrow: eyebrowText, title: d.title, sub: d.sub, tone, body: bullets(d.points) });
+  return section({ id: meta.id, title: meta.title, block: 'split', tone: 'tint', intro: o.intro },
+    split({ variant: 'versus', left: side('IT', o.it, 'muted'), right: side('OT', o.ot) }),
+    el('h3', { class: 'sub-h' }, o.practiceTitle),
+    bullets(o.practice),
+    callout({ title: o.irTitle, text: o.ir, tone: 'warn', iconName: 'alert-triangle' }),
+    el('p', { class: 'source-note' }, o.sourceNote, sourceLink('nist80082')),
+  );
+}
+
 // ─── Page ─────────────────────────────────────────────────
 
 export function renderTechnologia() {
@@ -448,6 +463,7 @@ export function renderTechnologia() {
     '4.4': renderBackup,
     '4.5': renderCloud,
     '4.6': renderMailIdentity,
+    '4.7': renderOt,
   };
   return el('div', { class: 'module-page' },
     moduleHeader(MODULE_ID),

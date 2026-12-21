@@ -8,9 +8,9 @@ import { el } from '../dom.js';
 import { getModule } from '../course.js';
 import {
   moduleHeader, moduleFooter, section, propertyColumns, compareTable,
-  numberedList, callout, bullets, eyebrow, labelled,
+  numberedList, callout, bullets, eyebrow, labelled, sourceLink,
 } from '../sections.js';
-import { CIA_TRIAD, CIA_SCENARIOS, RISK_RESPONSES, RISK_SCENARIOS } from '../content/fundamenty.js';
+import { CIA_TRIAD, CIA_SCENARIOS, RISK_RESPONSES, RISK_SCENARIOS, AI_THREATS } from '../content/fundamenty.js';
 import { THREATS } from '../content/threats.js';
 import { renderRiskMatrix } from '../demos/risk-matrix.js';
 
@@ -120,7 +120,7 @@ function riskItems() {
 // ─── Render ───────────────────────────────────────────────
 
 export function renderFundamenty() {
-  const [s1, s2, s3] = getModule(MODULE_ID).sections;
+  const [s1, s2, s3, s4] = getModule(MODULE_ID).sections;
 
   return el('div', { class: 'module-page' },
     moduleHeader(MODULE_ID),
@@ -147,6 +147,15 @@ export function renderFundamenty() {
       }),
       renderRiskMatrix(),
       numberedList(riskItems()),
+    ),
+
+    section({ id: s4.id, title: s4.title, intro: AI_THREATS.intro, block: 'propertyColumns', tone: 'tint' },
+      propertyColumns(AI_THREATS.columns.map(c => ({
+        key: c.key, title: c.title, sub: c.sub,
+        body: el('div', {}, c.body.map(t => el('p', {}, t))),
+      }))),
+      callout({ tone: 'key', iconName: 'check-circle', title: AI_THREATS.startTitle, text: AI_THREATS.start }),
+      el('p', { class: 'source-note' }, AI_THREATS.sourceNote, sourceLink('owaspLlm')),
     ),
 
     moduleFooter(MODULE_ID),

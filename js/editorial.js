@@ -22,13 +22,15 @@ export const SOURCES = {
   cisaSbom: { label: 'CISA: SBOM', url: 'https://www.cisa.gov/sbom' },
   nis2SupplyChain: { label: 'NIS2: art. 21 ust. 2 lit. d', url: 'https://eur-lex.europa.eu/eli/dir/2022/2555/oj/pol' },
   doraThirdParty: { label: 'DORA: art. 28 i 30', url: 'https://eur-lex.europa.eu/eli/reg/2022/2554/oj/pol' },
+  owaspLlm: { label: 'OWASP Top 10 dla aplikacji LLM', url: 'https://owasp.org/www-project-top-10-for-large-language-model-applications/' },
+  nist80082: { label: 'NIST SP 800-82r3: bezpieczeństwo OT', url: 'https://csrc.nist.gov/pubs/sp/800/82/r3/final' },
   backupExtension: { label: 'Veeam: praktyka 3-2-1-1-0', url: 'https://www.veeam.com/blog/321-backup-rule.html' },
 };
 
 export const MODULE_NOTES = {
   fundamenty: {
     takeaways: ['Wskaż krytyczne dane i usługi oraz skutki utraty ich poufności, integralności i dostępności.', 'Dla największych ryzyk przypisz kontrolę, osobę odpowiedzialną i sposób sprawdzenia jej działania.'],
-    sources: ['original'],
+    sources: ['original', 'owaspLlm'],
   },
   regulacje: {
     takeaways: ['Ustal, które przepisy obejmują organizację; zapisz podstawę kwalifikacji i terminy.', 'Przypisz osoby odpowiedzialne za ocenę incydentów, zgłoszenia i dowody wykonania obowiązków.'],
@@ -41,7 +43,7 @@ export const MODULE_NOTES = {
   },
   technologia: {
     takeaways: ['Dobieraj narzędzia do ryzyka i procesów, nie tylko do listy produktów.', 'Sprawdź MFA, dostęp administracyjny i odtwarzanie kopii; zmierz wynik względem RPO i RTO.'],
-    sources: ['original', 'backup', 'backupExtension', 'cloudShared', 'cisaMfa', 'dmarc', 'owaspSecrets'],
+    sources: ['original', 'backup', 'backupExtension', 'cloudShared', 'cisaMfa', 'dmarc', 'owaspSecrets', 'nist80082'],
     checked: 'Sprawdzenie punktowe 6.10.2026: zasada 3-2-1, w tym kopia poza siedzibą. Offline lub niezmienialność to osobne zabezpieczenie, opisane w rozszerzeniu 3-2-1-1-0.',
   },
   integracja: {

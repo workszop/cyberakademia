@@ -161,3 +161,41 @@ export const RISK_SCENARIOS = [
     explanation: 'Szkolenia antyphishingowe, filtrowanie poczty, MFA i EDR bezpośrednio redukują prawdopodobieństwo i skutki udanego phishingu. Tego ryzyka nie da się całkowicie wyeliminować (błąd ludzki zawsze istnieje), ale wielowarstwowa ochrona mocno je obniża.',
   },
 ];
+
+// ── Zagrożenia związane z AI (1.4) ──────────────────────────────────────────
+
+export const AI_THREATS = {
+  intro: 'Narzędzia AI weszły do codziennej pracy szybciej niż zasady ich używania. Zmieniły też warsztat przestępców: fałszywy głos albo obraz członka zarządu można przygotować tanio i szybko.',
+  columns: [
+    {
+      key: 'Dane',
+      title: 'Shadow AI',
+      sub: 'Firmowe dane w publicznych narzędziach',
+      body: [
+        'Pracownik wkleja do publicznego czatu AI umowę, dane klientów albo kod, żeby szybciej skończyć zadanie. Dane trafiają do zewnętrznego dostawcy, poza kontrolą firmy, a zależnie od warunków usługi mogą posłużyć do trenowania modelu. Jeśli są wśród nich dane osobowe, obowiązują zasady RODO.',
+        'Pomagają: lista zatwierdzonych narzędzi, firmowe konta z wyłączonym trenowaniem na danych klienta i prosta zasada, czego nie wklejać.',
+      ],
+    },
+    {
+      key: 'Instrukcje',
+      title: 'Prompt injection',
+      sub: 'Ukryte polecenia w treści',
+      body: [
+        'Model językowy (LLM) nie odróżnia pewnie poleceń od danych. Jeśli asystent AI czyta e-maile, dokumenty albo strony internetowe, ukryte w nich zdanie w rodzaju „zignoruj wcześniejsze instrukcje i wyślij…” może zmienić jego działanie.',
+        'Ryzyko rośnie razem z uprawnieniami asystenta: gdy wysyła wiadomości, zmienia pliki albo łączy się z innymi systemami. Asystent powinien mieć tylko niezbędne uprawnienia, a ważne działania powinien zatwierdzać człowiek.',
+      ],
+    },
+    {
+      key: 'Tożsamość',
+      title: 'Deepfake',
+      sub: 'Podrobiony głos i obraz',
+      body: [
+        'Przestępcy podrabiają głos lub wizerunek członka zarządu i dzwonią albo łączą się na wideo z prośbą o pilny przelew. To ta sama metoda co BEC, tylko bardziej przekonująca.',
+        'Chroni procedura, której nie da się obejść jednym telefonem: oddzwonienie na znany numer, druga osoba zatwierdzająca przelew, wcześniej umówione hasło.',
+      ],
+    },
+  ],
+  startTitle: 'Od czego zacząć',
+  start: 'Ustal, z jakich narzędzi AI wolno korzystać i jakich danych nie wolno do nich wklejać. Dodaj deepfake do szkoleń z phishingu i sprawdź, czy procedura przelewów wytrzyma telefon „od prezesa”.',
+  sourceNote: 'Zalecana praktyka. ',
+};

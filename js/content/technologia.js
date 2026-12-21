@@ -472,3 +472,40 @@ export const API_SECRETS = {
     'Po wycieku klucz trzeba unieważnić i wydać nowy. Usunięcie go z kodu nie wystarcza, bo kopia zostaje w historii zmian i u każdego, kto ją pobrał.',
   ],
 };
+
+// ── OT: systemy przemysłowe i medyczne (4.7) ────────────────────────────────
+
+export const OT_SECURITY = {
+  intro: 'NIS2 i KSC obejmują m.in. energetykę, wodociągi, produkcję i ochronę zdrowia. Obok zwykłego IT działają tam systemy sterujące procesami fizycznymi (OT, ICS): sterowniki linii produkcyjnej, pompy, urządzenia medyczne. Zasady znane z IT działają w nich inaczej.',
+  it: {
+    title: 'Biuro i systemy firmowe',
+    sub: 'Na pierwszym miejscu poufność danych',
+    points: [
+      'Poprawki instaluje się w ciągu dni lub tygodni.',
+      'Sprzęt wymienia się co kilka lat.',
+      'Podejrzany komputer można od razu odłączyć od sieci.',
+      'Skanowanie sieci to rutyna.',
+    ],
+  },
+  ot: {
+    title: 'Hala, stacja uzdatniania, szpital',
+    sub: 'Na pierwszym miejscu dostępność i bezpieczeństwo ludzi',
+    points: [
+      'Poprawkę często trzeba uzgodnić z producentem i zainstalować w czasie planowanego postoju.',
+      'Urządzenia pracują kilkanaście lat i dłużej, często na systemach bez wsparcia producenta.',
+      'Odłączenie sterownika może zatrzymać produkcję albo zagrozić ludziom.',
+      'Agresywne skanowanie potrafi zawiesić starsze urządzenia.',
+    ],
+  },
+  practiceTitle: 'Co działa w OT',
+  practice: [
+    'Segmentacja: sieć OT oddzielona od biurowej, połączenia między nimi tylko przez kontrolowane punkty.',
+    'Inwentaryzacja: lista urządzeń, wersji oprogramowania oraz tego, kto i jak się z nimi łączy, także zdalnie.',
+    'Monitoring pasywny: system tylko obserwuje ruch w sieci OT i nie wysyła zapytań do urządzeń.',
+    'Kontrola dostępu zdalnego dla serwisantów: MFA, dostęp tylko na czas prac, zapis sesji.',
+    'Zabezpieczenia zastępcze tam, gdzie poprawki nie da się zainstalować: izolacja urządzenia, ścisłe reguły ruchu, dodatkowy monitoring.',
+  ],
+  irTitle: 'Plan reagowania obejmuje też OT',
+  ir: 'Procedura „odłącz zainfekowany komputer” nie działa wprost na hali produkcyjnej. Plan reagowania ustala z inżynierami procesu, co można wyłączyć, w jakiej kolejności i kto o tym decyduje.',
+  sourceNote: 'Zalecana praktyka. ',
+};

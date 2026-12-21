@@ -335,6 +335,30 @@ export const GLOSSARY = {
     short: 'Lista bibliotek i komponentów, z których zbudowano program, z ich wersjami.',
     long: 'SBOM (Software Bill of Materials) to lista składników programu: bibliotek, komponentów i ich wersji, podobna do listy składników na etykiecie produktu. Gdy w jakiejś bibliotece wychodzi na jaw podatność, SBOM pozwala szybko ustalić, których systemów to dotyczy.'
   },
+  LLM: {
+    full: 'Large Language Model',
+    meaning: 'duży model językowy',
+    short: 'Model AI, który generuje tekst, np. w czatach i asystentach AI.',
+    long: 'LLM (Large Language Model, duży model językowy) to model AI wytrenowany na dużych zbiorach tekstu, który generuje odpowiedzi w języku naturalnym. Działa w czatach AI i asystentach wbudowanych w pocztę czy edytory. Nie odróżnia pewnie poleceń od danych, co wykorzystuje atak prompt injection.'
+  },
+  deepfake: {
+    full: 'deepfake',
+    meaning: 'podrobiony przez AI głos, obraz lub film',
+    short: 'Nagranie głosu, zdjęcie lub film wygenerowane przez AI tak, by przypominały prawdziwą osobę.',
+    long: 'Deepfake to głos, obraz lub film wygenerowany albo przerobiony przez AI tak, by wyglądał i brzmiał jak konkretna osoba. Przestępcy używają go m.in. do podszywania się pod członków zarządu w rozmowach telefonicznych i wideo, żeby wyłudzić przelew.'
+  },
+  OT: {
+    full: 'Operational Technology',
+    meaning: 'technologia operacyjna, systemy sterujące procesami fizycznymi',
+    short: 'Systemy sterujące urządzeniami i procesami fizycznymi: produkcją, pompami, sprzętem medycznym.',
+    long: 'OT (Operational Technology) to sprzęt i oprogramowanie, które sterują procesami fizycznymi: liniami produkcyjnymi, sieciami energetycznymi i wodociągowymi, urządzeniami medycznymi. W OT najważniejsze są dostępność i bezpieczeństwo ludzi, a urządzenia pracują wiele lat, dlatego zabezpiecza się je inaczej niż zwykłe IT.'
+  },
+  ICS: {
+    full: 'Industrial Control Systems',
+    meaning: 'przemysłowe systemy sterowania',
+    short: 'Systemy sterujące procesami przemysłowymi, np. sterowniki PLC i systemy SCADA.',
+    long: 'ICS (Industrial Control Systems) to przemysłowe systemy sterowania: sterowniki PLC, systemy SCADA i inne urządzenia, które nadzorują procesy w zakładach, sieciach przesyłowych i infrastrukturze. To część OT.'
+  },
   ISO: {
     full: 'International Organization for Standardization',
     meaning: 'Międzynarodowa Organizacja Normalizacyjna',

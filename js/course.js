@@ -27,13 +27,14 @@ const MODULES = [
     layer: 'base',
     icon: 'shield',
     time: '~20 min',
-    lead: 'Zanim przejdziemy do skrótów: trzy pojęcia, na których opiera się cała reszta.',
-    desc: 'Triada CIA, najczęstsze zagrożenia i zarządzanie ryzykiem.',
-    concepts: ['Triada CIA', 'Ransomware', 'Phishing', 'Ryzyko'],
+    lead: 'Zanim przejdziemy do skrótów: pojęcia i zagrożenia, na których opiera się cała reszta.',
+    desc: 'Triada CIA, najczęstsze zagrożenia, zarządzanie ryzykiem i zagrożenia związane z AI.',
+    concepts: ['Triada CIA', 'Ransomware', 'Phishing', 'Ryzyko', 'AI'],
     sections: [
       { id: '1.1', title: 'Triada CIA' },
       { id: '1.2', title: 'Najczęstsze zagrożenia' },
       { id: '1.3', title: 'Ryzyko zamiast „czy jesteśmy bezpieczni”' },
+      { id: '1.4', title: 'Zagrożenia związane z AI' },
     ],
   },
   {
@@ -88,10 +89,10 @@ const MODULES = [
     fullTitle: 'Technologia cyberbezpieczeństwa',
     layer: 'tech',
     icon: 'cpu',
-    time: '~35 min',
+    time: '~40 min',
     lead: 'Technologia mówi, czym się to robi: narzędzia, które wykrywają, ograniczają lub blokują ataki.',
     desc: 'Narzędzia, które wykrywają i blokują ataki: SIEM, EDR, zapory sieciowe, MFA i inne.',
-    concepts: ['Obrona warstwowa', 'SIEM', 'EDR', 'MFA', 'Zero Trust', 'Backup 3-2-1', 'Chmura'],
+    concepts: ['Obrona warstwowa', 'SIEM', 'EDR', 'MFA', 'Zero Trust', 'Backup 3-2-1', 'Chmura', 'OT'],
     sections: [
       { id: '4.1', title: 'Obrona warstwowa' },
       { id: '4.2', title: 'Narzędzia według kategorii' },
@@ -99,6 +100,7 @@ const MODULES = [
       { id: '4.4', title: 'Kopie zapasowe 3-2-1' },
       { id: '4.5', title: 'Chmura: kto za co odpowiada' },
       { id: '4.6', title: 'Poczta i tożsamość: współczesne ataki' },
+      { id: '4.7', title: 'OT: systemy przemysłowe i medyczne' },
     ],
   },
   {
