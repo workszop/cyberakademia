@@ -73,7 +73,7 @@ export function renderInjectDeck() {
   root = simFrame({
     id: 'inject-deck',
     title: 'Talia komunikatów: atak ransomware',
-    lead: 'Scenariusz: firma jest podmiotem kluczowym w rozumieniu KSC i padła ofiarą ransomware. Kolejne komunikaty przychodzą w trakcie incydentu. Talia służy do ćwiczeń w grupie, nie ma w niej dobrych ani złych odpowiedzi.',
+    lead: 'W tym ćwiczeniu firma jest podmiotem kluczowym w rozumieniu KSC. Atak zablokował jej pliki. Po każdym komunikacie odpowiedzcie na pytania dla swoich ról. Nie ma jednej poprawnej odpowiedzi.',
     controls: [el('div', { class: 'sim-buttons' }, nextBtn, shuffleBtn, resetBtn)],
     output,
     print: printList(),

@@ -9,108 +9,108 @@
 export const STEPS = [
   {
     n: 1,
-    name: 'Zdiagnozuj status regulacyjny',
-    description: 'Czy podlegamy NIS2/KSC i/lub DORA? Sprawdź sektor (kody PKD), wielkość podmiotu, wyjątki.',
-    detail: 'Decydują: sektor (kody PKD, np. energia: 35.1x, transport: 49-52, zdrowie: 86-87, IT: 62-63), wielkość (podmioty kluczowe: duże, czyli co najmniej 250 pracowników albo ponad 50 mln EUR obrotu i 43 mln EUR sumy bilansowej; podmioty ważne: od średniej wielkości, czyli co najmniej 50 pracowników albo ponad 10 mln EUR obrotu i 10 mln EUR sumy bilansowej; bez względu na wielkość m.in. dostawcy DNS, rejestry domen najwyższego poziomu, kwalifikowani dostawcy usług zaufania) i specjalne wykluczenia (organy bezpieczeństwa narodowego, organy ścigania). Ostateczna kwalifikacja wymaga analizy ustawy lub porady prawnej. Istnieją bezpłatne testery weryfikacji po numerze NIP.',
-    tools: ['Tester NIP (strona UKNF/CERT Polska)', 'Analiza ustawy o KSC', 'Analiza DORA dla sektora finansowego', 'Porada prawna dla skomplikowanych przypadków'],
+    name: 'Sprawdź, które przepisy dotyczą firmy',
+    description: 'Ustal, czy firmę obejmują NIS2/KSC, DORA lub RODO. Sprawdź sektor, wielkość firmy i wyjątki.',
+    detail: 'Zakres zależy między innymi od sektora, kodów PKD, wielkości firmy i rodzaju usług. Niektóre podmioty podlegają przepisom niezależnie od wielkości. Ostateczną kwalifikację potwierdź w ustawie lub z prawnikiem. Tester po numerze NIP może pomóc, ale nie zastępuje analizy.',
+    tools: ['Tester po numerze NIP', 'Ustawa o KSC', 'Analiza DORA dla sektora finansowego', 'Porada prawna w niejasnych przypadkach'],
     keyQuestions: [
-      'W jakich sektorach PKD działa firma?',
-      'Ile pracowników? Jaki roczny obrót?',
-      'Czy jesteśmy dostawcą ICT dla sektora finansowego? (DORA)',
-      'Czy przetwarzamy dane osobowe? (zawsze RODO)'
+      'W jakich sektorach działa firma?',
+      'Ile osób zatrudniamy i jaki mamy obrót?',
+      'Czy dostarczamy usługi cyfrowe sektorowi finansowemu?',
+      'Czy przetwarzamy dane osobowe?'
     ],
-    output: 'Dokument statusu regulacyjnego: lista obowiązujących regulacji, kategoria podmiotu (kluczowy/ważny/nieobjęty), harmonogram terminów.',
-    regulatoryLink: 'NIS2/KSC, DORA i RODO mają różne kryteria zakresu i różne terminy.'
+    output: 'Lista przepisów, które dotyczą firmy, wraz z podstawą decyzji i terminami.',
+    regulatoryLink: 'NIS2/KSC, DORA i RODO mają różny zakres i różne terminy.'
   },
   {
     n: 2,
-    name: 'Oceń ryzyko i zbadaj luki (gap analysis)',
-    description: 'Zidentyfikuj aktywa, zagrożenia i obecny poziom bezpieczeństwa. Porównaj z wymaganiami.',
-    detail: 'Gap analysis to ocena różnicy między obecnym stanem bezpieczeństwa a wymaganym. Krok 1: inwentaryzacja aktywów – co mamy do ochrony (systemy, dane, procesy). Krok 2: ocena zagrożeń – co nam grozi (ransomware, phishing, insider, APT). Krok 3: ocena obecnych kontroli – co już mamy (polityki, narzędzia, procesy). Krok 4: identyfikacja luk – czego brakuje względem wymagań NIS2/DORA/ISO 27001. Krok 5: priorytetyzacja – co naprawić najpierw (wg ryzyka i wymagań regulacyjnych).',
-    tools: ['Framework ISO/IEC 27001 (wymagania SZBI)', 'NIST CSF 2.0 (ocena dojrzałości)', 'CIS Controls v8 (techniczne baseline)', 'Zewnętrzny audyt/konsultant (obiektywna ocena)'],
+    name: 'Ustal, co jest zagrożone i czego brakuje',
+    description: 'Spisz najważniejsze dane, systemy i procesy. Porównaj obecne zabezpieczenia z wymaganiami i ryzykiem.',
+    detail: 'Najpierw spisz to, co firma musi chronić. Potem opisz możliwe zagrożenia, obecne zasady i zabezpieczenia oraz luki. Na końcu ułóż kolejność prac według ryzyka i wymagań. To jest porównanie obecnego stanu z potrzebnym stanem, często nazywane gap analysis.',
+    tools: ['ISO/IEC 27001 jako lista wymagań', 'NIST CSF 2.0 jako mapa działań', 'CIS Controls v8 jako lista podstawowych zabezpieczeń', 'Audyt lub niezależny konsultant'],
     keyQuestions: [
-      'Jakie mamy aktywa krytyczne (systemy, dane)?',
-      'Co w bezpieczeństwie już robimy dobrze?',
-      'Jakie są największe luki względem wymagań NIS2/DORA?',
-      'Co jest największym ryzykiem dla naszej działalności?'
+      'Które dane i systemy zatrzymałyby pracę firmy?',
+      'Co już działa dobrze?',
+      'Czego brakuje względem wymagań?',
+      'Które ryzyko może najbardziej zaszkodzić firmie?'
     ],
-    output: 'Raport gap analysis: lista luk z priorytetami, macierz ryzyk (prawdopodobieństwo × skutek), rekomendacje działań.',
-    regulatoryLink: 'NIS2/KSC wymaga systematycznego szacowania ryzyka. Gap analysis to punkt startowy dla wdrożenia SZBI.'
+    output: 'Lista luk i ryzyk w kolejności ważności oraz plan pierwszych działań.',
+    regulatoryLink: 'NIS2/KSC wymaga systematycznej oceny ryzyka. Porównanie luk pomaga zacząć pracę.'
   },
   {
     n: 3,
-    name: 'Zbuduj strukturę zarządzania (governance)',
-    description: 'Powołaj CISO (lub odpowiedzialną osobę), zdefiniuj role, uzyskaj zaangażowanie zarządu.',
-    detail: 'NIS2 i DORA wprost wymagają zaangażowania zarządu w cyberbezpieczeństwo, więc nie jest to kwestia wyboru. Minimalne kroki: (1) Powołanie osoby odpowiedzialnej za cyberbezpieczeństwo (CISO lub menedżer bezpieczeństwa, zależnie od wielkości organizacji). (2) Formalne przypisanie ról i odpowiedzialności (RACI). (3) Zatwierdzenie polityki bezpieczeństwa przez zarząd. (4) Regularne raportowanie zarządowi (np. kwartalny raport stanu bezpieczeństwa). (5) Szkolenie zarządu z cyberbezpieczeństwa (wymagane przez NIS2). (6) Powołanie DPO (jeśli wymagany przez RODO).',
-    tools: ['Wzór polityki bezpieczeństwa informacji', 'Szablon RACI dla ról bezpieczeństwa', 'Materiały szkoleniowe dla zarządu', 'Wzór raportu bezpieczeństwa dla zarządu'],
+    name: 'Podziel odpowiedzialność',
+    description: 'Wyznacz osobę odpowiedzialną za bezpieczeństwo, role zespołu i sposób informowania zarządu.',
+    detail: 'Zarząd powinien znać swoje zadania i mieć regularną informację o stanie bezpieczeństwa. Wyznacz osobę prowadzącą ten obszar, opisz kto wykonuje zadania, kto podejmuje decyzje i kto dostaje raport. Jeśli wymaga tego RODO, wyznacz także inspektora ochrony danych.',
+    tools: ['Wzór polityki bezpieczeństwa', 'Prosta tabela ról i odpowiedzialności', 'Wzór raportu dla zarządu', 'Materiały szkoleniowe dla zarządu'],
     keyQuestions: [
-      'Kto odpowiada za cyberbezpieczeństwo (z imienia i nazwiska)?',
-      'Czy zarząd rozumie swoje obowiązki wg NIS2/DORA?',
-      'Czy DPO jest wymagany i czy jest powołany?',
-      'Jak bezpieczeństwo jest raportowane do zarządu?'
+      'Kto podejmuje decyzję w sprawie bezpieczeństwa?',
+      'Kto zastępuje tę osobę podczas jej nieobecności?',
+      'Czy potrzebujemy inspektora ochrony danych?',
+      'Kiedy i jak zarząd dostaje raport?'
     ],
-    output: 'Powołany CISO/menedżer bezpieczeństwa, zatwierdzona polityka bezpieczeństwa, RACI ról bezpieczeństwa, harmonogram raportowania do zarządu.',
-    regulatoryLink: 'NIS2 Art. 20: zarząd zatwierdza środki zarządzania ryzykiem i odpowiada osobiście. DORA: zarząd odpowiada za ramy zarządzania ryzykiem ICT.'
+    output: 'Nazwiska osób odpowiedzialnych, zasady bezpieczeństwa i ustalony rytm raportów.',
+    regulatoryLink: 'NIS2 i DORA przewidują odpowiedzialność zarządu za zarządzanie ryzykiem.'
   },
   {
     n: 4,
-    name: 'Wdróż SZBI i podstawowe kontrole techniczne',
-    description: 'System Zarządzania Bezpieczeństwem Informacji + podstawowe „cyber hygiene”: MFA, backup, EDR, patching.',
-    detail: 'Wdrożenie SZBI to największy krok i wymaga czasu oraz zasobów. Zacznij od „cyber hygiene”, która daje efekt od razu: (1) MFA wszędzie, szczególnie na kontach administratorów, w poczcie, VPN i aplikacjach biznesowych. (2) Backup 3-2-1 z testami odtwarzania. (3) EDR zamiast antywirusa na wszystkich stacjach i serwerach. (4) Zarządzanie podatnościami: regularny patching z SLA (krytyczne: 24-72 h). (5) Segmentacja sieci: co najmniej podział na sieć użytkowników, serwery i sieć zarządzania. (6) Polityki: hasła, BYOD, praca zdalna, klasyfikacja danych. Równolegle: dokumentacja SZBI wg ISO 27001 (polityki, procedury, rejestry ryzyk, aktywa).',
-    tools: ['Microsoft Defender for Endpoint / inny EDR', 'Narzędzie MFA (Microsoft Authenticator, Duo)', 'System backupu (Veeam, Azure Backup)', 'Skaner podatności (Tenable, Qualys)', 'CIS Controls IG1 jako minimalna lista kontrolna'],
+    name: 'Ustal zasady i wprowadź podstawowe zabezpieczenia',
+    description: 'Zacznij od MFA, testowanych kopii, aktualizacji i zasad dostępu. Spisz je w jednym systemie zarządzania bezpieczeństwem.',
+    detail: 'Najpierw włącz dodatkowe potwierdzenie logowania na ważnych kontach, sprawdź odtwarzanie kopii, instaluj poprawki i ogranicz dostęp. Prowadź listę urządzeń, systemów, danych i ryzyk. Ustal zasady haseł, pracy zdalnej i korzystania z prywatnych urządzeń. SZBI oznacza tu uporządkowany zestaw zasad, procedur i dowodów, a nie sam dokument.',
+    tools: ['Narzędzie do dodatkowego potwierdzenia logowania (MFA)', 'System kopii zapasowych', 'Ochrona komputerów i serwerów (EDR)', 'Lista urządzeń i programów', 'CIS Controls IG1 jako lista podstaw'],
     keyQuestions: [
-      'Czy MFA jest włączone dla wszystkich kont administracyjnych?',
-      'Czy backup jest regularnie testowany (test odtwarzania)?',
-      'Czy mamy aktualny rejestr aktywów (hardware + software)?',
-      'Ile czasu zajmuje nam wdrożenie krytycznego patcha?'
+      'Czy ważne konta wymagają dodatkowego potwierdzenia logowania?',
+      'Kiedy ostatnio odtworzyliśmy dane z kopii?',
+      'Czy wiemy, jakie urządzenia i programy mamy?',
+      'Ile czasu zajmuje instalacja pilnej poprawki?'
     ],
-    output: 'Wdrożone podstawowe kontrole (MFA, EDR, backup), udokumentowany SZBI (polityki, procedury), rejestr aktywów i ryzyk.',
-    regulatoryLink: 'KSC 2.0: wdrożenie obowiązków, w tym SZBI, do 3.04.2027 dla podmiotów spełniających kryteria w dniu wejścia nowelizacji w życie. Dla późniejszej kwalifikacji terminy liczy się odrębnie. Certyfikacja ISO 27001 może dostarczyć dowodów, ale nie zastępuje oceny wszystkich wymagań KSC.'
+    output: 'Działające podstawowe zabezpieczenia, spis zasobów i udokumentowane zasady.',
+    regulatoryLink: 'KSC 2.0 przewiduje terminy wdrożenia zależne od statusu podmiotu. ISO 27001 może pomóc zebrać dowody, ale nie zastępuje oceny wymagań KSC.'
   },
   {
     n: 5,
-    name: 'Uruchom monitoring i reagowanie na incydenty',
-    description: 'SOC lub MSSP/MDR, playbooki IR, procesy zgłaszania incydentów do CSIRT/KNF.',
-    detail: 'Bez monitoringu organizacja nie widzi ataków, a bez procesu IR nie spełni wymagań regulacyjnych (NIS2/KSC: 24 h i 72 h; DORA: 4 h od sklasyfikowania incydentu jako poważny, najpóźniej 24 h od powzięcia wiedzy o nim). Kroki: (1) Wybór modelu SOC: własny (duże organizacje), MSSP/MDR (MŚP, szybki start), hybrydowy (przejściowo). (2) Konfiguracja SIEM (lub zapewnienie przez MSSP). (3) Wdrożenie SOAR dla automatyzacji podstawowych odpowiedzi. (4) Opracowanie playbooków IR dla minimum: ransomware, phishing/BEC, kradzież danych, atak DDoS. (5) Procedury zgłaszania incydentów do CSIRT (NIS2) lub KNF (DORA) z przypisanymi rolami i wzorami zgłoszeń. (6) Kontakt z właściwym CSIRT: warto go nawiązać przed incydentem, a nie w jego trakcie.',
-    tools: ['SIEM (Microsoft Sentinel, Splunk lub przez MSSP)', 'SOAR (opcjonalnie na początku)', 'Playbooki IR (szablony ENISA, CERT Polska)', 'Wzory zgłoszeń incydentów do CSIRT NASK/GOV', 'Retainer z firmą Incident Response (na wypadek poważnego ataku)'],
+    name: 'Ustal, kto sprawdza alarmy i zgłasza incydenty',
+    description: 'Zapewnij monitoring, instrukcje reagowania i kontakty na wypadek ataku. Ustal dyżur także poza godzinami pracy.',
+    detail: 'Wybierz model: własny zespół, zewnętrzna usługa albo połączenie obu. Przygotuj krótkie instrukcje dla ransomware, phishingu, wycieku danych i przeciążenia usługi. Zapisz kto ocenia alarm, kto podejmuje decyzję i kto wysyła zgłoszenie. Terminy zależą od regulacji, rodzaju zdarzenia i momentu, w którym firma dowiedziała się o incydencie.',
+    tools: ['Monitoring bezpieczeństwa własny lub zewnętrzny', 'Instrukcje reagowania na incydenty', 'Wzory zgłoszeń do właściwego zespołu CSIRT lub KNF', 'Lista kontaktów kryzysowych', 'Umowa wsparcia na wypadek poważnego ataku'],
     keyQuestions: [
-      'Kto monitoruje alerty bezpieczeństwa poza godzinami pracy?',
-      'Ile czasu zajmie nam wykrycie ataku (MTTD)?',
-      'Czy wiemy, jak zgłosić incydent do CSIRT w 24 h?',
-      'Czy mamy playbook dla ransomware, który mówi, co robić krok po kroku?'
+      'Kto sprawdza alarmy poza godzinami pracy?',
+      'Ile czasu może minąć od ataku do alarmu?',
+      'Czy wiemy, komu i kiedy zgłosić incydent?',
+      'Czy mamy instrukcję dla ransomware krok po kroku?'
     ],
-    output: 'Działający monitoring 24/7 (własny lub MSSP), playbooki IR dla kluczowych scenariuszy, procedury zgłaszania incydentów z przypisanymi rolami.',
-    regulatoryLink: 'NIS2/KSC: wczesne ostrzeżenie w 24 h, zgłoszenie incydentu w 72 h, sprawozdanie końcowe w ciągu miesiąca od zgłoszenia (do CSIRT). DORA: wstępne powiadomienie w 4 h od sklasyfikowania incydentu jako poważny (najpóźniej 24 h od powzięcia wiedzy o nim), sprawozdanie śródokresowe w 72 h, sprawozdanie końcowe w ciągu miesiąca (do KNF).'
+    output: 'Ustalony dyżur, instrukcje dla głównych scenariuszy i gotowe kontakty do zgłoszeń.',
+    regulatoryLink: 'Terminy zgłoszeń zależą od regulacji i rodzaju incydentu. Sprawdź zegar zgłoszeń w module Regulacje.'
   },
   {
     n: 6,
-    name: 'Zarządzaj ryzykiem dostawców i łańcuchem dostaw',
-    description: 'Ocena bezpieczeństwa kluczowych dostawców ICT, wymogi w umowach, nadzór, plany wyjścia.',
-    detail: 'NIS2 (art. 21) i DORA wprost wymagają zarządzania ryzykiem dostawców. Kroki: (1) Inwentaryzacja dostawców ICT: kto ma dostęp do systemów lub danych? (2) Klasyfikacja wg krytyczności: kluczowi (np. dostawca ERP, chmura) i standardowi. (3) Ocena bezpieczeństwa kluczowych dostawców: kwestionariusz, certyfikaty (ISO 27001), wyniki audytów. (4) Wymogi bezpieczeństwa w umowach – klauzule: prawo do audytu, SLA bezpieczeństwa, obowiązek informowania o incydentach, plany wyjścia (exit plan). (5) Monitoring ciągły: regularne przeglądy, powiadomienia o incydentach u dostawcy. (6) Dla sektora finansowego (DORA): szczególna uwaga na koncentrację ryzyka (zbyt wiele zależności od jednego dostawcy chmury).',
-    tools: ['Rejestr dostawców z oceną ryzyka (Excel/GRC)', 'Kwestionariusz bezpieczeństwa dostawców', 'Standardowe klauzule bezpieczeństwa w umowach ICT', 'Platforma GRC (opcjonalnie), np. ServiceNow, OneTrust'],
+    name: 'Sprawdź kluczowych dostawców',
+    description: 'Spisz dostawców, którzy mają dostęp do systemów lub danych. Ustal wymagania w umowach i plan na wypadek przerwy w usłudze.',
+    detail: 'Zacznij od listy dostawców i zakresu ich dostępu. Kluczowych dostawców sprawdź dokładniej: poproś o dowody zabezpieczeń, zapisz obowiązek informowania o incydentach i możliwość kontroli. Ustal, jak firma będzie pracować bez ważnej usługi i czy nie zależy zbyt mocno od jednego dostawcy.',
+    tools: ['Rejestr dostawców i ich dostępów', 'Krótka ankieta bezpieczeństwa', 'Klauzule bezpieczeństwa w umowach', 'Plan zastępczy dla kluczowej usługi'],
     keyQuestions: [
-      'Kto z dostawców ma dostęp do naszych krytycznych systemów lub danych?',
-      'Czy wiemy, jak zabezpieczony jest nasz dostawca ERP/chmury?',
-      'Co robimy, gdy kluczowy dostawca przestanie działać (plan wyjścia)?',
-      'Czy umowy z dostawcami ICT zawierają klauzule bezpieczeństwa?'
+      'Którzy dostawcy mają dostęp do ważnych systemów lub danych?',
+      'Jak sprawdzamy zabezpieczenia dostawcy?',
+      'Jak będziemy pracować bez tej usługi?',
+      'Czy umowa opisuje bezpieczeństwo i zgłaszanie incydentów?'
     ],
-    output: 'Rejestr dostawców z klasyfikacją ryzyka, wymagania bezpieczeństwa w umowach kluczowych dostawców, procedura oceny nowych dostawców.',
-    regulatoryLink: 'NIS2/KSC Art. 21 pkt 2d: bezpieczeństwo łańcucha dostaw jako obowiązkowy element SZBI. DORA Art. 28-44: zarządzanie ryzykiem zewnętrznych dostawców ICT, jeden z 5 filarów.'
+    output: 'Lista dostawców z oceną dostępu, wymagania w umowach i plan na wypadek przerwy.',
+    regulatoryLink: 'NIS2/KSC i DORA obejmują ryzyko związane z dostawcami. Szczegółowy zakres zależy od statusu firmy.'
   },
   {
     n: 7,
-    name: 'Testuj, audytuj i stale doskonal',
-    description: 'Regularne testy penetracyjne, audyt SZBI, ćwiczenia kryzysowe, aktualizacja planów po wnioskach.',
-    detail: 'Cyberbezpieczeństwo to ciągły proces doskonalenia, który nie kończy się razem z projektem. (1) Testy penetracyjne: minimum raz w roku dla systemów krytycznych i przy każdej istotnej zmianie infrastruktury. Zewnętrzni testerzy, zakres zgodny z ryzykiem, wnioski wdrażane z SLA. (2) Audyt SZBI: wewnętrzny (co rok) i zewnętrzny (certyfikacja ISO 27001 co 3 lata lub wymagany przez KSC). (3) Ćwiczenia tabletop: symulacje kryzysowe z zarządem (scenariusze: ransomware, wyciek danych, DDoS), minimum raz w roku. (4) Testy odtwarzania DR: minimum raz w roku dla krytycznych systemów, żeby sprawdzić, czy backup naprawdę działa. (5) TLPT: co 3 lata w sektorze finansowym objętym DORA. (6) Lessons learned: wnioski z każdego incydentu, ćwiczenia lub audytu trafiają do polityk, playbooków i konfiguracji.',
-    tools: ['Firmy wykonujące testy penetracyjne (z certyfikatami CREST/OSCE)', 'Standard TIBER-EU dla TLPT (sektor finansowy)', 'Szablony ćwiczeń tabletop (ENISA, BSI)', 'Narzędzia skanowania podatności (Tenable, Qualys)', 'Platforma GRC do śledzenia wniosków i działań naprawczych'],
+    name: 'Ćwicz i sprawdzaj poprawki',
+    description: 'Testuj ochronę, odtwarzanie kopii i plan kryzysowy. Po każdym teście zapisz poprawki i termin ich wykonania.',
+    detail: 'Wybierz testy według ryzyka: kontrolowany test systemu, ćwiczenie rozmowy kryzysowej i próba odtworzenia danych. Po każdym ćwiczeniu zapisz co zadziałało, czego zabrakło, kto poprawi problem i do kiedy. Częstotliwość oraz rodzaj testu mogą wynikać z regulacji, sektora i umów.',
+    tools: ['Kontrolowany test bezpieczeństwa', 'Ćwiczenie kryzysowe przy stole', 'Próba odtworzenia danych', 'Lista poprawek z właścicielami i terminami', 'Zewnętrzny audyt, jeśli jest potrzebny'],
     keyQuestions: [
-      'Kiedy ostatnio testowaliśmy, czy możemy odtworzyć dane z backupu?',
-      'Czy zarząd wie, co robić w przypadku ataku ransomware (ćwiczenie tabletop)?',
-      'Kiedy był ostatni test penetracyjny? Czy wnioski zostały wdrożone?',
-      'Jak długo trwałoby przywrócenie naszego systemu ERP po awarii?'
+      'Kiedy ostatnio sprawdziliśmy odtwarzanie danych?',
+      'Czy zarząd przećwiczył decyzje w razie ransomware?',
+      'Czy po ostatnim teście usunęliśmy znalezione problemy?',
+      'Ile potrwa powrót najważniejszego systemu po awarii?'
     ],
-    output: 'Raporty z testów penetracyjnych z udokumentowanymi wnioskami, certyfikacja ISO 27001 (opcjonalnie), wyniki ćwiczeń tabletop, zaktualizowane plany i playbooki.',
-    regulatoryLink: 'KSC 2.0: pierwszy audyt podmiotu kluczowego w ciągu 24 miesięcy od wejścia ustawy w życie (do 3.04.2028), potem co najmniej raz na 3 lata. DORA: TLPT co 3 lata dla instytucji wskazanych przez organ nadzoru. NIS2: regularne przeglądy i testy skuteczności środków.'
+    output: 'Wyniki testów, lista poprawek z terminami oraz zaktualizowane instrukcje.',
+    regulatoryLink: 'NIS2, KSC i DORA wymagają regularnego sprawdzania skuteczności zabezpieczeń. Konkretne terminy zależą od zakresu przepisów.'
   },
 ];
 
@@ -119,69 +119,60 @@ export const STEPS = [
 export const PRIORITY_MAP = {
   quickWins: [
     {
-      action: 'Włącz MFA dla wszystkich kont administracyjnych i poczty e-mail',
+      action: 'Włącz dodatkowe potwierdzenie logowania na ważnych kontach i poczcie',
       effort: 'Niski',
-      impact: 'Bardzo wysoki: mocno ogranicza ataki z użyciem przejętych haseł',
-      cost: 'Często bezpłatne (wbudowane w Microsoft 365, Google Workspace)',
-      timeToComplete: '1–2 tygodnie'
+      impact: 'Ogranicza skutki kradzieży haseł',
+      cost: 'Często zawarte w używanej usłudze pocztowej; sprawdź warunki licencji',
     },
     {
-      action: 'Przetestuj odtwarzanie z backupu',
+      action: 'Sprawdź, czy da się odtworzyć dane z kopii',
       effort: 'Niski',
-      impact: 'Wysoki: dowiesz się, czy backup naprawdę działa, zanim będzie potrzebny',
-      cost: 'Czas IT',
-      timeToComplete: '1 dzień'
+      impact: 'Poznasz rzeczywisty czas powrotu do pracy',
+      cost: 'Czas osoby odpowiedzialnej za systemy',
     },
     {
-      action: 'Wdróż EDR na stacjach roboczych i serwerach',
+      action: 'Włącz ochronę komputerów i serwerów',
       effort: 'Średni',
-      impact: 'Bardzo wysoki: wykrywa i blokuje nowoczesne ataki, które antywirus przepuszcza',
-      cost: 'Licencja na każde urządzenie (np. Microsoft Defender for Endpoint jest w pakiecie M365 E5)',
-      timeToComplete: '2–4 tygodnie'
+      impact: 'Pomaga wykrywać podejrzane zachowania urządzeń',
+      cost: 'Licencja na urządzenie lub element używanego pakietu',
     },
     {
-      action: 'Ustal, czy firmę obejmują regulacje (NIS2/KSC, DORA)',
+      action: 'Ustal, które przepisy dotyczą firmy',
       effort: 'Niski',
-      impact: 'Wysoki: bez tego nie wiesz, jakie masz terminy i kary',
-      cost: 'Czas prawnika lub CISO',
-      timeToComplete: '1–2 tygodnie'
+      impact: 'Poznasz obowiązki i terminy',
+      cost: 'Czas osoby odpowiedzialnej lub konsultacja prawna',
     },
     {
-      action: 'Spisz kluczowych dostawców ICT z dostępem do sieci lub danych',
+      action: 'Spisz dostawców, którzy mają dostęp do systemów lub danych',
       effort: 'Niski',
-      impact: 'Średni: punkt wyjścia do zarządzania ryzykiem w łańcuchu dostaw',
-      cost: 'Czas IT i zakupów',
-      timeToComplete: '1 tydzień'
+      impact: 'Pokaże, od kogo zależy działanie firmy',
+      cost: 'Czas osób od systemów i zakupów',
     },
   ],
   longTerm: [
     {
-      action: 'Wdrożenie pełnego SZBI wg ISO/IEC 27001',
+      action: 'Uporządkowanie zasad bezpieczeństwa według ISO/IEC 27001',
       effort: 'Bardzo wysoki',
-      impact: 'Bardzo wysoki: podstawa dojrzałego programu bezpieczeństwa',
-      cost: 'Od kilkudziesięciu do kilkuset tysięcy PLN (zależnie od wielkości organizacji)',
-      timeToComplete: '12–24 miesiące'
+      impact: 'Łączy zasady, role i dowody ich działania',
+      cost: 'Zależny od wielkości firmy i zakresu prac',
     },
     {
-      action: 'Uruchomienie SOC (własnego lub MSSP)',
+      action: 'Zapewnienie stałego monitoringu bezpieczeństwa',
       effort: 'Wysoki',
-      impact: 'Bardzo wysoki: monitoring 24/7 i szybkie wykrywanie ataków',
-      cost: 'Własny SOC: kilka mln PLN rocznie; MSSP: od kilkudziesięciu tys. PLN miesięcznie',
-      timeToComplete: '3–12 miesięcy'
+      impact: 'Alarm może zostać sprawdzony także poza godzinami pracy',
+      cost: 'Zespół wewnętrzny lub opłata za usługę zewnętrzną',
     },
     {
-      action: 'Wdrożenie architektury Zero Trust',
+      action: 'Ograniczenie dostępu do tego, co potrzebne w danym zadaniu',
       effort: 'Bardzo wysoki',
-      impact: 'Bardzo wysoki: zmienia cały model bezpieczeństwa',
-      cost: 'Zależny od skali (projekt wieloletni)',
-      timeToComplete: '2–5 lat (stopniowe wdrożenie)'
+      impact: 'Ogranicza zasięg szkód po przejęciu konta',
+      cost: 'Zależny od liczby systemów i sposobu pracy',
     },
     {
-      action: 'Certyfikacja ISO/IEC 27001',
+      action: 'Niezależna certyfikacja zasad bezpieczeństwa',
       effort: 'Wysoki',
-      impact: 'Wysoki: zewnętrzne potwierdzenie skuteczności SZBI, uznawane przez regulatorów',
-      cost: 'Audyt certyfikacyjny: od kilku do kilkudziesięciu tys. PLN',
-      timeToComplete: '12–18 miesięcy po wdrożeniu SZBI'
+      impact: 'Zewnętrzny audyt potwierdza zgodność z wybraną normą',
+      cost: 'Koszt przygotowania i audytu zależny od zakresu',
     },
   ],
 };

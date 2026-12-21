@@ -10,10 +10,10 @@ import { getModule } from '../course.js';
 import {
   moduleHeader, moduleFooter, section,
   propertyColumns, compareTable, caseStudy, numberedList, process,
-  bullets, callout, labelled,
+  bullets, callout, labelled, moreInfo,
 } from '../sections.js';
 import { NIST_FUNCTIONS } from '../content/regulacje.js';
-import { CONNECTIONS, MORAL, RANSOMWARE_CASE, ANTIPATTERNS, MATURITY_LEVELS } from '../content/spiecie.js';
+import { CONNECTIONS, RANSOMWARE_CASE, ANTIPATTERNS, MATURITY_LEVELS } from '../content/spiecie.js';
 
 // ─── Constants ────────────────────────────────────────────
 
@@ -22,78 +22,83 @@ const MODULE_ID = 'integracja';
 // Official NIST CSF 2.0 function identifiers.
 const NIST_KEYS = { govern: 'GV', identify: 'ID', protect: 'PR', detect: 'DE', respond: 'RS', recover: 'RC' };
 
-const MAX_EXAMPLES = 3;
-
-// ─── Helpers ──────────────────────────────────────────────
-
-function more(...children) {
-  return el('details', { class: 'step-more' }, el('summary', {}, 'Więcej'), ...children);
-}
-
-// ─── Sections ─────────────────────────────────────────────
-
 function nistSection(meta) {
-  const items = NIST_FUNCTIONS.map(f => ({
-    key: NIST_KEYS[f.id] || f.name.charAt(0),
-    title: f.name,
-    body: [
-      el('p', {}, f.description),
-      bullets(f.examples.slice(0, MAX_EXAMPLES)),
-      more(el('p', {}, f.detail)),
-    ],
+  const shortNames = {
+    govern: 'Zarządzaj',
+    identify: 'Poznaj sytuację',
+    protect: 'Chroń',
+    detect: 'Wykrywaj',
+    respond: 'Reaguj',
+    recover: 'Odtwarzaj',
+  };
+  const questions = {
+    govern: 'Kto decyduje, jakie ryzyko możemy przyjąć?',
+    identify: 'Bez jakich danych, usług i dostawców nie możemy pracować?',
+    protect: 'Jak ograniczamy dostęp do ważnych danych?',
+    detect: 'Po czym poznamy, że coś jest nie tak?',
+    respond: 'Kto ograniczy szkody i powiadomi właściwe osoby?',
+    recover: 'Kiedy klienci znów skorzystają z usługi?',
+  };
+  const items = NIST_FUNCTIONS.map((f, i) => ({
+    key: String(i + 1), title: shortNames[f.id], body: el('p', {}, questions[f.id]),
   }));
-  return section({
-    ...meta,
-    intro: 'NIST CSF 2.0 definiuje sześć funkcji zarządzania cyberbezpieczeństwem. Govern (Zarządzaj) doszła w wersji 2.0, pozostałe pięć znano już z wersji 1.1.',
-    block: 'propertyColumns',
-  }, propertyColumns(items, { cols: 3 }));
+  return section({ ...meta, intro: 'Te sześć pytań pomaga sprawdzić, czy o czymś nie zapomnieliśmy. To sposób organizacji pracy, nie przepis prawa.', block: 'propertyColumns' },
+    propertyColumns(items, { cols: 3 }),
+    moreInfo('Jak nazywa te działania NIST CSF 2.0?', NIST_FUNCTIONS.map(f =>
+      el('article', {}, el('h3', {}, `${NIST_KEYS[f.id]}: ${f.name}`),
+        el('p', {}, f.description), bullets(f.examples), el('p', {}, f.detail)))),
+  );
 }
 
 function connectionsSection(meta) {
-  const rows = CONNECTIONS.map(c => ({
-    th: c.label,
-    cells: [c.regulatory, c.organizational, c.technology, c.example],
-    detail: [
-      el('p', {}, c.regulatoryDetail),
-      labelled('Błędne podejście: ', c.wrongApproach),
-    ],
-  }));
-  return section({
-    ...meta,
-    intro: 'Dojrzałe bezpieczeństwo wymaga połączenia trzech warstw. Każdy wiersz łączy wymóg regulacyjny (co nakazuje prawo) z tym, co robi organizacja (proces i role), oraz z technologią, która ten proces obsługuje. Rozwiń wiersz, żeby zobaczyć szczegóły przepisów i typowy błąd.',
-    block: 'compareTable',
-    tone: 'tint',
-  },
+  const questions = {
+    c1: 'Kto zastąpi osobę na dyżurze?',
+    c2: 'Kto oceni, czy trzeba zgłosić incydent?',
+    c3: 'Kto sprawdzi dostęp dostawcy do danych?',
+    c4: 'Kto przywróci usługi po awarii?',
+    c5: 'Kto odbierze dostęp po odejściu pracownika?',
+    c6: 'Kto dopilnuje poprawek po teście?',
+  };
+  return section({ ...meta, block: 'compareTable', tone: 'tint' },
+    callout({ title: 'Jest druga w nocy. System wysyła alarm.',
+      text: 'Osoba na dyżurze sprawdza, co się stało, i decyduje, kogo powiadomić. Kto odbierze alarm, jeśli ta osoba zachoruje?' }),
     compareTable({
-      head: ['Obszar', 'Regulacja (co i kto)', 'Organizacja (kto i jak)', 'Technologia (czym)', 'Przykład'],
-      rows,
-      caption: 'Powiązania: regulacja, organizacja, technologia',
-      minWidth: 760,
+      head: ['Pytanie do zespołu', 'Co trzeba ustalić'],
+      rows: CONNECTIONS.map(c => ({
+        th: questions[c.id], cells: [c.organizational],
+        detailLabel: `Przykład: ${c.label}`,
+        detail: [
+          labelled('Cel: ', c.regulatory),
+          labelled('Narzędzia: ', c.technology),
+          labelled('Przykład: ', c.example),
+          labelled('Częsty błąd: ', c.wrongApproach),
+          el('p', {}, c.regulatoryDetail, ' ', el('a', { href: '#/regulacje?s=2.2' }, 'Sprawdź zakres przepisów')),
+        ],
+      })),
+      caption: 'Kto odpowiada za zadanie i jak pomaga technologia', minWidth: 540,
     }),
-    callout({ title: 'Morał', text: MORAL, tone: 'key', iconName: 'key' }),
   );
 }
 
 function caseSection(meta) {
   return section({
     ...meta,
-    intro: 'Atak ransomware krok po kroku: od pierwszego alertu, przez ocenę szkód, po wnioski. Przy każdym etapie właściwa decyzja i to, czego unikać.',
     block: 'caseStudy',
-  }, caseStudy(RANSOMWARE_CASE));
+  }, caseStudy(RANSOMWARE_CASE),
+    el('a', { href: '#/technologia?s=4.7' }, 'Dlaczego reakcja na hali lub w szpitalu może być inna?'));
 }
 
 function antipatternsSection(meta) {
   const items = ANTIPATTERNS.map(a => ({
     title: a.name,
-    summary: a.description,
+    summary: a.fix,
     detail: [
       labelled('Przykład: ', a.example),
-      labelled('Jak naprawić: ', a.fix),
+      el('p', {}, a.description),
     ],
   }));
   return section({
     ...meta,
-    intro: 'Cztery błędy, przez które pieniądze i praca włożone w bezpieczeństwo nie dają ochrony. Przy każdym jest przykład i sposób naprawy.',
     block: 'numberedList',
     tone: 'wash',
   }, numberedList(items));
@@ -102,17 +107,14 @@ function antipatternsSection(meta) {
 function maturitySection(meta) {
   const steps = MATURITY_LEVELS.map(m => ({
     num: m.level,
-    meta: `Poziom ${m.level}`,
     title: m.name,
-    text: m.description,
-    detail: [
-      bullets(m.characteristics),
-      labelled('Następny krok: ', m.nextStep),
-    ],
+    text: labelled('Następny krok: ', m.nextStep),
+    detailLabel: 'Po czym poznać ten poziom?',
+    detail: [el('p', {}, m.description), bullets(m.characteristics)],
   }));
   return section({
     ...meta,
-    intro: 'Uproszczona skala czterech poziomów. Pomaga ocenić, gdzie organizacja jest dziś i co zrobić w następnej kolejności.',
+    intro: 'Uproszczona skala pomaga nazwać obecny sposób pracy i wybrać jeden następny krok. Poziom nie jest certyfikatem ani oceną zgodności z prawem.',
     block: 'process',
   }, process(steps, { direction: 'vertical' }));
 }

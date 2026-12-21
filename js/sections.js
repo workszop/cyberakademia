@@ -29,6 +29,11 @@ export function sectionDomId(sectionId) {
 
 // ─── Small pieces ─────────────────────────────────────────
 
+export function moreInfo(label, ...children) {
+  return el('details', { class: 'step-more', 'data-optional': '' },
+    el('summary', {}, label), children.flat().map(child => para(child)));
+}
+
 export function eyebrow(text, cls = '') {
   return el('div', { class: `eyebrow ${cls}`.trim() }, text);
 }
@@ -89,29 +94,9 @@ export function moduleHeader(moduleId) {
         el('small', { 'data-progress-label': mod.id }, ''),
       ),
     ),
-    layerMap(mod),
   );
 }
 
-/** "Gdzie jestem" box: the three layers with the current one highlighted. */
-function layerMap(mod) {
-  const rows = [
-    { layer: 'reg', label: 'Regulacje', rel: 'wymusza' },
-    { layer: 'org', label: 'Organizacja', rel: 'sięga po' },
-    { layer: 'tech', label: 'Technologia' },
-  ];
-  return el('div', { class: 'where', 'aria-label': 'Miejsce modułu w kursie' },
-    eyebrow('Gdzie jestem'),
-    rows.flatMap(r => [
-      el('div', { class: `where-row${mod.layer === r.layer ? ' here' : ''}`, 'data-layer': r.layer },
-        el('i', {}), r.label),
-      r.rel ? el('div', { class: 'where-rel' }, el('span', { class: 'arr' }), ' ', r.rel) : null,
-    ]),
-    mod.layer === 'base' || mod.layer === 'synth'
-      ? el('p', { class: 'where-note' }, mod.layer === 'base' ? 'Ten moduł jest podstawą dla wszystkich trzech warstw.' : 'Ten moduł łączy wszystkie trzy warstwy.')
-      : null,
-  );
-}
 
 /**
  * Numbered section. block = data-block type for the DOM contract.
@@ -142,17 +127,15 @@ export function moduleFooter(moduleId) {
   const link = (mod, dir) => mod
     ? el('a', { class: `mf-link mf-${dir}`, href: mod.route, 'data-layer': mod.layer },
         eyebrow(dir === 'prev' ? '← Poprzedni moduł' : 'Następny moduł →'),
-        el('b', {}, `${mod.num}. ${mod.title}`),
-        el('span', {}, mod.desc))
+        el('b', {}, `${mod.num}. ${mod.title}`))
     : el('a', { class: `mf-link mf-${dir}`, href: dir === 'prev' ? '#/' : '#/slownik', 'data-layer': dir === 'prev' ? 'base' : 'ref' },
         eyebrow(dir === 'prev' ? '← Start' : 'Materiały →'),
-        el('b', {}, dir === 'prev' ? 'Mapa kursu' : 'Słownik'),
-        el('span', {}, dir === 'prev' ? 'Wróć do przeglądu warstw.' : 'Wszystkie skróty i pojęcia w jednym miejscu.'));
+        el('b', {}, dir === 'prev' ? 'Mapa kursu' : 'Słownik'));
   const notes = MODULE_NOTES[moduleId];
   return el('div', { class: 'module-close' },
     notes ? [
       el('aside', { class: 'module-takeaways', 'data-module-takeaways': moduleId, 'aria-labelledby': `${moduleId}-takeaways` },
-        el('h2', { id: `${moduleId}-takeaways` }, 'Co to oznacza dla organizacji'),
+        el('h2', { id: `${moduleId}-takeaways` }, 'Zapytaj swój zespół'),
         bullets(notes.takeaways),
       ),
       el('details', { class: 'module-sources', 'data-module-sources': moduleId },
@@ -205,8 +188,8 @@ export function compareTable({ head, rows, caption, minWidth = 720, cls = '', mo
     let toggle = null;
     if (r.detail) {
       const detailId = nextId('row');
-      toggle = el('button', { class: 'row-toggle', type: 'button', 'aria-expanded': 'false', 'aria-controls': detailId },
-        icon('chevron-down', 14), el('span', { class: 'sr-only' }, 'Pokaż szczegóły'));
+      toggle = el('button', { class: 'row-toggle', type: 'button', 'aria-expanded': 'false', 'aria-controls': detailId,
+        'aria-label': r.detailLabel || `Szczegóły: ${spacedText(r.th)}` }, icon('chevron-down', 14));
       const detailRow = el('tr', { class: 'row-detail', id: detailId, hidden: true },
         el('td', { colspan: String(head.length) }, el('div', { class: 'row-detail-body' }, r.detail)));
       toggle.addEventListener('click', () => {
@@ -302,9 +285,7 @@ export function process(steps, { direction = 'horizontal' } = {}) {
         para(s.text, 'step-text'),
       );
       if (s.detail) {
-        body.appendChild(el('details', { class: 'step-more' },
-          el('summary', {}, 'Więcej'),
-          para(s.detail)));
+        body.appendChild(moreInfo(s.detailLabel || `Jak wygląda ten krok: ${s.title}?`, s.detail));
       }
       return el('li', { class: 'step' },
         el('span', { class: 'step-num no-terms' }, String(s.num ?? i + 1)),
@@ -452,8 +433,8 @@ export function caseStudy({ title, intro, stages }) {
         el('div', { class: 'case-body' },
           el('h3', {}, s.title),
           el('p', { class: 'case-situation' }, s.situation),
-          el('div', { class: 'case-decision' }, icon('check-circle', 16), el('div', {}, el('b', {}, 'Właściwa decyzja: '), s.decision)),
-          s.explanation ? el('p', { class: 'case-expl' }, s.explanation) : null,
+          el('div', { class: 'case-decision' }, icon('check-circle', 16), el('div', {}, el('b', {}, 'Decyzja zespołu: '), s.decision)),
+          s.explanation ? moreInfo(s.detailLabel || 'Dlaczego taka decyzja?', s.explanation) : null,
           s.avoid ? labelled('Czego unikać: ', s.avoid, 'case-avoid') : null,
         ),
       )),
@@ -472,7 +453,7 @@ export function layerStack(layers) {
       el('div', { class: 'ls-main' },
         el('div', { class: 'ls-title' }, el('b', {}, l.title), l.category ? el('span', { class: 'ls-cat' }, l.category) : null),
         para(l.text, 'ls-text'),
-        l.detail ? el('details', { class: 'step-more' }, el('summary', {}, 'Więcej'), el('p', {}, l.detail)) : null,
+        l.detail ? el('details', { class: 'step-more' }, el('summary', {}, l.detailLabel || 'Jak działa to zabezpieczenie?'), el('p', {}, l.detail)) : null,
       ),
       el('div', { class: 'ls-tags' },
         l.blocks?.length ? el('div', { class: 'ls-tag-row ok' }, el('span', { class: 'ls-tag-label' }, 'Blokuje'), chips(l.blocks)) : null,

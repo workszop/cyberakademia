@@ -58,9 +58,17 @@ function sectionsInPage() {
  * Returns the id of the enclosing numbered section, or null when there is no such target.
  */
 function scrollToSection(targetId, { smooth = true, focus = false } = {}) {
-  const target = document.getElementById(sectionDomId(targetId));
+  const target = targetId === 'worksheet'
+    ? document.getElementById('worksheet')
+    : document.getElementById(sectionDomId(targetId));
   if (!target) return null;
   pauseReading();
+  for (let node = target; node; node = node.parentElement) {
+    if (node.tagName === 'DETAILS') node.open = true;
+  }
+  if (targetId === 'worksheet' && target.dataset.editing === 'false') {
+    target.querySelector('[aria-controls="worksheet-steps"]')?.click();
+  }
   target.scrollIntoView({ behavior: smooth && !REDUCED_MOTION.matches ? 'smooth' : 'instant', block: 'start' });
   if (focus) {
     if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
@@ -128,7 +136,7 @@ function renderSidebar() {
       : el('span', { class: 'nav-icon' }, icon(mod.icon, 16)),
     el('span', { class: 'nav-text' },
       el('span', { class: 'nav-label' }, mod.title),
-      el('span', { class: 'nav-sub' }, mod.sections.length ? '' : LAYERS[mod.layer].question),
+      el('span', { class: 'nav-sub' }, mod.sections.length ? '' : mod.desc),
     ),
     statusEl(mod),
   );
@@ -199,7 +207,7 @@ function syncSidebar() {
 function renderTopbar() {
   const mod = shell.page;
   const group = mod ? getGroupOf(mod.id) : null;
-  const crumbs = el('nav', { class: 'crumbs', 'aria-label': 'Okruszki' },
+  const crumbs = el('nav', { class: 'crumbs', 'aria-label': 'Miejsce w kursie' },
     el('a', { href: '#/' }, 'CyberAkademia'),
     el('span', { class: 'crumb-separator', 'aria-hidden': 'true' }, icon('chevron-right', 14)),
     mod
@@ -436,6 +444,7 @@ function renderHelp() {
   const row = (keys, text) => [el('dt', {}, ...keys.map(k => el('kbd', {}, k))), el('dd', {}, text)];
   refs.help.replaceChildren(
     el('h2', { id: 'help-title' }, 'Skróty klawiszowe'),
+    el('p', {}, 'Podkreślone pojęcie ma krótkie wyjaśnienie. Dotknij go, najedź kursorem lub wybierz klawiszem Tab. Escape zamyka podpowiedź.'),
     el('dl', {},
       row(['J'], 'następna sekcja'),
       row(['K'], 'poprzednia sekcja'),

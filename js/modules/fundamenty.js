@@ -8,7 +8,7 @@ import { el } from '../dom.js';
 import { getModule } from '../course.js';
 import {
   moduleHeader, moduleFooter, section, propertyColumns, compareTable,
-  numberedList, callout, bullets, eyebrow, labelled, sourceLink,
+  numberedList, callout, bullets, eyebrow, labelled, sourceLink, moreInfo,
 } from '../sections.js';
 import { CIA_TRIAD, CIA_SCENARIOS, RISK_RESPONSES, RISK_SCENARIOS, AI_THREATS } from '../content/fundamenty.js';
 import { THREATS } from '../content/threats.js';
@@ -21,17 +21,13 @@ const CIA_ORDER = ['C', 'I', 'A'];
 const EXAMPLES_PER_PROPERTY = 2;
 
 const INTRO_CIA =
-  'Bezpieczeństwo informacji sprowadza się do ochrony trzech właściwości (stąd „triada CIA”). ' +
-  'Większość ataków i mechanizmów obrony da się przypisać do jednej z tych trzech kategorii, dlatego triada jest punktem odniesienia dla całej dziedziny.';
+  'Wyobraź sobie listę wypłat. Czy widzą ją tylko właściwe osoby? Czy kwoty i numery kont są poprawne? Czy da się ją otworzyć w dniu przelewów?';
 
 const INTRO_THREATS =
-  'Trzy właściwości CIA atakuje wciąż ten sam zestaw zagrożeń. ' +
-  'Rozwiń wiersz, aby zobaczyć opis zagrożenia, pełny opis skutków i przykład z praktyki.';
+  'Sześć zagrożeń powtarza się w wielu organizacjach. W tabeli zobaczysz, jak dochodzi do ataku, co się dzieje i co sprawdzić najpierw.';
 
 const INTRO_RISK =
-  'Dojrzałe podejście nie pyta „czy jesteśmy bezpieczni” (odpowiedź zawsze brzmi „nie w 100%”), tylko zarządza ryzykiem. ' +
-  'Ryzyka nie da się sprowadzić do zera w całej organizacji: pojedyncze ryzyko można obniżać, przenosić (ubezpieczenie), akceptować albo unikać, rezygnując z działania, które je wywołuje. ' +
-  'Dlatego wszystkie nowoczesne regulacje mówią o „zarządzaniu ryzykiem”, a nie o konkretnej liście produktów.';
+  'Ryzyka nie da się wyzerować. Oceń szansę zdarzenia i jego skutek, a potem wybierz: obniż, przenieś koszt, zaakceptuj albo unikaj działania.';
 
 // ─── Helpers ──────────────────────────────────────────────
 
@@ -48,49 +44,47 @@ function violationText(raw) {
 function ciaColumn(key) {
   const p = CIA_TRIAD[key];
   const examples = CIA_SCENARIOS.filter(s => s.answer === key).slice(0, EXAMPLES_PER_PROPERTY);
+  const detail = [
+    labelled('Angielska nazwa: ', p.name),
+    label('Pytania kontrolne'),
+    bullets(p.questions || []),
+    label('Pełna lista zabezpieczeń'),
+    bullets(p.controls),
+    label('Więcej przykładów'),
+    examples.map(s => labelled(`${s.text} `, s.explanation, 'example')),
+  ];
   return {
-    key: p.id,
+    key: String(CIA_ORDER.indexOf(key) + 1),
     title: p.namePL,
-    sub: p.name,
+    sub: null,
     body: [
       el('p', {}, p.description),
       label('Naruszenie'),
       el('p', {}, violationText(p.violationExample)),
-      p.questions?.length ? [label('Pytania'), bullets(p.questions)] : null,
-      label('Zabezpieczenia'),
-      bullets(p.controls),
-      examples.length ? label('Przykłady incydentów') : null,
-      examples.map(s => labelled(`${s.text} `, s.explanation, 'example')),
+      label('Najważniejsze zabezpieczenia'),
+      bullets(p.primaryControls || p.controls.slice(0, 3)),
+      moreInfo('Jak to sprawdzić?', detail),
     ].flat(2).filter(Boolean),
   };
 }
 
 // ─── 1.2 Najczęstsze zagrożenia ───────────────────────────
 
-/** "Dostępność (A) – …; Poufność (C) – …" → one tag per violated property. */
-function ciaTags(text) {
-  const names = [...text.matchAll(/(Poufność|Integralność|Dostępność) \(([CIA])\)/g)].map(m => `${m[1]} (${m[2]})`);
-  return names.length
-    ? names.map(n => el('div', {}, el('span', { class: 'cell-tag' }, el('i'), n)))
-    : text;
-}
-
-/** First sentence goes to the table cell, the rest to the expandable detail. */
-function splitFirstSentence(text) {
-  const m = text.match(/^(.+?\.)\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ])(.*)$/s);
-  return m ? [m[1], m[2]] : [text, ''];
-}
-
 function threatRows() {
   return THREATS.map(t => {
-    const [effectShort, effectMore] = splitFirstSentence(t.effect);
     return {
-      th: t.name,
-      cells: [t.entryPoint, effectShort, ciaTags(t.cia), t.defense],
+      th: el('div', { class: 'threat-row-head' },
+        el('b', {}, t.name),
+        el('span', { class: 'threat-summary' }, t.visible || t.front),
+      ),
+      detailLabel: `Szczegóły zagrożenia: ${t.name}`,
+      cells: [t.entryPointShort || t.entryPoint, t.effectShort || t.effect, t.defenseShort || t.defense],
       detail: [
-        el('p', {}, t.front),
-        effectMore ? labelled('Skutek: ', effectMore) : null,
+        labelled('Jak rozpoznać: ', t.detailLabel ? `${t.detailLabel}. ${t.front}` : t.front),
+        labelled('Jak dochodzi do ataku: ', t.entryPoint),
+        labelled('Pełny skutek: ', t.effect),
         labelled('Narusza: ', t.cia),
+        labelled('Techniczna obrona: ', t.defense),
         labelled('Przykład: ', t.example, 'example'),
       ].filter(Boolean),
     };
@@ -104,9 +98,9 @@ function riskItems() {
     const cases = RISK_SCENARIOS.filter(s => s.correctResponse === r.id);
     return {
       title: r.name,
-      summary: r.description,
+      summary: r.short || r.description,
       detail: [
-        labelled('Kiedy stosować: ', r.whenToUse),
+        labelled('Kiedy wybrać: ', r.whenToUse),
         eyebrow('Przykłady'),
         bullets(r.examples),
         labelled('Koszt: ', r.cost),
@@ -131,8 +125,8 @@ export function renderFundamenty() {
 
     section({ id: s2.id, title: s2.title, intro: INTRO_THREATS, block: 'compareTable', tone: 'tint' },
       compareTable({
-        caption: 'Najczęstsze zagrożenia: punkt wejścia, skutek, naruszane właściwości CIA i obrona',
-        head: ['Zagrożenie', 'Punkt wejścia', 'Skutek', 'Narusza (CIA)', 'Obrona'],
+        caption: 'Najczęstsze zagrożenia: jak dochodzi do ataku, co się dzieje i co sprawdzić',
+        head: ['Zagrożenie', 'Jak dochodzi do ataku', 'Co się dzieje', 'Co może pomóc'],
         rows: threatRows(),
         minWidth: 750,
       }),
@@ -143,7 +137,7 @@ export function renderFundamenty() {
         tone: 'key',
         iconName: 'bar-chart-2',
         title: 'Ryzyko = prawdopodobieństwo × skutek',
-        text: 'Im bardziej prawdopodobne zdarzenie i im dotkliwsze jego skutki, tym wyższe ryzyko. Na tej podstawie wybiera się jedną z czterech odpowiedzi.',
+        text: 'Im większa szansa zdarzenia i im dotkliwszy skutek, tym wyższe ryzyko. Wybierz jedną z czterech odpowiedzi.',
       }),
       renderRiskMatrix(),
       numberedList(riskItems()),
@@ -151,8 +145,11 @@ export function renderFundamenty() {
 
     section({ id: s4.id, title: s4.title, intro: AI_THREATS.intro, block: 'propertyColumns', tone: 'tint' },
       propertyColumns(AI_THREATS.columns.map(c => ({
-        key: c.key, title: c.title, sub: c.sub,
-        body: el('div', {}, c.body.map(t => el('p', {}, t))),
+        key: c.key, title: c.title, sub: null,
+        body: el('div', {},
+          el('p', {}, c.body[0]),
+          c.technicalTerm ? moreInfo(`${c.technicalTerm}: dodatkowy kontekst`, c.body.slice(1).map(t => el('p', {}, t))) : c.body.slice(1).map(t => el('p', {}, t)),
+        ),
       }))),
       callout({ tone: 'key', iconName: 'check-circle', title: AI_THREATS.startTitle, text: AI_THREATS.start }),
       el('p', { class: 'source-note' }, AI_THREATS.sourceNote, sourceLink('owaspLlm')),

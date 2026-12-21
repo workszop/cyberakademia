@@ -44,7 +44,7 @@ export function renderSocExplorer() {
       tie
         ? el('p', {}, 'Przy tych ustawieniach żaden model nie ma wyraźnej przewagi. Przesuń suwaki, żeby opisać organizację.')
         : el('div', { class: 'soc-best' },
-          el('p', { class: 'ap-summary' }, `Najlepiej pasuje: ${best.name}`),
+          el('p', { class: 'ap-summary' }, `W tym uproszczonym modelu najbliżej jest: ${best.name}`),
           el('div', { class: 'soc-pc' },
             el('div', {}, el('small', {}, 'Zalety'), bullets(best.pros.slice(0, 2))),
             el('div', {}, el('small', {}, 'Wady'), bullets(best.cons.slice(0, 2))),
@@ -56,7 +56,7 @@ export function renderSocExplorer() {
   root = simFrame({
     id: 'soc-explorer',
     title: 'Który model SOC pasuje',
-    lead: 'Opisz organizację czterema suwakami. Paski pokazują, jak dobrze pasuje każdy model. Wynik to punkt wyjścia do rozmowy o wyborze modelu.',
+    lead: 'Ustaw cztery cechy organizacji. Paski pokazują, który model jest bliższy tym założeniom. To punkt wyjścia do rozmowy, nie werdykt zakupowy.',
     controls: SOC_FACTORS.map(f => slider({
       label: f.label, min: 1, max: 5, value: 3,
       format: v => (v <= 2 ? f.low : v >= 4 ? f.high : 'średnio'),

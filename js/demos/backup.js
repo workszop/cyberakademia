@@ -59,7 +59,7 @@ export function renderBackup() {
     root.dataset.ran = String(state.ran);
     if (!state.ran) {
       delete root.dataset.recoverable;
-      refresh(output, el('p', {}, 'Ustaw kopie i cele, a potem uruchom atak.'));
+      refresh(output, el('p', {}, 'Ustaw częstotliwość kopii i cele, a potem uruchom atak.'));
       return;
     }
     const r = backupOutcome(state);
@@ -67,7 +67,7 @@ export function renderBackup() {
     if (!r.recoverable) {
       refresh(output,
         el('p', { class: 'ap-summary' }, 'Kopie były dostępne z sieci, więc ransomware zaszyfrował je razem z danymi.'),
-        el('p', {}, 'Odtworzenie z kopii nie jest możliwe. Zostaje odbudowa systemów i danych z innych źródeł, która zwykle trwa znacznie dłużej niż cel RTO.'),
+        el('p', {}, 'Odtworzenie z kopii nie jest możliwe. Pozostaje odbudowa systemów i danych z innych źródeł, zwykle dłuższa niż zakładany czas przestoju.'),
       );
       return;
     }
@@ -88,12 +88,12 @@ export function renderBackup() {
   runBtn.addEventListener('click', () => { state.ran = true; update(); });
 
   const controls = [
-    choice({ name: 'bk-interval', legend: 'Kopia zapasowa', options: INTERVALS, value: String(state.intervalH), onChange: v => set('intervalH')(Number(v)) }),
-    slider({ label: 'Cel RPO: dopuszczalna utrata danych', min: 1, max: 72, value: state.rpoH, format: formatHours, onInput: set('rpoH') }),
-    slider({ label: 'Cel RTO: dopuszczalny przestój', min: 4, max: 72, step: 4, value: state.rtoH, format: formatHours, onInput: set('rtoH') }),
+    choice({ name: 'bk-interval', legend: 'Jak często robisz kopię?', options: INTERVALS, value: String(state.intervalH), onChange: v => set('intervalH')(Number(v)) }),
+    slider({ label: 'Maksymalna utrata danych', min: 1, max: 72, value: state.rpoH, format: formatHours, onInput: set('rpoH') }),
+    slider({ label: 'Maksymalny przestój', min: 4, max: 72, step: 4, value: state.rtoH, format: formatHours, onInput: set('rtoH') }),
     el('div', { class: 'sim-toggles' },
-      toggle({ label: 'Kopia offline lub niezmienialna', checked: state.offline, onChange: set('offline') }),
-      toggle({ label: 'Odtwarzanie sprawdzone w teście', checked: state.tested, onChange: set('tested') }),
+      toggle({ label: 'Kopia odłączona lub zabezpieczona przed zmianą', checked: state.offline, onChange: set('offline') }),
+      toggle({ label: 'Odtwarzanie było sprawdzone', checked: state.tested, onChange: set('tested') }),
     ),
     runBtn,
   ];
@@ -101,7 +101,7 @@ export function renderBackup() {
   root = simFrame({
     id: 'backup',
     title: 'Kopie zapasowe pod atakiem',
-    lead: 'Ustaw, jak często powstaje kopia, jakie są cele RPO i RTO oraz czy kopia jest odizolowana i sprawdzona. Potem uruchom atak ransomware i zobacz, co organizacja traci.',
+    lead: 'Ustaw częstotliwość kopii, dopuszczalną utratę danych i maksymalny przestój. Potem uruchom ransomware i zobacz, co organizacja traci.',
     controls,
     output,
     print: 'Symulator kopii zapasowych działa w przeglądarce. Zasady 3-2-1 i 3-2-1-1-0 oraz pojęcia RPO i RTO opisuje tekst tej sekcji.',

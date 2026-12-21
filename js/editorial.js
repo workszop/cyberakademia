@@ -29,29 +29,29 @@ export const SOURCES = {
 
 export const MODULE_NOTES = {
   fundamenty: {
-    takeaways: ['Wskaż krytyczne dane i usługi oraz skutki utraty ich poufności, integralności i dostępności.', 'Dla największych ryzyk przypisz kontrolę, osobę odpowiedzialną i sposób sprawdzenia jej działania.'],
+    takeaways: ['Które dane i usługi są niezbędne do pracy?', 'Co się stanie, jeśli ktoś ujawni, zmieni lub zablokuje te dane?'],
     sources: ['original', 'owaspLlm'],
   },
   regulacje: {
-    takeaways: ['Ustal, które przepisy obejmują organizację; zapisz podstawę kwalifikacji i terminy.', 'Przypisz osoby odpowiedzialne za ocenę incydentów, zgłoszenia i dowody wykonania obowiązków.'],
+    takeaways: ['Które przepisy dotyczą naszej firmy i skąd to wiemy?', 'Kto sprawdzi, czy zdarzenie trzeba zgłosić, komu i w jakim terminie?'],
     sources: ['original', 'ksc', 'kscAct', 'nis2', 'dora', 'doraReporting', 'doraFines', 'rodo', 'rodoAct', 'iso'],
     checked: 'Sprawdzenie punktowe 6.10.2026: harmonogram KSC i próg zgłaszania naruszeń RODO. Pozostała treść pochodzi z przewodnika i wskazanych aktów; nie przeszła pełnego przeglądu prawnego.',
   },
   organizacja: {
-    takeaways: ['Przypisz role i uprawnienia decyzyjne, także poza godzinami pracy.', 'Sprawdź procedurę reagowania i ciągłość działania w ćwiczeniu; zapisz luki i działania naprawcze.'],
+    takeaways: ['Kto podejmuje decyzje po godzinach pracy?', 'Co poprawiliśmy po ostatnim ćwiczeniu?'],
     sources: ['original', 'nist80061', 'nist800161', 'cisaSbom', 'nis2SupplyChain', 'doraThirdParty'],
   },
   technologia: {
-    takeaways: ['Dobieraj narzędzia do ryzyka i procesów, nie tylko do listy produktów.', 'Sprawdź MFA, dostęp administracyjny i odtwarzanie kopii; zmierz wynik względem RPO i RTO.'],
+    takeaways: ['Przed czym chronią nas obecne zabezpieczenia, a czego nie zapewniają?', 'Ile czasu zajęło ostatnie próbne odtworzenie danych?'],
     sources: ['original', 'backup', 'backupExtension', 'cloudShared', 'cisaMfa', 'dmarc', 'owaspSecrets', 'nist80082'],
     checked: 'Sprawdzenie punktowe 6.10.2026: zasada 3-2-1, w tym kopia poza siedzibą. Offline lub niezmienialność to osobne zabezpieczenie, opisane w rozszerzeniu 3-2-1-1-0.',
   },
   integracja: {
-    takeaways: ['Połącz obowiązek prawny z procesem, narzędziem i dowodem działania.', 'Prześledź scenariusz incydentu od wykrycia przez eskalację po odtworzenie usług.'],
+    takeaways: ['Kto sprawdzi alarm i zdecyduje, co dalej?', 'Po czym poznamy, że usługi znów działają?'],
     sources: ['original'],
   },
   plan: {
-    takeaways: ['Wybierz pierwsze działania i przypisz właścicieli, terminy oraz dowody wykonania.', 'Wracaj do planu po incydencie, ćwiczeniu lub audycie i aktualizuj priorytety według ryzyka.'],
+    takeaways: ['Kto odpowiada za pierwszy krok i do kiedy go wykona?', 'Kiedy sprawdzimy wyniki i poprawimy plan?'],
     sources: ['original', 'ksc'],
     checked: 'Harmonogram KSC sprawdzony punktowo 6.10.2026. Siedem kroków to zalecana praktyka wdrożeniowa, nie uniwersalny katalog obowiązków prawnych.',
   },

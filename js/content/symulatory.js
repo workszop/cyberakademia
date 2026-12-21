@@ -7,14 +7,14 @@
 
 // Warstwy, które czytelnik może włączać i wyłączać (id z DEFENSE_LAYERS)
 export const ATTACK_DEFENCES = [
-  { id: 'ngfw', label: 'NGFW' },
-  { id: 'edr', label: 'EDR' },
-  { id: 'segmentation', label: 'Segmentacja' },
-  { id: 'mfa', label: 'MFA' },
-  { id: 'pam-layer', label: 'PAM' },
-  { id: 'vuln-mgmt-layer', label: 'Patching' },
-  { id: 'siem-layer', label: 'SIEM' },
-  { id: 'backup', label: 'Backup 3-2-1' },
+  { id: 'ngfw', label: 'Zapora sieciowa' },
+  { id: 'edr', label: 'Ochrona komputerów' },
+  { id: 'segmentation', label: 'Podział sieci' },
+  { id: 'mfa', label: 'Dodatkowe potwierdzenie logowania' },
+  { id: 'pam-layer', label: 'Ochrona kont administratorów' },
+  { id: 'vuln-mgmt-layer', label: 'Poprawki systemu' },
+  { id: 'siem-layer', label: 'Analiza zdarzeń' },
+  { id: 'backup', label: 'Kopie zapasowe' },
 ];
 
 // Kroki odpowiadają kolejno ATTACK_SCENARIOS[].attackChain
@@ -27,7 +27,7 @@ export const ATTACK_PATHS = {
       { stoppedBy: [], limitedBy: ['mfa', 'pam-layer'] },
       { stoppedBy: [], limitedBy: ['backup'] },
     ],
-    note: 'Backup ogranicza skutki ataku: pozwala odtworzyć dane bez płacenia okupu, jeśli kopia przetrwała atak, a odtwarzanie było wcześniej sprawdzone.',
+    note: 'Kopia pomoże odzyskać dane, jeśli przetrwała atak i wcześniej sprawdzono odtwarzanie.',
   },
   'phishing-bec': {
     steps: [
@@ -36,8 +36,8 @@ export const ATTACK_PATHS = {
       { stoppedBy: [], limitedBy: [] },
       { stoppedBy: [], limitedBy: [] },
     ],
-    procedural: 'Ten atak zatrzymuje procedura: duży przelew na nowy rachunek potwierdza się telefonicznie, pod numerem znanym wcześniej, a nie podanym w e-mailu.',
-    note: 'SPF, DKIM i DMARC chronią prawdziwą domenę firmy, ale nie domenę tylko do niej podobną. MFA, IAM i SIEM pomagają w odmianie ataku, w której przestępca przejmuje prawdziwą skrzynkę prezesa.',
+    procedural: 'Przed dużym przelewem na nowy rachunek zadzwoń pod znany wcześniej numer, nie ten z wiadomości.',
+    note: 'Adres podobny do firmowego może należeć do oszusta. To inna sytuacja niż przejęcie prawdziwej skrzynki.',
   },
   'apt-intrusion': {
     steps: [
@@ -47,7 +47,7 @@ export const ATTACK_PATHS = {
       { stoppedBy: [], limitedBy: ['pam-layer'] },
       { stoppedBy: [], limitedBy: ['ngfw', 'siem-layer'] },
     ],
-    note: 'Żadna warstwa nie zatrzyma APT w 100%. Załatana brama VPN zamyka to wejście, ale grupa APT szuka wtedy innego.',
+    note: 'Poprawka zamyka tę drogę do systemu. Nie wyklucza jednak innych prób włamania.',
   },
   'supply-chain-scenario': {
     steps: [
@@ -57,7 +57,7 @@ export const ATTACK_PATHS = {
       { stoppedBy: ['edr'], limitedBy: ['siem-layer'] },
       { stoppedBy: [], limitedBy: ['segmentation', 'ngfw'] },
     ],
-    note: 'Pierwsze trzy kroki dzieją się u dostawcy, poza zasięgiem Twoich zabezpieczeń. Dlatego NIS2 i DORA wymagają oceny bezpieczeństwa dostawców.',
+    note: 'Pierwsze trzy zdarzenia mają miejsce u dostawcy. Zabezpieczenia w Twojej firmie jeszcze ich nie widzą.',
   },
 };
 
@@ -67,9 +67,9 @@ export const ATTACK_PATHS = {
 
 export const CLOUD_MODELS = [
   { value: 'onprem', label: 'Własna serwerownia', hint: 'Wszystko, od budynku po dane, utrzymuje organizacja.' },
-  { value: 'iaas', label: 'IaaS', hint: 'Np. maszyny wirtualne w chmurze. Dostawca daje sprzęt i centrum danych.' },
-  { value: 'paas', label: 'PaaS', hint: 'Np. baza danych lub platforma aplikacji jako usługa. Dostawca prowadzi też system operacyjny.' },
-  { value: 'saas', label: 'SaaS', hint: 'Np. poczta i pakiet biurowy w chmurze. Dostawca prowadzi gotową aplikację.' },
+  { value: 'iaas', label: 'Infrastruktura (IaaS)', hint: 'Np. maszyny wirtualne w chmurze. Dostawca daje sprzęt i centrum danych.' },
+  { value: 'paas', label: 'Platforma (PaaS)', hint: 'Np. baza danych lub platforma aplikacji jako usługa. Dostawca prowadzi też system operacyjny.' },
+  { value: 'saas', label: 'Gotowa aplikacja (SaaS)', hint: 'Np. poczta i pakiet biurowy w chmurze. Dostawca prowadzi gotową aplikację.' },
 ];
 
 export const RESPONSIBILITY_ROWS = [
@@ -77,8 +77,8 @@ export const RESPONSIBILITY_ROWS = [
   { label: 'Konta i tożsamości', owners: 'oooo' },
   { label: 'Urządzenia użytkowników', owners: 'oooo' },
   { label: 'Aplikacje', owners: 'oosp' },
-  { label: 'Kontrole sieciowe', owners: 'oosp' },
-  { label: 'Infrastruktura tożsamości (katalog, logowanie)', owners: 'ooss' },
+  { label: 'Zabezpieczenia sieci', owners: 'oosp' },
+  { label: 'System logowania i spis użytkowników', owners: 'ooss' },
   { label: 'System operacyjny', owners: 'oopp' },
   { label: 'Serwery, sieć fizyczna, centrum danych', owners: 'oppp' },
 ];
@@ -89,16 +89,16 @@ export const RESPONSIBILITY_ROWS = [
 export const MFA_METHODS = [
   { id: 'password', label: 'Samo hasło' },
   { id: 'sms', label: 'Kod SMS' },
-  { id: 'totp', label: 'Kod z aplikacji (TOTP)' },
-  { id: 'push', label: 'Powiadomienie push' },
-  { id: 'fido2', label: 'Klucz FIDO2 / passkey' },
+  { id: 'totp', label: 'Kod z aplikacji' },
+  { id: 'push', label: 'Potwierdzenie w telefonie' },
+  { id: 'fido2', label: 'Klucz bezpieczeństwa lub klucz dostępu' },
 ];
 
 export const MFA_ATTACKS = [
   {
     id: 'stuffing',
     label: 'Hasła z wycieków',
-    description: 'Przestępca próbuje logować się hasłami wykradzionymi z innych serwisów (credential stuffing).',
+    description: 'Przestępca próbuje logować się hasłami wykradzionymi z innych serwisów.',
     ratings: 'nyyyy',
     why: [
       'Hasło z wycieku wystarcza do zalogowania.',
@@ -110,7 +110,7 @@ export const MFA_ATTACKS = [
   },
   {
     id: 'simswap',
-    label: 'Przejęcie numeru (SIM swap)',
+    label: 'Przejęcie numeru telefonu',
     description: 'Przestępca przekonuje operatora, żeby przeniósł numer ofiary na jego kartę SIM.',
     ratings: 'nnyyy',
     why: [
@@ -123,7 +123,7 @@ export const MFA_ATTACKS = [
   },
   {
     id: 'aitm',
-    label: 'Phishing przez pośrednika (AiTM)',
+    label: 'Fałszywa strona logowania',
     description: 'Fałszywa strona na bieżąco przekazuje do prawdziwej wszystko, co wpisze użytkownik, i przejmuje zalogowaną sesję.',
     ratings: 'nnnny',
     why: [
@@ -136,7 +136,7 @@ export const MFA_ATTACKS = [
   },
   {
     id: 'fatigue',
-    label: 'Zasypywanie prośbami (MFA fatigue)',
+    label: 'Seria próśb o potwierdzenie',
     description: 'Przestępca zna hasło i wysyła dziesiątki próśb o zatwierdzenie logowania, aż zmęczony użytkownik je zatwierdzi.',
     ratings: 'nyypy',
     why: [
@@ -154,11 +154,11 @@ export const MFA_ATTACKS = [
 // mitigated: pozycja po wdrożeniu kontroli (strategia „obniżaj”).
 
 export const RISK_POSITIONS = {
-  podatnosc: { short: 'Krytyczna podatność bez poprawki', inherent: { l: 4, i: 4 }, mitigated: { l: 2, i: 4 } },
-  ransomware: { short: 'Ransomware: odtworzenie za 5 mln PLN', inherent: { l: 3, i: 5 }, mitigated: { l: 2, i: 3 } },
+  podatnosc: { short: 'Poważna luka w programie', inherent: { l: 4, i: 4 }, mitigated: { l: 2, i: 4 } },
+  ransomware: { short: 'Kosztowna utrata dostępu do plików', inherent: { l: 3, i: 5 }, mitigated: { l: 2, i: 3 } },
   legacy: { short: 'Stary system bez wsparcia', inherent: { l: 3, i: 4 }, mitigated: { l: 2, i: 4 } },
-  'chmura-medyczna': { short: 'Dane medyczne w niezbadanej chmurze', inherent: { l: 3, i: 5 }, mitigated: { l: 2, i: 4 } },
-  phishing: { short: 'Kliknięcie w link phishingowy', inherent: { l: 5, i: 3 }, mitigated: { l: 3, i: 3 } },
+  'chmura-medyczna': { short: 'Dane medyczne w niesprawdzonej usłudze chmurowej', inherent: { l: 3, i: 5 }, mitigated: { l: 2, i: 4 } },
+  phishing: { short: 'Kliknięcie w fałszywy link', inherent: { l: 5, i: 3 }, mitigated: { l: 3, i: 3 } },
 };
 
 // ── Zegar zgłoszeń incydentu (2.2) ──────────────────────────────────────────
@@ -169,13 +169,13 @@ export const CLOCK_SCENARIOS = [
   {
     id: 'bank',
     label: 'Awaria systemu w banku',
-    assumption: 'Założenie: bank jest podmiotem finansowym w rozumieniu DORA, a awaria została sklasyfikowana jako poważny incydent związany z ICT. Zgłoszenia trafiają do KNF według DORA, która w tym zakresie ma pierwszeństwo przed NIS2 i KSC.',
+    assumption: 'W tym przykładzie bank sklasyfikował awarię jako poważny incydent informatyczny. Zgłasza go do KNF według DORA, a nie ponownie według KSC.',
     regimes: ['dora'],
   },
   {
     id: 'szpital',
-    label: 'Ransomware w szpitalu',
-    assumption: 'Założenie: szpital jest podmiotem kluczowym lub ważnym w rozumieniu KSC, a atak zaszyfrował dane pacjentów. Incydent zgłasza się do właściwego CSIRT według KSC, a naruszenie ochrony danych osobno do UODO według RODO.',
+    label: 'Zaszyfrowane pliki w szpitalu',
+    assumption: 'Przykład: szpital objęty KSC jako podmiot kluczowy lub ważny. Atak zaszyfrował dane pacjentów. Przyjmujemy, że trzeba zgłosić zarówno incydent do CSIRT, jak i naruszenie danych do UODO.',
     regimes: ['ksc', 'rodo'],
   },
   {
@@ -187,9 +187,9 @@ export const CLOCK_SCENARIOS = [
 ];
 
 export const CLOCK_NOTES = {
-  ksc: 'Jeśli incydent wciąż trwa, gdy mija termin sprawozdania końcowego, w tym terminie składa się sprawozdanie z postępów, a końcowe w ciągu miesiąca od zakończenia obsługi incydentu.',
-  dora: 'Wstępne powiadomienie trzeba złożyć w 4 h od sklasyfikowania incydentu jako poważny, ale nie później niż 24 h od powzięcia wiedzy o incydencie. Kolejne terminy liczą się od poprzedniego zgłoszenia. Przesuń suwak klasyfikacji i zobacz, jak to zmienia termin wstępnego powiadomienia.',
-  rodo: 'Zgłoszenie do UODO po 72 h nadal jest wymagane, ale musi wyjaśniać przyczyny opóźnienia. Osoby, których dane dotyczą, zawiadamia się bez zbędnej zwłoki, gdy naruszenie może powodować wysokie ryzyko dla ich praw i wolności. Przepis nie podaje liczby godzin.',
+  ksc: 'Jeśli incydent nadal trwa, zamiast sprawozdania końcowego złóż w terminie informację o postępach. Na końcowe sprawozdanie masz miesiąc od zakończenia obsługi incydentu.',
+  dora: 'W tym przykładzie bank klasyfikuje awarię w pierwszej dobie. Ma 4 h od klasyfikacji, ale nie więcej niż 24 h od powzięcia wiedzy o incydencie. Kolejne terminy zależą od chwili wysłania poprzedniego zgłoszenia.',
+  rodo: 'Zakładamy, że naruszenie wymaga zgłoszenia. Zgłoś je bez zbędnej zwłoki. Po 72 h wyjaśnij też przyczynę opóźnienia. Osoby zagrożone powiadamia się osobno, gdy ryzyko dla ich praw lub wolności jest wysokie.',
 };
 
 // ── Talia komunikatów do ćwiczenia sztabowego (3.7) ─────────────────────────
@@ -197,8 +197,8 @@ export const CLOCK_NOTES = {
 
 export const INJECT_ROLES = [
   { id: 'zarzad', label: 'Zarząd' },
-  { id: 'ciso', label: 'CISO' },
-  { id: 'dpo', label: 'IOD (DPO)' },
+  { id: 'ciso', label: 'Osoba kierująca bezpieczeństwem' },
+  { id: 'dpo', label: 'Inspektor ochrony danych' },
   { id: 'komunikacja', label: 'Komunikacja' },
   { id: 'prawnik', label: 'Dział prawny' },
 ];
@@ -206,7 +206,7 @@ export const INJECT_ROLES = [
 export const INJECT_CARDS = [
   {
     at: 'T+0 h',
-    text: 'SOC zgłasza, że na kilkunastu serwerach pliki mają nowe rozszerzenie, a w katalogach pojawiła się notatka z żądaniem okupu.',
+    text: 'Zespół bezpieczeństwa zgłasza, że na kilkunastu serwerach pliki mają nowe rozszerzenie, a w katalogach pojawiła się notatka z żądaniem okupu.',
     prompts: {
       zarzad: 'Kto podejmuje decyzje w tym incydencie i kiedy zbiera się zespół kryzysowy?',
       ciso: 'Co izolujecie od razu, a co zostawiacie włączone, żeby zachować ślady do analizy?',
@@ -217,10 +217,10 @@ export const INJECT_CARDS = [
   },
   {
     at: 'T+2 h',
-    text: 'Kopie zapasowe dostępne z sieci też są zaszyfrowane. Ostatnia kopia offline ma sześć dni.',
+    text: 'Kopie zapasowe dostępne z sieci też są zaszyfrowane. Ostatnia kopia odłączona od sieci ma sześć dni.',
     prompts: {
       zarzad: 'Które procesy firma musi utrzymać ręcznie albo w trybie awaryjnym przez kilka dni?',
-      ciso: 'Ile potrwa odtworzenie z kopii offline i czy ktoś to kiedyś sprawdzał?',
+      ciso: 'Ile potrwa odtworzenie z kopii odłączonej od sieci i czy ktoś to kiedyś sprawdzał?',
       dpo: 'Których danych z ostatnich sześciu dni może nie dać się odtworzyć?',
       komunikacja: 'Jak wytłumaczyć klientom opóźnienia bez zgadywania przyczyny?',
       prawnik: 'Co umowy z klientami mówią o opóźnieniach i przerwach w usługach?',
@@ -261,7 +261,7 @@ export const INJECT_CARDS = [
   },
   {
     at: 'T+48 h',
-    text: 'Odtwarzanie z kopii offline zatrzymuje się w połowie: część plików jest uszkodzona.',
+    text: 'Odtwarzanie z kopii odłączonej od sieci zatrzymuje się w połowie: część plików jest uszkodzona.',
     prompts: {
       zarzad: 'Jaki jest plan awaryjny i ile kosztuje każdy kolejny dzień przestoju?',
       ciso: 'Czy da się odbudować systemy z innych źródeł i ile to potrwa?',
@@ -301,7 +301,7 @@ export const INJECT_CARDS = [
 export const SOC_FACTORS = [
   { id: 'size', label: 'Wielkość organizacji', low: 'mała', high: 'duża' },
   { id: 'budget', label: 'Budżet na bezpieczeństwo', low: 'skromny', high: 'duży' },
-  { id: 'coverage', label: 'Potrzeba monitoringu 24/7', low: 'w godzinach pracy', high: 'całodobowo' },
+  { id: 'coverage', label: 'Kiedy potrzebujemy nadzoru?', low: 'w godzinach pracy', high: 'całodobowo' },
   { id: 'sensitivity', label: 'Wrażliwość danych', low: 'niska', high: 'bardzo wysoka' },
 ];
 

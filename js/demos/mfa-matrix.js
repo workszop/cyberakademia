@@ -55,7 +55,7 @@ export function renderMfaMatrix() {
   root = simFrame({
     id: 'mfa-matrix',
     title: 'Które logowanie wytrzyma atak',
-    lead: 'Wybierz atak na konto i porównaj, jak radzą sobie z nim różne sposoby logowania.',
+    lead: 'Wybierz zagrożenie i porównaj różne sposoby logowania.',
     controls: [choice({
       name: 'mfa-attack',
       legend: 'Atak',

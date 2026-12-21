@@ -8,7 +8,7 @@ import { getModule } from '../course.js';
 import {
   moduleHeader, moduleFooter, section,
   split, flow, callout, bullets, eyebrow,
-  compareTable, numberedList, timeline, temple, sourceLink,
+  compareTable, numberedList, timeline, temple, sourceLink, moreInfo,
 } from '../sections.js';
 import {
   REGULATIONS,
@@ -23,12 +23,11 @@ import { renderNotificationClock } from '../demos/notification-clock.js';
 const MODULE_ID = 'regulacje';
 
 const INTROS = {
-  '2.1': 'W Europie nie ma jednej, uniwersalnej ustawy o cyberbezpieczeństwie. Istnieje zestaw aktów prawnych, które dotyczą różnych grup podmiotów. Najważniejsze rozróżnienie dotyczy formy prawnej.',
-  '2.2': 'Cztery akty obok siebie: kogo obejmują, w jakiej formie obowiązują, od kiedy, jak zgłasza się incydenty i jakie grożą kary. Pod tabelą rozwiniesz opis i kluczowe fakty każdej regulacji.',
-  '2.3': 'Od pierwszej dyrektywy NIS z 2016 roku po stopniowe wejście w życie KSC 2.0 w Polsce. Kliknij wydarzenie, aby poznać szczegóły.',
-  '2.4': 'Cztery główne grupy obowiązków podmiotów kluczowych i ważnych. Kliknij, aby rozwinąć szczegóły.',
-  '2.5': 'DORA porządkuje wymagania dotyczące odporności cyfrowej sektora finansowego w pięciu filarach. Kliknij filar, aby zobaczyć szczegóły.',
-  '2.6': 'Obie role dotyczą bezpieczeństwa informacji, ale mają inny zakres, inną podstawę i inną pozycję w organizacji.',
+  '2.1': 'Zacznij od sprawdzenia, czy szukać zasad w polskiej ustawie, czy w rozporządzeniu Unii Europejskiej.',
+  '2.2': 'Najpierw sprawdź, czym zajmuje się firma i jakie dane przetwarza. Te przykłady nie zastępują oceny prawnej.',
+  '2.3': 'Wybierz datę, żeby sprawdzić, kogo dotyczy termin.',
+  '2.4': 'Jeśli ustawa obejmuje Twoją firmę jako podmiot kluczowy lub ważny, zacznij od czterech pytań.',
+  '2.5': 'Jak bank może utrzymać usługi mimo awarii lub ataku? Wybierz jeden z pięciu obszarów.',
 };
 
 // Source (key in editorial.js SOURCES) for each comparison row and the key facts
@@ -73,18 +72,16 @@ function secDirective(s) {
       left: {
         eyebrow: 'Dyrektywa',
         title: 'NIS2',
-        sub: 'Wymaga implementacji do prawa krajowego',
         body: [
-          el('p', {}, 'Dyrektywa wyznacza cele, ale każdy kraj musi ją wdrożyć do prawa krajowego. Polska wdraża NIS2 przez nowelizację ustawy o KSC.'),
+          el('p', {}, 'Dyrektywa wyznacza cele dla państw. W Polsce sprawdź ustawę o krajowym systemie cyberbezpieczeństwa (KSC).'),
           flow(['Dyrektywa NIS2', 'Ustawa o KSC', 'Organizacja']),
         ],
       },
       right: {
         eyebrow: 'Rozporządzenie',
         title: 'DORA i RODO',
-        sub: 'Obowiązuje bezpośrednio w całej UE',
         body: [
-          el('p', {}, 'Rozporządzenie ma bezpośredni skutek prawny we wszystkich krajach UE, identycznie i bez ustawy krajowej. RODO uzupełnia krajowa ustawa o ochronie danych osobowych.'),
+          el('p', {}, 'Rozporządzenie działa bezpośrednio w całej UE. RODO uzupełnia krajowa ustawa o ochronie danych osobowych.'),
           flow(['Rozporządzenie DORA / RODO', 'Organizacja']),
         ],
       },
@@ -93,7 +90,7 @@ function secDirective(s) {
       tone: 'key',
       iconName: 'layers',
       title: 'Czy jedna organizacja może podlegać kilku regulacjom jednocześnie?',
-      text: 'Tak. Bank podlega DORA i RODO. Szpital podlega NIS2/KSC i RODO. Regulacje się uzupełniają, nie wykluczają. Tam, gdzie DORA i NIS2 mogłyby się nakładać, DORA działa jako przepis szczególny (lex specialis).',
+      text: 'Tak. Bank może podlegać DORA i RODO, a szpital NIS2/KSC i RODO. Regulacje się uzupełniają. W razie nakładania się przepisów trzeba sprawdzić, który z nich ma pierwszeństwo.',
     }),
   );
 }
@@ -104,8 +101,18 @@ function secCompare(s) {
   const sourced = (r, field, content) => r.id === 'iso27001' && field !== 'since' ? content : [content, el('span', { class: 'cell-source' },
     sourceLink(REG_SOURCES[r.id][field]),
     r.id === 'dora' && field === 'fines' ? [' · ', sourceLink('dora', 'Dostawcy ICT: art. 35 DORA')] : null)];
-  return section({ ...s, block: 'compareTable', tone: 'tint' },
-    compareTable({
+  const summaries = {
+    nis2: 'Wybrane sektory, np. energetyka i ochrona zdrowia. Sprawdź wielkość organizacji i wyjątki zapisane w ustawie.',
+    dora: 'Usługi finansowe. Sprawdź, jak firma chroni ciągłość usług i jakie ma umowy z dostawcami technologii.',
+    rodo: 'Dane osobowe. Sprawdź, czy naruszenie może zagrozić osobom, których dane dotyczą.',
+    iso27001: 'Dobrowolna norma, nie przepis. Pomaga ustalić zasady ochrony informacji i sprawdzać, czy działają.',
+  };
+  const shortCards = REGULATIONS.map(r => ({
+    title: r.name,
+    summary: summaries[r.id],
+    detail: [el('p', {}, r.description), bullets(r.keyFacts), sourceLink(REG_SOURCES[r.id].facts)],
+  }));
+  const referenceTable = compareTable({
       caption: 'Porównanie regulacji',
       minWidth: 760,
       mobileMode: 'columns',
@@ -118,15 +125,11 @@ function secCompare(s) {
         row('Zgłaszanie incydentów', r => sourced(r, 'incident', incidentCell(r.compare))),
         row('Kary', r => sourced(r, 'fines', r.compare.fines || el('span', { class: 'muted' }, 'brak – norma dobrowolna'))),
       ],
-    }),
+    });
+  return section({ ...s, block: 'numberedList', tone: 'tint' },
+    numberedList(shortCards),
     renderNotificationClock(),
-    eyebrow('Kluczowe fakty'),
-    numberedList(REGULATIONS.map(r => ({
-      title: r.name,
-      summary: r.description,
-      meta: r.type,
-      detail: [bullets(r.keyFacts), sourceLink(REG_SOURCES[r.id].facts)],
-    }))),
+    moreInfo('Porównaj zakres, terminy zgłoszeń, kary i źródła', referenceTable),
   );
 }
 
@@ -156,8 +159,8 @@ function secObligations(s) {
 function secDoraPillars(s) {
   return section({ ...s, block: 'temple' },
     temple({
-      roof: 'DORA – operacyjna odporność cyfrowa',
-      roofSub: 'Rozporządzenie UE 2022/2554 · sektor finansowy i jego kluczowi dostawcy ICT',
+      roof: 'Jak zapewnić ciągłość usług finansowych?',
+      roofSub: 'DORA · rozporządzenie UE 2022/2554',
       pillars: DORA_PILLARS.map(p => ({ title: p.name, text: p.description, detail: p.detail })),
       base: 'Stosowane od 17 stycznia 2025 roku',
     }),
@@ -169,35 +172,31 @@ function secDpoCiso(s) {
     split({
       variant: 'versus',
       left: {
-        eyebrow: 'Chief Information Security Officer',
-        title: 'CISO',
-        sub: 'Cała strategia cyberbezpieczeństwa',
+        eyebrow: 'Bezpieczeństwo informacji',
+        title: 'Osoba kierująca bezpieczeństwem (CISO)',
         body: el('ul', {},
-          el('li', {}, 'Odpowiada za całą strategię cyberbezpieczeństwa IT'),
-          el('li', {}, 'Zarządza zespołem SOC, narzędziami, architekturą'),
-          el('li', {}, 'Raportuje do zarządu / CEO'),
-          el('li', {}, 'RODO go nie wymaga, ale zaleca go dobra praktyka'),
-          el('li', {}, 'Zakres: cały świat IT i cyberbezpieczeństwa'),
+          el('li', {}, 'Prowadzi program cyberbezpieczeństwa'),
+          el('li', {}, 'Nadzoruje ludzi, procesy i narzędzia'),
+          el('li', {}, 'Informuje zarząd o ryzyku'),
+          el('li', {}, 'CISO nie jest funkcją wymaganą przez RODO'),
         ),
       },
       right: {
-        eyebrow: 'Data Protection Officer',
-        title: 'DPO',
-        sub: 'Inspektor Ochrony Danych (IOD)',
+        eyebrow: 'Dane osobowe',
+        title: 'Inspektor ochrony danych (IOD)',
         body: el('ul', {},
-          el('li', {}, 'Doradza w kwestii zgodności z RODO'),
-          el('li', {}, 'Punkt kontaktowy z UODO'),
-          el('li', {}, 'Niezależny: nie można go odwołać za wykonywanie zadań'),
-          el('li', {}, 'Wymagany przez RODO dla wielu organizacji'),
-          el('li', {}, 'Zakres: wyłącznie ochrona danych osobowych'),
+          el('li', {}, 'Doradza w sprawach ochrony danych osobowych'),
+          el('li', {}, 'Kontaktuje się z Urzędem Ochrony Danych Osobowych'),
+          el('li', {}, 'Działa niezależnie'),
+          el('li', {}, 'Jest wymagany przez RODO w określonych przypadkach'),
         ),
       },
     }),
     callout({
       tone: 'warn',
       iconName: 'alert-triangle',
-      title: 'Pułapka: CISO i DPO w jednej osobie',
-      text: 'DPO i CISO to różne role. Połączenie ich w jednej osobie jest możliwe, ale rodzi ryzyko konfliktu interesów.',
+      title: 'Czy jedna osoba może pełnić obie funkcje?',
+      text: 'Trzeba wykluczyć konflikt interesów. Przykład konfliktu: inspektor miałby niezależnie oceniać własne decyzje.',
     }),
   );
 }

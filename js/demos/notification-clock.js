@@ -55,7 +55,7 @@ export function statusAt(dueH, tH) {
 // ─── Render ───────────────────────────────────────────────
 
 function statusText(st) {
-  if (st.state === 'no-fixed-term') return 'bez liczby godzin';
+  if (st.state === 'no-fixed-term') return 'bez sztywnego terminu godzinowego';
   if (st.state === 'passed') return 'termin minął';
   return st.leftH === 0 ? 'termin teraz' : `zostało ${formatHours(st.leftH)}`;
 }
@@ -85,7 +85,6 @@ export function renderNotificationClock() {
     root.dataset.t = String(t);
     classifySlider.hidden = !s.regimes.includes('dora');
     refresh(output,
-      el('p', {}, s.assumption),
       el('ol', { class: 'nc-rows' }, list.map(d => {
         const st = statusAt(d.dueH, t);
         return el('li', { class: 'nc-row', 'data-state': st.state },
@@ -95,16 +94,17 @@ export function renderNotificationClock() {
         );
       })),
       s.regimes.map(r => el('p', { class: 'ap-note' }, CLOCK_NOTES[r])),
+      el('p', {}, s.assumption),
     );
   }
 
   root = simFrame({
     id: 'notification-clock',
     title: 'Zegar zgłoszeń',
-    lead: 'Wybierz incydent i przesuwaj czas. T+0 to chwila, w której organizacja dowiaduje się o incydencie (przepisy mówią o powzięciu wiedzy). Zobaczysz, które zgłoszenia biegną równolegle i ile czasu zostało do każdego terminu.',
+    lead: 'Wybierz zdarzenie i przesuń czas. T+0 to chwila, gdy firma dowiedziała się o incydencie. Dla uproszczenia zegar liczy miesiąc jako 30 dni i zakłada wysyłkę w ostatnim możliwym momencie.',
     controls: [
       choice({ name: 'nc-scenario', legend: 'Incydent', options: CLOCK_SCENARIOS.map(s => ({ value: s.id, label: s.label })), value: state.scenario, onChange: v => { state.scenario = v; update(); } }),
-      slider({ label: 'Czas od powzięcia wiedzy', min: 0, max: TIME_STOPS.length - 1, value: state.stop, format: i => `T+${formatHours(TIME_STOPS[i])}`, onInput: v => { state.stop = v; update(); } }),
+      slider({ label: 'Czas od otrzymania informacji', min: 0, max: TIME_STOPS.length - 1, value: state.stop, format: i => `T+${formatHours(TIME_STOPS[i])}`, onInput: v => { state.stop = v; update(); } }),
       classifySlider,
     ],
     output,

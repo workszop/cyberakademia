@@ -10,8 +10,9 @@ export const CIA_TRIAD = {
     id: 'C',
     name: 'Confidentiality',
     namePL: 'Poufność',
-    description: 'Dostęp do danych mają tylko uprawnieni.',
-    violationExample: 'Naruszenie = wyciek danych. Haker wykradł bazę klientów. Pracownik wysłał poufny dokument na prywatny e-mail.',
+    description: 'Dane widzą tylko osoby, które powinny je widzieć.',
+    violationExample: 'Ktoś spoza działu płac dostał listę wynagrodzeń.',
+    primaryControls: ['Dodatkowe potwierdzenie logowania', 'Dostęp tylko dla uprawnionych osób', 'Szyfrowanie danych'],
     controls: ['Szyfrowanie danych przechowywanych i przesyłanych', 'Kontrola dostępu (IAM, PAM)', 'MFA', 'DLP', 'Klasyfikacja danych'],
     questions: ['Kto może czytać te dane?', 'Czy dane są zaszyfrowane?', 'Czy dostęp jest logowany?']
   },
@@ -19,8 +20,9 @@ export const CIA_TRIAD = {
     id: 'I',
     name: 'Integrity',
     namePL: 'Integralność',
-    description: 'Dane nie zostały niepostrzeżenie zmienione.',
-    violationExample: 'Naruszenie = sfałszowany przelew, podmieniona faktura. Atakujący zmienił numer konta bankowego w systemie finansowym.',
+    description: 'Dane nie zostały zmienione bez zgody.',
+    violationExample: 'Ktoś podmienił numer konta pracownika na liście wypłat.',
+    primaryControls: ['Historia zmian', 'Zatwierdzanie zmian', 'Testowane kopie zapasowe'],
     controls: ['Podpisy cyfrowe i sumy kontrolne', 'Kontrola wersji i logi zmian', 'Separacja obowiązków', 'Weryfikowane kopie zapasowe', 'SIEM do wykrywania zmian'],
     questions: ['Czy ktoś mógł zmienić te dane?', 'Czy zmiany są logowane?', 'Jak weryfikujemy autentyczność?']
   },
@@ -28,8 +30,9 @@ export const CIA_TRIAD = {
     id: 'A',
     name: 'Availability',
     namePL: 'Dostępność',
-    description: 'System jest dostępny wtedy, gdy jest potrzebny.',
-    violationExample: 'Naruszenie = ransomware, który blokuje firmę, albo atak DDoS. Szpital niedostępny przez tydzień po zaszyfrowaniu serwerów.',
+    description: 'System działa wtedy, gdy jest potrzebny.',
+    violationExample: 'W dniu przelewów dział płac nie może otworzyć listy wypłat.',
+    primaryControls: ['Testowane kopie zapasowe', 'Plan odtworzenia', 'Monitoring działania'],
     controls: ['Redundancja systemów (HA)', 'Backup 3-2-1 z testami odtwarzania', 'DRP i BCP', 'Ochrona DDoS (CDN)', 'Monitoring dostępności'],
     questions: ['Co się stanie, gdy system przestanie działać?', 'Jak szybko możemy go odtworzyć?', 'Czy kopie zapasowe działają?']
   },
@@ -40,32 +43,36 @@ export const CIA_TRIAD = {
 export const RISK_RESPONSES = [
   {
     id: 'obniżać',
-    name: 'Obniżaj ryzyko (Mitigate)',
-    description: 'Wdrożenie kontroli technicznych lub organizacyjnych, które zmniejszają prawdopodobieństwo zagrożenia albo jego skutki. Ryzyko pozostaje, ale na akceptowalnym poziomie.',
+    name: 'Obniż ryzyko',
+    short: 'Dodaj zabezpieczenia, aby zmniejszyć szansę ataku albo jego skutki.',
+    description: 'Dodaj zabezpieczenia, aby zmniejszyć szansę ataku albo jego skutki. Ryzyko nadal istnieje, ale może spaść do akceptowalnego poziomu.',
     whenToUse: 'Gdy ryzyko przekracza apetyt na ryzyko organizacji, ale kontrole mogą je zmniejszyć do akceptowalnego poziomu. Najczęstsza i zalecana odpowiedź.',
     examples: ['Wdrożenie MFA redukuje ryzyko przejęcia kont', 'Aktualizacja oprogramowania redukuje ryzyko wykorzystania podatności', 'Szkolenia zmniejszają ryzyko phishingu', 'Kopie zapasowe redukują skutki ransomware'],
     cost: 'Umiarkowany: inwestycja w kontrole bezpieczeństwa'
   },
   {
     id: 'przenosić',
-    name: 'Przenoś ryzyko (Transfer)',
-    description: 'Przeniesienie finansowych skutków ryzyka na zewnętrzny podmiot przez ubezpieczenie lub umowy z dostawcami. Ryzyko nadal istnieje, ale skutki finansowe pokrywa ktoś inny.',
+    name: 'Przenieś koszt',
+    short: 'Ubezpieczenie lub umowa może pokryć część kosztów, ale nie usuwa samego ryzyka.',
+    description: 'Ubezpieczenie lub umowa może pokryć część kosztów, ale nie usuwa samego ryzyka. Przestój, utrata danych i utrata zaufania nadal dotykają organizację.',
     whenToUse: 'Gdy ryzyko ma niskie prawdopodobieństwo, ale wysokie skutki finansowe, albo gdy mitygacja kosztuje więcej niż ubezpieczenie. Ubezpieczenie cybernetyczne staje się standardem.',
     examples: ['Polisa ubezpieczenia cybernetycznego', 'Klauzule SLA i kary umowne dla dostawców', 'Outsourcing odpowiedzialności do MSSP', 'Umowy o odpowiedzialności z dostawcami chmury'],
     cost: 'Koszt składki ubezpieczeniowej lub dodatkowych klauzul umownych'
   },
   {
     id: 'akceptować',
-    name: 'Akceptuj ryzyko (Accept)',
-    description: 'Świadoma decyzja, że organizacja nie podejmuje dalszych działań wobec danego ryzyka. Akceptuje możliwe skutki, bo ryzyko mieści się w apetycie na ryzyko albo mitygacja kosztowałaby więcej niż potencjalna strata.',
+    name: 'Zaakceptuj ryzyko',
+    short: 'Świadomie uznaj, że dalsze zabezpieczenia nie są warte kosztu.',
+    description: 'Świadomie uznaj, że dalsze zabezpieczenia nie są warte kosztu. Decyzję i możliwe skutki trzeba zapisać.',
     whenToUse: 'Gdy ryzyko ma niskie prawdopodobieństwo i/lub niskie skutki albo gdy koszt kontroli jest nieproporcjonalny. Wymaga formalnej decyzji zarządu i dokumentacji. Nie jest to ignorowanie ryzyka!',
     examples: ['Akceptacja ryzyka przestarzałej maszyny produkcyjnej, której wymiana jest niemożliwa', 'Ryzyko incydentów niskoprawdopodobnych o małych skutkach', 'Ryzyko poniżej zdefiniowanego progu akceptacji'],
     cost: 'Brak dodatkowych kosztów, ale wymaga świadomej decyzji i dokumentacji'
   },
   {
     id: 'unikać',
-    name: 'Unikaj ryzyka (Avoid)',
-    description: 'Zaprzestanie działalności lub procesu, który generuje ryzyko. Ryzyko znika razem ze swoim źródłem. Zwykle oznacza to rezygnację z czegoś.',
+    name: 'Unikaj działania',
+    short: 'Zrezygnuj z działania, które tworzy zbyt duże ryzyko.',
+    description: 'Zrezygnuj z działania, które tworzy zbyt duże ryzyko. Ryzyko znika, ale razem z nim może zniknąć planowana korzyść.',
     whenToUse: 'Gdy ryzyko jest zbyt wysokie, a inne metody nie zmniejszą go skutecznie, albo gdy działalność jest niezgodna z regulacjami. Stosowane rzadko, bo eliminuje też potencjalną wartość biznesową.',
     examples: ['Rezygnacja z uruchamiania aplikacji w niezabezpieczonym środowisku chmurowym', 'Zaprzestanie przetwarzania określonej kategorii wrażliwych danych', 'Nierozwijanie produktu ze zbyt dużą powierzchnią ataku'],
     cost: 'Potencjalna utrata przychodów lub możliwości biznesowych'
@@ -132,31 +139,31 @@ export const CIA_SCENARIOS = [
 export const RISK_SCENARIOS = [
   {
     id: 'podatnosc',
-    risk: 'Możliwość włamania przez nieaktualne oprogramowanie z krytyczną podatnością',
+    risk: 'Nieaktualne oprogramowanie',
     correctResponse: 'obniżać',
     explanation: 'Aktualizowanie zabezpieczeń (zarządzanie poprawkami) bezpośrednio obniża prawdopodobieństwo wykorzystania podatności. To klasyczne i najtańsze działanie mitygacyjne. Ignorowanie aktualizacji to jedno z największych zaniedbań bezpieczeństwa.',
   },
   {
     id: 'ransomware',
-    risk: 'Ryzyko finansowe ataku ransomware: koszt odtworzenia szacowany na 5 mln PLN',
+    risk: 'Ransomware i duża strata finansowa',
     correctResponse: 'przenosić',
     explanation: 'Ubezpieczenie cybernetyczne przenosi finansowe skutki ataku na ubezpieczyciela. Powinno mu towarzyszyć obniżanie ryzyka (backup, EDR), ale przy dużej ekspozycji finansowej transfer jest ważną częścią strategii.',
   },
   {
     id: 'legacy',
-    risk: 'Bardzo stary system odziedziczony bez wsparcia producenta, którego wymiana kosztuje 10 mln PLN',
+    risk: 'Stary system bez wsparcia producenta',
     correctResponse: 'akceptować',
     explanation: 'Gdy koszt mitygacji (wymiana systemu) jest nieproporcjonalny do ryzyka lub gdy wymiana jest technicznie niemożliwa (np. sterowanie maszyną przemysłową), formalna akceptacja ryzyka z dokumentacją jest właściwą odpowiedzią. Należy też rozważyć kontrole uzupełniające (segmentacja, monitoring).',
   },
   {
     id: 'chmura-medyczna',
-    risk: 'Planowane wdrożenie aplikacji, która wymaga przetwarzania danych medycznych w niezbadanym środowisku chmurowym',
+    risk: 'Dane medyczne w niezweryfikowanej chmurze',
     correctResponse: 'unikać',
     explanation: 'Rezygnacja z wdrożenia w niezabezpieczonym środowisku eliminuje ryzyko. Dane medyczne podlegają surowym regulacjom (RODO, NIS2), a wdrożenie w środowisku o niezweryfikowanym bezpieczeństwie może mieć poważne skutki regulacyjne i reputacyjne.',
   },
   {
     id: 'phishing',
-    risk: 'Ryzyko, że pracownik biurowy przypadkowo kliknie link phishingowy',
+    risk: 'Kliknięcie w phishing',
     correctResponse: 'obniżać',
     explanation: 'Szkolenia antyphishingowe, filtrowanie poczty, MFA i EDR bezpośrednio redukują prawdopodobieństwo i skutki udanego phishingu. Tego ryzyka nie da się całkowicie wyeliminować (błąd ludzki zawsze istnieje), ale wielowarstwowa ochrona mocno je obniża.',
   },
@@ -165,37 +172,40 @@ export const RISK_SCENARIOS = [
 // ── Zagrożenia związane z AI (1.4) ──────────────────────────────────────────
 
 export const AI_THREATS = {
-  intro: 'Narzędzia AI weszły do codziennej pracy szybciej niż zasady ich używania. Zmieniły też warsztat przestępców: fałszywy głos albo obraz członka zarządu można przygotować tanio i szybko.',
+  intro: 'AI pomaga w pracy, ale może ujawnić dane, wykonać niechciane polecenie albo ułatwić podszycie się pod inną osobę.',
   columns: [
     {
       key: 'Dane',
-      title: 'Shadow AI',
+      title: 'Prywatne używanie narzędzi AI',
+      technicalTerm: 'Shadow AI',
       sub: 'Firmowe dane w publicznych narzędziach',
       body: [
-        'Pracownik wkleja do publicznego czatu AI umowę, dane klientów albo kod, żeby szybciej skończyć zadanie. Dane trafiają do zewnętrznego dostawcy, poza kontrolą firmy, a zależnie od warunków usługi mogą posłużyć do trenowania modelu. Jeśli są wśród nich dane osobowe, obowiązują zasady RODO.',
-        'Pomagają: lista zatwierdzonych narzędzi, firmowe konta z wyłączonym trenowaniem na danych klienta i prosta zasada, czego nie wklejać.',
+        'Nie wklejaj danych firmy do publicznego czatu AI. Ustal zatwierdzone narzędzia i listę danych, których nie wolno wysyłać.',
+        'Umowy, dane klientów i kod trafiają do zewnętrznego dostawcy. Zależnie od warunków usługi mogą być użyte do trenowania modelu, a dane osobowe podlegają zasadom RODO.',
       ],
     },
     {
       key: 'Instrukcje',
-      title: 'Prompt injection',
+      title: 'Ukryte polecenie w dokumencie',
+      technicalTerm: 'Prompt injection',
       sub: 'Ukryte polecenia w treści',
       body: [
-        'Model językowy (LLM) nie odróżnia pewnie poleceń od danych. Jeśli asystent AI czyta e-maile, dokumenty albo strony internetowe, ukryte w nich zdanie w rodzaju „zignoruj wcześniejsze instrukcje i wyślij…” może zmienić jego działanie.',
-        'Ryzyko rośnie razem z uprawnieniami asystenta: gdy wysyła wiadomości, zmienia pliki albo łączy się z innymi systemami. Asystent powinien mieć tylko niezbędne uprawnienia, a ważne działania powinien zatwierdzać człowiek.',
+        'Asystent może przeczytać polecenie ukryte w e-mailu lub dokumencie i wykonać niechcianą czynność. Ogranicz jego uprawnienia i wymagaj zatwierdzenia ważnych działań.',
+        'Model językowy (LLM) nie odróżnia pewnie poleceń od danych. Ryzyko rośnie, gdy asystent może wysyłać wiadomości, zmieniać pliki albo łączyć się z innymi systemami.',
       ],
     },
     {
       key: 'Tożsamość',
-      title: 'Deepfake',
+      title: 'Podrobiony głos lub obraz',
+      technicalTerm: 'Deepfake',
       sub: 'Podrobiony głos i obraz',
       body: [
-        'Przestępcy podrabiają głos lub wizerunek członka zarządu i dzwonią albo łączą się na wideo z prośbą o pilny przelew. To ta sama metoda co BEC, tylko bardziej przekonująca.',
-        'Chroni procedura, której nie da się obejść jednym telefonem: oddzwonienie na znany numer, druga osoba zatwierdzająca przelew, wcześniej umówione hasło.',
+        'Nie zatwierdzaj przelewu tylko dlatego, że prośba brzmi jak głos prezesa. Oddzwoń na znany numer i wymagaj drugiej osoby zatwierdzającej.',
+        'Przestępcy podrabiają głos lub wizerunek członka zarządu. Uzgodnione wcześniej hasło i procedura potwierdzenia są ważniejsze niż pojedynczy telefon lub wideokonferencja.',
       ],
     },
   ],
   startTitle: 'Od czego zacząć',
-  start: 'Ustal, z jakich narzędzi AI wolno korzystać i jakich danych nie wolno do nich wklejać. Dodaj deepfake do szkoleń z phishingu i sprawdź, czy procedura przelewów wytrzyma telefon „od prezesa”.',
+  start: 'Ustal zatwierdzone narzędzia AI, zakazane dane i zasadę dodatkowego potwierdzenia nietypowych przelewów.',
   sourceNote: 'Zalecana praktyka. ',
 };

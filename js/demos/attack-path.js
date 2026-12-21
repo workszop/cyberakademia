@@ -71,7 +71,7 @@ export function renderAttackPath() {
           s.by.length ? el('span', { class: 'ap-by' }, s.by.map(labelOf).join(', ')) : null),
         el('span', { class: `st st-${s.status}` }, STATUS_LABEL[s.status]),
       ))),
-      path.procedural ? el('p', { class: 'ap-note' }, el('b', {}, 'Kontrola proceduralna, poza warstwami: '), path.procedural) : null,
+      path.procedural ? el('p', { class: 'ap-note' }, el('b', {}, 'Tu pomaga procedura, nie narzędzie: '), path.procedural) : null,
       path.note ? el('p', { class: 'ap-note' }, path.note) : null,
     );
   }
@@ -97,7 +97,7 @@ export function renderAttackPath() {
   root = simFrame({
     id: 'attack-path',
     title: 'Ścieżka ataku',
-    lead: 'Wybierz atak i wyłączaj kolejne zabezpieczenia. Zobaczysz, na którym kroku atak może zostać zatrzymany, gdzie warstwy tylko ograniczają szkody, a gdzie atak przechodzi.',
+    lead: 'Wybierz atak i wyłączaj zabezpieczenia. Zobacz, co zatrzymują, a co tylko ogranicza szkody.',
     controls,
     output,
     print: 'Symulator ścieżki ataku działa w przeglądarce. Opis każdego ataku i warstw, które go przerywają, jest na liście poniżej.',

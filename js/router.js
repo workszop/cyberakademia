@@ -54,7 +54,9 @@ export function init({ afterRender, onSectionParam }) {
     } catch (err) {
       console.error('[router] render error for', route, err);
       app.replaceChildren(el('div', { class: 'callout callout-warn', role: 'alert' },
-        el('div', {}, el('b', {}, 'Błąd:'), ` nie można załadować strony (${route}).`, el('p', {}, err.message))));
+        el('div', {}, el('b', {}, 'Nie udało się otworzyć strony. '),
+          el('a', { href: '#/' }, 'Wróć do mapy kursu'),
+          el('details', {}, el('summary', {}, 'Szczegóły błędu'), el('p', {}, err.message)))));
     }
 
     afterRender({ route, params, module: getModuleByRoute(route) });

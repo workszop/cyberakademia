@@ -10,6 +10,7 @@ import {
   moduleHeader, moduleFooter, section,
   layerStack, numberedList, compareTable, split, propertyColumns, statStrip,
   flow, chips, callout, facts, sectionDomId, sourceLink, bullets,
+  moreInfo,
 } from '../sections.js';
 import {
   DEFENSE_LAYERS,
@@ -52,10 +53,28 @@ const SEE_LAYER = {
   backup321: 'backup',
 };
 
+const TOOL_PRIORITIES = {
+  siem: 'Łączy alarmy z wielu systemów.',
+  soar: 'Wykonuje powtarzalne reakcje szybciej.',
+  'edr-tool': 'Chroni komputery i serwery.',
+  'xdr-tool': 'Łączy sygnały z komputerów, sieci i chmury.',
+  'ndr-tool': 'Pokazuje nietypowy ruch między urządzeniami.',
+  'mdr-tool': 'Daje zewnętrzny monitoring i pomoc w reakcji.',
+  firewall: 'Filtruje połączenia i blokuje niebezpieczny ruch.',
+  'ids-tool': 'Wykrywa podejrzany ruch i zgłasza alarm.',
+  'ips-tool': 'Wykrywa i blokuje podejrzany ruch.',
+  'waf-tool': 'Chroni strony i API przed atakami.',
+  'vpn-tool': 'Daje zdalny dostęp do sieci lub aplikacji.',
+  'iam-tool': 'Porządkuje konta i uprawnienia.',
+  'mfa-tool': 'Dodaje potwierdzenie poza hasłem.',
+  'pam-tool': 'Chroni konta administratorów.',
+  'zero-trust': 'Sprawdza każde żądanie dostępu.',
+};
+
 const ZERO_TRUST_PRINCIPLES = [
-  { title: 'Weryfikuj jawnie', sub: 'Verify explicitly', text: 'Zawsze uwierzytelniaj i autoryzuj na podstawie wszystkich dostępnych sygnałów: tożsamości, lokalizacji, urządzenia, usługi, danych, anomalii.' },
-  { title: 'Minimalne uprawnienia', sub: 'Least privilege', text: 'Przyznawaj minimalny dostęp niezbędny do wykonania zadania. Just-in-Time (JIT) i Just-Enough-Access (JEA).' },
-  { title: 'Zakładaj naruszenie', sub: 'Assume breach', text: 'Zakładaj, że naruszenie już nastąpiło. Ograniczaj zasięg szkód (blast radius), segmentuj dostęp, szyfruj cały ruch.' },
+  { title: 'Sprawdzaj za każdym razem', sub: '', text: 'Przed każdym dostępem sprawdź użytkownika, urządzenie i potrzebny zasób.' },
+  { title: 'Daj tylko potrzebny dostęp', sub: '', text: 'Uprawnienia powinny wystarczyć do wykonania zadania i niczego więcej.' },
+  { title: 'Załóż możliwość przejęcia', sub: '', text: 'Jeśli coś zostanie przejęte, ogranicz dostęp i zasięg szkód.' },
 ];
 
 // ─── Helpers ──────────────────────────────────────────────
@@ -79,7 +98,7 @@ function localLink(id, label) {
 }
 
 function toolHead(name, full) {
-  return [el('span', {}, name), full ? el('span', { class: 'cell-sub' }, full) : null];
+  return el('span', {}, name);
 }
 
 function listText(arr, sep = ', ') {
@@ -120,25 +139,25 @@ function renderLayers(meta) {
     id: meta.id,
     title: meta.title,
     block: 'layerStack',
-    intro: 'Żadna pojedyncza kontrola nie zatrzyma każdego ataku, ale kilka ułożonych jedna za drugą wyraźnie podnosi koszt i ryzyko dla atakującego. Warstwy poniżej idą od brzegu sieci do samych danych. Każda coś blokuje, a czegoś nie, więc głęboką obronę tworzą dopiero razem.',
+    intro: 'Nie ma jednego narzędzia, które zatrzyma każdy atak. Łączymy warstwy: od sieci, przez konta i urządzenia, po dane. Każda warstwa ogranicza inne ryzyko.',
   },
-    layerStack(orderedLayers().map(l => ({
-      id: sectionDomId(layerRef(l.id)),
-      title: l.name,
-      category: l.category,
-      text: l.description,
-      detail: l.detail,
-      blocks: l.blocks,
-      notBlocks: l.doesNotBlock,
-    }))),
-    callout({
-      title: 'Zasada porządkująca',
-      text: 'Myślenie warstwami chroni przed kupowaniem narzędzi „bo modne”. Każda warstwa powinna odpowiadać konkretnemu ryzyku i obowiązkowi, a luki jednej warstwy domyka kolejna.',
-      iconName: 'layers',
-    }),
     renderAttackPath(),
-    el('h3', { class: 'sub-h' }, 'Jak warstwy zatrzymują ataki'),
-    el('p', { class: 'intro' }, 'Cztery typowe ataki rozpisane na etapy. Rozwiń przykład, żeby zobaczyć łańcuch ataku i warstwy, które go przerywają.'),
+    moreInfo('Pokaż 11 warstw obrony',
+      layerStack(orderedLayers().map(l => ({
+        id: sectionDomId(layerRef(l.id)),
+        title: l.name,
+        category: l.category,
+        text: l.description,
+        blocks: l.blocks,
+        notBlocks: l.doesNotBlock,
+      }))),
+    ),
+    moreInfo('Jak działa każda warstwa?', facts(orderedLayers().map(l => ({
+      label: l.name,
+      value: l.detail,
+    })))),
+    el('h3', { class: 'sub-h' }, 'Przykłady ataków'),
+    el('p', { class: 'intro' }, 'Wybierz przykład, aby zobaczyć, co może zatrzymać atak, a co tylko ogranicza szkody.'),
     numberedList(scenarios),
   );
 }
@@ -147,14 +166,16 @@ function renderLayers(meta) {
 
 function socTable() {
   return compareTable({
-    caption: 'Narzędzia centrum operacji bezpieczeństwa',
-    head: ['Narzędzie', 'Do czego służy', 'Przykłady'],
+    caption: 'Narzędzia do wykrywania i reagowania',
+    head: ['Narzędzie', 'Co robi', 'Najważniejsze'],
     rows: SOC_TOOLS.map(t => ({
       th: toolHead(t.name, t.full),
-      cells: [t.description, listText(t.examples)],
+      cells: [t.description, TOOL_PRIORITIES[t.id] || 'Pomaga zespołowi wykrywać i obsługiwać incydenty.'],
       detail: facts([
-        { label: 'Analogia', value: t.analogy },
+        { label: 'Pełna nazwa', value: t.full },
+        { label: 'Przykłady', value: listText(t.examples) },
         SEE_LAYER[t.id] ? seeLayer(t.id) : { label: 'Jak działa', value: t.howItWorks },
+        { label: 'Obraz działania', value: t.analogy },
         ...prosCons(t),
       ]),
     })),
@@ -164,11 +185,13 @@ function socTable() {
 function networkTable() {
   return compareTable({
     caption: 'Narzędzia sieciowe',
-    head: ['Narzędzie', 'Do czego służy', 'Przykłady'],
+    head: ['Narzędzie', 'Co robi', 'Kiedy pomaga'],
     rows: NETWORK_TOOLS.map(t => ({
       th: toolHead(t.name, t.full),
-      cells: [t.description, listText(t.examples)],
+      cells: [t.description, TOOL_PRIORITIES[t.id] || listText(t.useCases, '; ')],
       detail: facts([
+        { label: 'Pełna nazwa', value: t.full },
+        { label: 'Przykłady', value: listText(t.examples) },
         SEE_LAYER[t.id] ? seeLayer(t.id) : { label: 'Jak działa', value: t.detail },
         { label: 'Zastosowania', value: listText(t.useCases, '; ') },
       ]),
@@ -184,12 +207,14 @@ function identityTable() {
       let pairs;
       if (t.id === 'zero-trust') {
         pairs = [
+          { label: 'Pełna nazwa', value: t.full },
           { label: 'Filary', value: listText(t.pillars, '; ') },
           { label: 'Zob. 4.3', value: localLink('4.3', 'Stary model a Zero Trust i trzy zasady podejścia.') },
         ];
       } else if (t.id === 'pam-tool') {
         // Vault, JIT and session recording are in 4.1 – keep only what 4.1 lacks.
         pairs = [
+          { label: 'Pełna nazwa', value: t.full },
           { label: 'Ponadto', value: 'Zasada czterech oczu przy krytycznych operacjach (multi-party approval) i automatyczne wykrywanie kont uprzywilejowanych (discovery).' },
           { label: 'Rola w Zero Trust', value: t.zeroTrustRelation },
           seeLayer(t.id),
@@ -197,6 +222,7 @@ function identityTable() {
       } else {
         // IAM and MFA: their own detail (lifecycle, factor types) is not repeated in 4.1.
         pairs = [
+          { label: 'Pełna nazwa', value: t.full },
           { label: 'Jak działa', value: t.detail },
           { label: 'Rola w Zero Trust', value: t.zeroTrustRelation },
           seeLayer(t.id),
@@ -204,7 +230,7 @@ function identityTable() {
       }
       return {
         th: toolHead(t.name, t.full),
-        cells: [t.description, listText(t.examples)],
+        cells: [t.description, t.priority || 'Porządkuje dostęp do zasobów organizacji.'],
         detail: facts(pairs),
       };
     }),
@@ -220,8 +246,8 @@ function dataTable() {
       {
         th: toolHead(encryption.name),
         cells: [
-          'Chroni dane przechowywane (w spoczynku) i przesyłane przez sieć (w tranzycie).',
-          'AES-256 w spoczynku, co najmniej TLS 1.2/1.3 w tranzycie.',
+          'Chroni dane zapisane i przesyłane.',
+          'Dwa różne cele: ochrona nośnika oraz ochrona przesyłu.',
         ],
         detail: facts(encryption.types.map(ty => ({
           label: ty.name,
@@ -305,30 +331,38 @@ function renderTools(meta) {
     title: meta.title,
     block: 'compareTable',
     tone: 'tint',
-    intro: 'Pięć grup narzędzi: centrum operacji, sieć, tożsamość, ochrona danych i testy ofensywne. Rozwiń wiersz, żeby zobaczyć, jak narzędzie działa, jego zalety i ograniczenia. Narzędzia opisane już jako warstwy w 4.1 mają w szczegółach odsyłacz zamiast powtórzenia.',
+    intro: 'Zacznij od problemu, nie od nazwy produktu. Wybierz pytanie, aby porównać narzędzia.',
   },
-    el('nav', { class: 'tool-nav', 'data-tool-nav': '', 'aria-label': 'Kategorie narzędzi' },
-      ['SOC', 'Sieć', 'Tożsamość i dostęp', 'Ochrona danych', 'Testowanie ofensywne'].map((name, i) => localLink(`4.2.${i + 1}`, name))),
-    subHeading('4.2.1', 'Centrum operacji bezpieczeństwa (SOC)'),
-    intro('Narzędzia SOC wykrywają i obsługują incydenty. Sercem jest SIEM: centrala monitoringu, do której spływają logi i zdarzenia z całej infrastruktury, jak obraz ze wszystkich kamer i czujników w budynku. SOAR automatyzuje reagowanie. Warstwy detekcji różnią się zasięgiem: EDR widzi endpoint, NDR ruch w sieci, XDR łączy oba obrazy, a MDR oddaje całość w ręce zewnętrznego zespołu.'),
-    socTable(),
-    subHeading('4.2.2', 'Narzędzia sieciowe'),
-    intro('Kontrolują ruch wchodzący do sieci, wychodzący z niej i krążący wewnątrz: od bramy (NGFW), przez wykrywanie i blokowanie włamań (IDS/IPS), po ochronę aplikacji webowych (WAF) i bezpieczny dostęp zdalny (VPN/ZTNA).'),
-    networkTable(),
-    subHeading('4.2.3', 'Tożsamość i dostęp'),
-    intro('W modelu Zero Trust granicą bezpieczeństwa nie jest już sieć, lecz tożsamość. IAM porządkuje „kto, do czego, kiedy i jak”, MFA dokłada drugi czynnik, a PAM pilnuje kont uprzywilejowanych, czyli „kluczy do królestwa”.'),
-    identityTable(),
-    subHeading('4.2.4', 'Ochrona danych'),
-    intro('Poufność, integralność i dostępność danych: szyfrowanie (w spoczynku i w tranzycie), kopie zapasowe według zasady 3-2-1 oraz DLP zapobiegające wyciekom.'),
-    dataTable(),
+    moreInfo('Kto zauważy podejrzane zdarzenie?',
+      subHeading('4.2.1', 'Wykrywanie i reagowanie (SOC)'),
+      intro('Jedne narzędzia zbierają informacje, inne pomagają zespołowi reagować. Dyżur można też zlecić zewnętrznemu zespołowi.'),
+      socTable(),
+    ),
+    moreInfo('Które połączenia dopuścić?',
+      subHeading('4.2.2', 'Narzędzia sieciowe'),
+      intro('Kontrolują ruch wchodzący do sieci, wychodzący z niej i krążący wewnątrz: od bramy, przez wykrywanie i blokowanie włamań, po ochronę stron i bezpieczny dostęp zdalny.'),
+      networkTable(),
+    ),
+    moreInfo('Kto ma dostęp i na jak długo?',
+      subHeading('4.2.3', 'Tożsamość i dostęp'),
+      intro('Tu decydujemy, kto ma dostęp do czego i na jak długo. IAM porządkuje konta, MFA dodaje potwierdzenie poza hasłem, a PAM chroni konta administratorów.'),
+      identityTable(),
+    ),
+    moreInfo('Jak chronić dane?',
+      subHeading('4.2.4', 'Ochrona danych'),
+      intro('Szyfrowanie chroni dane zapisane i przesyłane, kopie pomagają je odzyskać, a DLP pilnuje ich wysyłania. Najpierw określ, które dane są wrażliwe.'),
+      dataTable(),
+    ),
+    moreInfo('Jak sprawdzić, czy ochrona działa?',
+      subHeading('4.2.5', 'Kontrolowane testy ataku'),
+      intro('Przed testem ustal jego zakres i kto odpowiada za poprawki.'),
+      offensiveTable(),
+    ),
     callout({
       title: API_SECRETS.title,
       iconName: 'key',
       text: [el('p', {}, API_SECRETS.text), bullets(API_SECRETS.points), el('p', { class: 'source-note' }, 'Zalecana praktyka. ', sourceLink('owaspSecrets'))],
     }),
-    subHeading('4.2.5', 'Testowanie ofensywne'),
-    intro('Najlepszy sposób, by sprawdzić obronę, to ją zaatakować w kontrolowanych warunkach: od testu penetracyjnego, przez ćwiczenia Red/Blue Team, po regulacyjne TLPT wymagane przez DORA.'),
-    offensiveTable(),
   );
 }
 
@@ -336,37 +370,35 @@ function renderTools(meta) {
 
 function renderZeroTrust(meta) {
   const zt = IDENTITY_TOOLS.find(t => t.id === 'zero-trust');
-  const li = (label, text) => el('li', {}, label ? el('b', {}, label + ' ') : null, text);
   return section({
     id: meta.id,
     title: meta.title,
     block: 'split',
-    intro: 'Zero Trust to podejście, nie produkt. Opiera się na zasadzie „nigdy nie ufaj, zawsze weryfikuj”: żaden użytkownik ani urządzenie nie jest domyślnie zaufane, nawet wewnątrz sieci. Stopniowo zastępuje stary model „twardej skorupy, miękkiego środka”, w którym atakujący po przebiciu perymetru ma swobodę wewnątrz.',
+    intro: 'Zero Trust to sposób kontroli dostępu, nie produkt. Każde żądanie sprawdzamy, niezależnie od miejsca, z którego pochodzi.',
   },
     split({
       variant: 'versus',
       left: {
         eyebrow: 'Stary model',
-        title: 'Zamek i fosa (castle-and-moat)',
-        sub: 'Twardy perymetr, miękki środek',
+        title: 'Zaufana sieć',
+        sub: 'Po wejściu do sieci dostęp jest szeroki',
         tone: 'muted',
-        body: el('ul', {},
-          li('', zt.oldModel.description),
-          li('Słabość:', zt.oldModel.weakness),
-        ),
+        body: el('p', {}, 'Jedno przejęte konto lub urządzenie może otworzyć drogę do wielu systemów.'),
       },
       right: {
         eyebrow: 'Nowy model',
         title: 'Zero Trust',
-        sub: 'Każdy zasób weryfikowany z osobna',
-        body: el('ul', {},
-          li('', zt.newModel.description),
-          li('Zysk:', zt.newModel.benefit),
-          li('', 'Najmniejsze uprawnienia i mikrosegmentacja. Nawet administrator musi się uwierzytelnić.'),
-        ),
+        sub: 'Każdy dostęp jest sprawdzany osobno',
+        body: el('p', {}, 'Użytkownik dostaje tylko taki dostęp, jaki jest potrzebny do zadania.'),
       },
     }),
-    el('h3', { class: 'sub-h' }, 'Trzy zasady Zero Trust'),
+    moreInfo('Szczegóły różnicy między modelami', el('ul', {},
+      el('li', {}, zt.oldModel.description),
+      el('li', {}, zt.oldModel.weakness),
+      el('li', {}, zt.newModel.description),
+      el('li', {}, zt.newModel.benefit),
+    )),
+    el('h3', { class: 'sub-h' }, 'Trzy zasady'),
     propertyColumns(ZERO_TRUST_PRINCIPLES.map((p, i) => ({
       key: String(i + 1),
       title: p.title,
@@ -383,12 +415,11 @@ function renderBackup(meta) {
   const [r3, r2, r1] = backup.rules;
   const testing = backup.extensions.find(e => e.name === 'Testowanie odtwarzania');
   const ext = backup.extensions.find(e => e.name === '3-2-1-1-0');
-  const objective = (abbr, { full, text }) => ({ label: abbr, value: el('span', {}, el('b', {}, full + '. '), text) });
   return section({
     id: meta.id,
     title: meta.title,
     block: 'statStrip',
-    intro: 'Sprawdzone kopie zapasowe pomagają odtworzyć dane i ograniczyć przestój po ataku ransomware. Nie zapobiegają wyciekowi danych i nie gwarantują szybkiego wznowienia pracy. Brak kopii nie oznacza, że należy zapłacić okup.',
+    intro: 'Kopie pomagają odzyskać dane po awarii lub ransomware. Nie chronią przed wyciekiem i nie gwarantują szybkiego powrotu do pracy. Odtwarzanie trzeba wcześniej sprawdzić.',
   },
     statStrip([
       { value: '3', label: 'kopie danych', sub: r3.explanation },
@@ -396,16 +427,12 @@ function renderBackup(meta) {
       { value: '1', label: 'kopia poza siedzibą', sub: r1.explanation },
     ]),
     el('p', { class: 'source-note' }, 'Zalecana praktyka, nie samodzielny przepis prawa. ', sourceLink('backup')),
-    callout({ title: 'Kopia bez testu odtwarzania nie chroni', text: testing.description, tone: 'warn', iconName: 'alert-triangle' }),
-    callout({
-      title: 'Rozszerzenie 3-2-1-1-0',
-      text: `3 kopie, 2 nośniki, 1 poza siedzibą, 1 offline lub immutable (niezmienialna), 0 błędów przy testach odtwarzania. ${ext.caveat}`,
-    }),
-    el('p', { class: 'source-note' }, sourceLink('backupExtension')),
-    el('h3', { class: 'sub-h' }, 'RPO i RTO'),
+    callout({ title: 'Kopia bez testu odtwarzania nie wystarcza', text: testing.description, tone: 'warn', iconName: 'alert-triangle' }),
+    moreInfo('Co dodaje zasada 3-2-1-1-0?', ext.description, ext.caveat, sourceLink('backupExtension')),
+    el('h3', { class: 'sub-h' }, 'Dwa cele odtwarzania'),
     facts([
-      objective('RPO', backup.rtoRpo.rpo),
-      objective('RTO', backup.rtoRpo.rto),
+      { label: 'Maksymalna utrata danych (RPO)', value: backup.rtoRpo.rpo.text },
+      { label: 'Maksymalny przestój (RTO)', value: backup.rtoRpo.rto.text },
     ]),
     renderBackupSim(),
   );
@@ -415,10 +442,9 @@ function renderBackup(meta) {
 
 function renderCloud(meta) {
   const c = CLOUD_RESPONSIBILITY;
-  return section({ id: meta.id, title: meta.title, block: 'responsibilityMatrix', tone: 'tint', intro: c.intro },
+  return section({ id: meta.id, title: meta.title, block: 'responsibilityMatrix', tone: 'tint', intro: 'Dostawca chmury przejmuje część pracy, ale nie całą odpowiedzialność. Dane, konta i urządzenia użytkowników pozostają po stronie organizacji w każdym modelu.' },
     renderSharedResponsibility(),
-    el('h3', { class: 'sub-h' }, c.yoursTitle),
-    bullets(c.yours),
+    moreInfo('Co sprawdzić przed wyborem usługi?', bullets(c.yours)),
     el('p', { class: 'source-note' }, c.sourceNote, sourceLink('cloudShared')),
   );
 }
@@ -427,9 +453,8 @@ function renderCloud(meta) {
 
 function renderMailIdentity(meta) {
   const m = MAIL_IDENTITY;
-  return section({ id: meta.id, title: meta.title, block: 'mfaMatrix', intro: m.intro },
-    el('h3', { class: 'sub-h' }, m.domainTitle),
-    facts(m.domain),
+  return section({ id: meta.id, title: meta.title, block: 'mfaMatrix', intro: 'Napastnik może podszyć się pod firmę albo przejąć prawdziwą skrzynkę. Domena i konto wymagają różnych zabezpieczeń.' },
+    moreInfo('Jak sprawdza się nadawcę wiadomości?', facts(m.domain)),
     callout({ title: m.lookalikeTitle, text: m.lookalike, tone: 'warn', iconName: 'alert-triangle' }),
     el('h3', { class: 'sub-h' }, m.accountTitle),
     renderMfaMatrix(),
@@ -443,10 +468,9 @@ function renderMailIdentity(meta) {
 function renderOt(meta) {
   const o = OT_SECURITY;
   const side = (eyebrowText, d, tone) => ({ eyebrow: eyebrowText, title: d.title, sub: d.sub, tone, body: bullets(d.points) });
-  return section({ id: meta.id, title: meta.title, block: 'split', tone: 'tint', intro: o.intro },
+  return section({ id: meta.id, title: meta.title, block: 'split', tone: 'tint', intro: 'W fabryce, wodociągach i szpitalu system informatyczny może sterować fizycznym procesem i wpływać na bezpieczeństwo ludzi. Zasady znane z biura trzeba tam stosować ostrożnie.' },
     split({ variant: 'versus', left: side('IT', o.it, 'muted'), right: side('OT', o.ot) }),
-    el('h3', { class: 'sub-h' }, o.practiceTitle),
-    bullets(o.practice),
+    moreInfo('Jak chronić urządzenia przemysłowe?', bullets(o.practice)),
     callout({ title: o.irTitle, text: o.ir, tone: 'warn', iconName: 'alert-triangle' }),
     el('p', { class: 'source-note' }, o.sourceNote, sourceLink('nist80082')),
   );

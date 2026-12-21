@@ -164,8 +164,12 @@ function textBefore(node) {
 /** Adds ' (meaning)' after the term unless the text around it already explains it or has no room. */
 function explain(span) {
   const term = span.dataset.term;
-  const meaning = GLOSSARY[term]?.meaning;
+  const entry = GLOSSARY[term];
+  const meaning = entry?.meaning;
   if (!meaning || explained.has(term)) return;
+  // Reference terms stay compact in the reading flow. Their tooltip and the
+  // glossary page still provide the definition without another parenthesis.
+  if (entry.tier === 'reference') { explained.add(term); return; }
   // A term used as a definition-list label is being defined right there
   if (span.closest('dt')) { explained.add(term); return; }
   if (span.closest(NO_ROOM)) return;
@@ -268,7 +272,7 @@ export function enrichGlossaryDom(root, { newPage = false } = {}) {
 
 /**
  * Returns all glossary entries as a sorted array.
- * @returns {{ term: string, full: string, short: string, long?: string }[]}
+ * @returns {{ term: string, full: string, short: string, long?: string, tier?: string, group?: string, aliases?: string[] }[]}
  */
 export function getAllTerms() {
   return Object.entries(GLOSSARY)

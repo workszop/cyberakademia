@@ -30,7 +30,7 @@ export function responsibility(model) {
 
 function printTable() {
   return el('table', { class: 'sr-print-table' },
-    el('thead', {}, el('tr', {}, el('th', {}, 'Warstwa'), MODELS.map(m => el('th', {}, m.label)))),
+    el('thead', {}, el('tr', {}, el('th', {}, 'Obszar'), MODELS.map(m => el('th', {}, m.label)))),
     el('tbody', {}, RESPONSIBILITY_ROWS.map((r, i) => el('tr', {},
       el('th', {}, r.label),
       MODELS.map(m => el('td', {}, OWNER_LABEL[responsibility(m.value).rows[i].owner]))))),
@@ -49,7 +49,7 @@ export function renderSharedResponsibility() {
     const total = r.rows.length;
     refresh(output,
       el('p', {}, meta.hint),
-      el('p', { class: 'ap-summary' }, `Po Twojej stronie: ${r.counts.org} z ${total} warstw.`
+      el('p', { class: 'ap-summary' }, `Po stronie organizacji: ${r.counts.org} z ${total} obszarów.`
         + (r.counts.shared ? ` Wspólnie z dostawcą: ${r.counts.shared}.` : '')
         + (r.counts.provider ? ` Po stronie dostawcy: ${r.counts.provider}.` : '')),
       el('ol', { class: 'sr-rows' }, r.rows.map(row => el('li', { class: 'sr-row', 'data-owner': row.owner },
@@ -62,7 +62,7 @@ export function renderSharedResponsibility() {
   root = simFrame({
     id: 'shared-responsibility',
     title: 'Kto za co odpowiada',
-    lead: 'Przełączaj modele i patrz, które warstwy przechodzą na dostawcę. Dane, konta i urządzenia użytkowników zostają po Twojej stronie w każdym modelu.',
+    lead: 'Zmień rodzaj usługi i zobacz, które zadania przejmuje dostawca. Dane, konta i urządzenia użytkowników zostają po Twojej stronie.',
     controls: [choice({ name: 'sr-model', legend: 'Model', options: MODELS, value: state.model, onChange: v => { state.model = v; update(); } })],
     output,
     print: printTable(),

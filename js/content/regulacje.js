@@ -44,7 +44,7 @@ export const REGULATIONS = [
       'Dotyczy też dostawców ICT: kluczowi dostawcy (np. chmury dla banków) podlegają nadzorowi ESA',
       'Filar 1: Zarządzanie ryzykiem ICT – polityki, procedury, ład zarządczy, aktualizacje i szyfrowanie',
       'Filar 2: Zarządzanie incydentami – klasyfikacja i zgłaszanie poważnych incydentów do KNF: wstępne powiadomienie w 4 h od sklasyfikowania incydentu jako poważny (najpóźniej 24 h od powzięcia wiedzy o nim), sprawozdanie śródokresowe w 72 h, sprawozdanie końcowe w ciągu miesiąca',
-      'Filar 3: Testowanie odporności – TLPT co 3 lata dla największych instytucji (standard TIBER-EU)',
+      'Filar 3: Testowanie odporności – zaawansowane testy (TLPT) dla wyznaczonych instytucji',
       'Filar 4: Ryzyko dostawców ICT – rejestr umów, ocena koncentracji, plany wyjścia, klauzule umowne',
       'Filar 5: Wymiana informacji – udział w strukturach wymiany informacji o zagrożeniach',
       'Kary dla instytucji finansowych określa prawo krajowe. W Polsce KNF może nałożyć do 20 869 500 zł lub 10% rocznego przychodu, a na członka zarządu do 3 042 410 zł. Kluczowym dostawcom ICT grozi okresowa kara do 1% średniego dziennego światowego obrotu, przez maks. 6 miesięcy'
@@ -140,7 +140,7 @@ export const TIMELINE_EVENTS = [
   },
   {
     date: '2024-10-17',
-    label: 'Termin implementacji NIS2',
+    label: 'Termin wdrożenia NIS2',
     description: 'Do tego dnia kraje UE miały wdrożyć dyrektywę NIS2 do prawa krajowego. Polska (jak wiele innych krajów) nie dotrzymała terminu: nowelizacja KSC była wtedy jeszcze w toku.',
     regulation: 'nis2',
     source: 'nis2',
@@ -149,7 +149,7 @@ export const TIMELINE_EVENTS = [
   {
     date: '2025-01-17',
     label: 'DORA – pełne stosowanie',
-    description: 'DORA w pełni obowiązuje sektor finansowy UE. Instytucje finansowe i ich dostawcy ICT muszą spełniać wszystkie wymogi: zarządzanie ryzykiem ICT, incydenty, TLPT, dostawcy.',
+    description: 'DORA w pełni obowiązuje sektor finansowy UE. Zakres wymagań zależy od rodzaju instytucji i usług.',
     regulation: 'dora',
     source: 'dora',
     important: true
@@ -193,32 +193,32 @@ export const TIMELINE_EVENTS = [
 export const DORA_PILLARS = [
   {
     id: 'risk-management',
-    name: 'Zarządzanie ryzykiem ICT',
-    description: 'Ład zarządczy i ramy zarządzania ryzykiem ICT – polityki, procedury, odpowiedzialność zarządu.',
+    name: 'Ryzyko',
+    description: 'Co może przerwać pracę i kto temu zapobiega?',
     detail: 'Instytucja musi wdrożyć pełne ramy zarządzania ryzykiem ICT: identyfikację i klasyfikację zasobów ICT, ciągłą ocenę ryzyka, polityki bezpieczeństwa, plany ochrony i odtwarzania. Zarząd bezpośrednio odpowiada za zatwierdzenie tych ram i nadzór nad nimi. Zarząd i pracownicy muszą też regularnie przechodzić szkolenia z bezpieczeństwa ICT.'
   },
   {
     id: 'incident-management',
-    name: 'Zarządzanie incydentami ICT',
-    description: 'Klasyfikacja, zarządzanie i zgłaszanie incydentów ICT do regulatorów finansowych.',
+    name: 'Incydenty',
+    description: 'Kto ocenia zdarzenie i zgłasza je, gdy jest to wymagane?',
     detail: 'Instytucje muszą wdrożyć procesy zarządzania incydentami ICT: wykrywanie, klasyfikację (poważne vs. inne), eskalację i zgłaszanie. Poważne incydenty zgłasza się do właściwego organu nadzoru (w Polsce KNF): wstępne powiadomienie w 4 h od sklasyfikowania incydentu jako poważny (najpóźniej 24 h od powzięcia wiedzy o nim), sprawozdanie śródokresowe w 72 h, sprawozdanie końcowe w ciągu miesiąca. DORA przewiduje też dobrowolne zgłaszanie cyberzagrożeń, które nie spowodowały jeszcze incydentu.'
   },
   {
     id: 'testing',
-    name: 'Testowanie odporności operacyjnej',
-    description: 'Regularne testowanie systemów ICT: od podstawowych testów po zaawansowane TLPT.',
-    detail: 'DORA wymaga regularnych testów: podstawowych (podatności, przeglądy kodu, testy aplikacji) od wszystkich instytucji i zaawansowanych TLPT (Threat-Led Penetration Testing) co 3 lata od największych. TLPT bazuje na standardzie TIBER-EU i angażuje zewnętrznych testerów (red team), którzy działają jak prawdziwi napastnicy. Wyniki TLPT trafiają do regulatora i mogą być współdzielone między instytucjami.'
+    name: 'Testy',
+    description: 'Czy sprawdziliśmy, jak systemy poradzą sobie z awarią?',
+    detail: 'Zakres testów zależy od instytucji. Dla części z nich organ nadzoru przewiduje również zaawansowane testy oparte na scenariuszach zagrożeń (TLPT). Sprawdź art. 26 DORA.',
   },
   {
     id: 'third-party',
-    name: 'Ryzyko dostawców ICT',
-    description: 'Zarządzanie ryzykiem zewnętrznych dostawców ICT, szczególnie dostawców chmury.',
+    name: 'Dostawcy',
+    description: 'Co zrobimy, jeśli dostawca przestanie świadczyć usługę?',
     detail: 'Instytucje muszą prowadzić rejestr umów z dostawcami ICT, regularnie oceniać ryzyko koncentracji (zbyt duże uzależnienie od jednego dostawcy), negocjować wymagane klauzule umowne (prawo do audytu, SLA, plany wyjścia) i przygotować plany wyjścia. Plan wyjścia to procedura zakończenia korzystania z dostawcy ICT i przeniesienia usługi do innego dostawcy albo do rozwiązania wewnętrznego bez zakłócenia działania funkcji krytycznych lub ważnych. Nie jest to plan awaryjny na wypadek incydentu, lecz z góry przygotowana ścieżka migracji na wypadek, gdyby dostawca przestał spełniać wymagania lub zakończył działalność. Kluczowi dostawcy ICT (np. wielkie firmy chmurowe obsługujące wiele banków) podlegają bezpośredniemu nadzorowi ESA (EBA, ESMA, EIOPA).'
   },
   {
     id: 'information-sharing',
-    name: 'Wymiana informacji o zagrożeniach',
-    description: 'Udział w strukturach wymiany informacji o cyberzagrożeniach między instytucjami finansowymi.',
+    name: 'Wymiana informacji',
+    description: 'Instytucje mogą dzielić się informacjami o zagrożeniach.',
     detail: 'DORA zachęca instytucje do udziału w ustaleniach dotyczących wymiany informacji o zagrożeniach cybernetycznych (CTI). Wymiana informacji o wskaźnikach kompromitacji (IoC), technikach atakujących (TTPs) i podatnościach wzmacnia odporność całego sektora finansowego. Udział jest dobrowolny, ale DORA tworzy ramy prawne, które zapewniają bezpieczeństwo i poufność tej wymiany.'
   },
 ];
@@ -228,26 +228,26 @@ export const DORA_PILLARS = [
 export const OBLIGATIONS_NIS2 = [
   {
     id: 'risk-management',
-    name: 'Zarządzanie ryzykiem cyberbezpieczeństwa',
-    description: 'Wdrożenie SZBI i systematyczne szacowanie ryzyka.',
+    name: 'Ocena ryzyka',
+    description: 'Co chronimy, jakie są zagrożenia i jak sprawdzamy zabezpieczenia?',
     detail: 'Podmiot musi wdrożyć System Zarządzania Bezpieczeństwem Informacji (SZBI) obejmujący: identyfikację aktywów, szacowanie ryzyka, wdrożenie kontroli (polityki bezpieczeństwa, zarządzanie dostępem, kryptografia, bezpieczeństwo fizyczne, BCP/DRP, bezpieczeństwo łańcucha dostaw). Punktem odniesienia jest zwykle ISO/IEC 27001. Zarząd zatwierdza SZBI i odpowiada za jego skuteczność.'
   },
   {
     id: 'incident-handling',
-    name: 'Obsługa incydentów i zgłaszanie',
-    description: 'Procesy wykrywania, zarządzania i zgłaszania poważnych incydentów do CSIRT.',
+    name: 'Reagowanie',
+    description: 'Kto wykrywa problem i zgłasza poważny incydent właściwemu zespołowi?',
     detail: 'Podmiot musi wdrożyć procesy zarządzania incydentami i zgłaszać poważne incydenty do właściwego CSIRT: wczesne ostrzeżenie bez zbędnej zwłoki, najpóźniej w 24 h od powzięcia wiedzy o poważnym incydencie (czyli od chwili, gdy podmiot się o nim dowiedział), zgłoszenie incydentu w 72 h, sprawozdanie końcowe w ciągu miesiąca od zgłoszenia. „Poważny incydent” to taki, który zakłóca lub może zakłócić świadczenie usług. KSC definiuje kryteria klasyfikacji. Za niezgłoszenie grożą kary administracyjne.'
   },
   {
     id: 'supply-chain',
-    name: 'Bezpieczeństwo łańcucha dostaw',
-    description: 'Ocena i zarządzanie ryzykiem cyberbezpieczeństwa dostawców i podwykonawców.',
+    name: 'Dostawcy',
+    description: 'Co grozi firmie, jeśli atak dotknie dostawcę lub podwykonawcę?',
     detail: 'Podmiot musi oceniać ryzyko cyberbezpieczeństwa w łańcuchu dostaw i nim zarządzać: wskazać najważniejszych dostawców ICT, oceniać ich poziom bezpieczeństwa, wpisywać wymogi bezpieczeństwa do umów i sprawdzać, czy dostawcy je spełniają. NIS2 (art. 21) każe przy tym uwzględniać podatności i praktyki bezpieczeństwa każdego bezpośredniego dostawcy, a KSC wymienia bezpieczeństwo i ciągłość łańcucha dostaw produktów, usług i procesów ICT wśród elementów SZBI.'
   },
   {
     id: 'governance',
-    name: 'Odpowiedzialność i nadzór zarządu',
-    description: 'Zarząd zatwierdza środki zarządzania ryzykiem, szkoli się i odpowiada osobiście.',
+    name: 'Nadzór zarządu',
+    description: 'Jak zarząd zatwierdza działania i sprawdza ich skuteczność?',
     detail: 'NIS2 przełamuje zasadę, że cyberbezpieczeństwo to „sprawa IT”. Zarząd musi: zatwierdzać środki zarządzania ryzykiem cyberbezpieczeństwa, regularnie szkolić się z cyberbezpieczeństwa, monitorować realizację polityk bezpieczeństwa. Członkowie zarządu mogą odpowiadać osobiście za naruszenia. Ten mechanizm ma wymusić faktyczne zaangażowanie kadry kierowniczej zamiast przerzucania tematu na CISO.'
   },
 ];

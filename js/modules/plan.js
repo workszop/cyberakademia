@@ -6,7 +6,7 @@
 
 import { el } from '../dom.js';
 import { getModule } from '../course.js';
-import { moduleHeader, moduleFooter, section, process, compareTable, chips, bullets, eyebrow, labelled, sourceLink } from '../sections.js';
+import { moduleHeader, moduleFooter, section, compareTable, chips, bullets, eyebrow, labelled, sourceLink } from '../sections.js';
 import { STEPS, PRIORITY_MAP } from '../content/sciezka.js';
 import { setLeaveGuard } from '../shell.js';
 
@@ -15,13 +15,12 @@ import { setLeaveGuard } from '../shell.js';
 const MODULE_ID = 'plan';
 
 const INTRO_STEPS =
-  'Praktyczny załącznik z przewodnika pokazuje, jak organizacja powinna wdrażać cyberbezpieczeństwo krok po kroku, we właściwej kolejności: od diagnozy regulacyjnej po ciągłe doskonalenie.';
+  'To przykładowy plan, nie lista wymogów prawnych. Dopasuj kolejność i terminy do swojej firmy.';
 
 const INTRO_PRIORITIES =
-  'Część działań daje efekt po kilku dniach lub tygodniach i niewiele kosztuje. Inne to projekty na miesiące albo lata. ' +
-  'Pierwsze warto zrobić od razu, drugie zaplanować z budżetem i harmonogramem.';
+  'Wybierz działania, które ograniczą najważniejsze ryzyka w Twojej firmie. Rozwiń wiersz, aby porównać koszty i nakład pracy.';
 
-const PRIORITY_HEAD = ['Działanie', 'Wysiłek', 'Efekt', 'Koszt', 'Czas'];
+const PRIORITY_HEAD = ['Działanie', 'Oczekiwany efekt'];
 
 // Sources for the regulations each step's regulatoryLink names: [source key, label]
 const STEP_SOURCES = {
@@ -38,30 +37,10 @@ const LEAVE_PROMPT = 'Wpisy w arkuszu nie są zapisywane i znikną po opuszczeni
 
 // ─── 6.1 Od czego zacząć ──────────────────────────────────
 
-function stepItem(s) {
-  return {
-    num: s.n,
-    title: s.name,
-    text: el('div', { class: 'step-text' },
-      el('p', {}, s.description),
-      labelled('Efekt: ', s.output, 'example'),
-    ),
-    detail: [
-      el('p', {}, s.detail),
-      s.tools?.length ? [eyebrow('Narzędzia'), chips(s.tools)] : null,
-      s.keyQuestions?.length ? [eyebrow('Pytania kontrolne'), bullets(s.keyQuestions)] : null,
-      s.regulatoryLink ? labelled('Regulacje: ', [
-        s.regulatoryLink, ' ',
-        (STEP_SOURCES[s.n] || []).flatMap(([key, label]) => [sourceLink(key, label), ' · ']),
-        el('a', { href: '#/regulacje?s=2.2' }, 'Porównanie i źródła przepisów'),
-      ]) : null,
-    ].flat().filter(Boolean),
-  };
-}
-
 function worksheet() {
   const status = el('p', { class: 'worksheet-status', role: 'status', 'aria-live': 'polite' }, 'Wpisy nie są zapisywane. Wydrukuj lub zapisz jako PDF przed opuszczeniem strony.');
   const inputs = [];
+
   const hasNotes = () => inputs.some(i => i.isConnected && i.value.trim());
   const fit = input => {
     input.style.height = 'auto';
@@ -96,18 +75,52 @@ function worksheet() {
     });
     return el('div', { class: `worksheet-field worksheet-${key}` }, el('label', { for: id }, title), input, mirror);
   };
-  const sheet = el('section', { class: 'implementation-worksheet', 'data-worksheet': '7-steps', 'aria-labelledby': 'worksheet-title' },
+  const toggleFields = el('button', { type: 'button', class: 'btn', 'aria-expanded': 'false', 'aria-controls': 'worksheet-steps' }, 'Wypełnij arkusz');
+  toggleFields.addEventListener('click', () => {
+    const open = toggleFields.getAttribute('aria-expanded') !== 'true';
+    toggleFields.setAttribute('aria-expanded', String(open));
+    toggleFields.textContent = open ? 'Zwiń pola arkusza' : 'Wypełnij arkusz';
+    sheet.dataset.editing = String(open);
+    if (open) inputs.forEach(input => { if (input.value) fit(input); });
+  });
+  const sheet = el('div', { id: 'worksheet', class: 'implementation-worksheet', 'data-worksheet': '7-steps', 'data-editing': 'false', 'aria-labelledby': 'worksheet-title' },
     el('div', { class: 'worksheet-head' },
       el('h3', { id: 'worksheet-title' }, 'Arkusz wdrożenia: 7 kroków'),
+      toggleFields,
       el('button', { class: 'btn worksheet-print', type: 'button', 'data-action': 'print-worksheet', onclick: () => window.print() }, 'Drukuj arkusz'),
     ),
-    el('p', {}, 'Zalecana praktyka. Wpisz działania dla swojej organizacji; terminy prawne ustal według jej statusu. Możesz też wydrukować pusty arkusz.'),
     status,
-    el('ol', { class: 'worksheet-steps' }, STEPS.map(s => el('li', { 'data-worksheet-step': s.n },
-      el('h4', {}, `${s.n}. ${s.name}`),
-      el('p', { class: 'worksheet-outcome' }, 'Oczekiwany efekt: ', s.output),
-      el('div', { class: 'worksheet-fields' }, field(s, 'action', 'Działanie'), field(s, 'owner', 'Właściciel'), field(s, 'deadline', 'Termin'), field(s, 'evidence', 'Dowód wykonania')),
-    ))),
+    el('ol', { class: 'worksheet-steps', id: 'worksheet-steps' }, STEPS.map(s => {
+      const detail = el('details', { class: 'worksheet-step-detail' },
+        el('summary', {}, 'Jak to sprawdzić?'),
+        el('p', { class: 'worksheet-detail-copy' }, s.detail),
+        s.keyQuestions?.length ? el('div', { class: 'worksheet-detail-questions' },
+          el('b', {}, 'Pytania kontrolne'),
+          bullets(s.keyQuestions),
+        ) : null,
+        s.tools?.length ? el('div', { class: 'worksheet-detail-tools' },
+          eyebrow('Przydatne materiały'),
+          chips(s.tools),
+        ) : null,
+        s.regulatoryLink ? labelled('Zakres prawny: ', [
+          s.regulatoryLink, ' ',
+          (STEP_SOURCES[s.n] || []).flatMap(([key, label]) => [sourceLink(key, label), ' · ']),
+          el('a', { href: '#/regulacje?s=2.2' }, 'Terminy i źródła'),
+        ]) : null,
+      );
+      const fields = el('div', { class: 'worksheet-fields' },
+          field(s, 'action', 'Co zrobimy?'),
+          field(s, 'owner', 'Kto odpowiada?'),
+          field(s, 'deadline', 'Do kiedy?'),
+          field(s, 'evidence', 'Po czym poznamy, że gotowe?'),
+      );
+      return el('li', { 'data-worksheet-step': s.n },
+        el('h4', {}, `${s.n}. ${s.name}`),
+        el('p', { class: 'worksheet-description' }, s.description),
+        el('p', { class: 'worksheet-outcome' }, 'Rezultat: ', s.output),
+        detail, fields,
+      );
+    })),
   );
   resizer?.observe(sheet);
   return sheet;
@@ -119,8 +132,15 @@ function priorityTable(items, caption) {
   return compareTable({
     caption,
     head: PRIORITY_HEAD,
-    rows: items.map(p => ({ th: p.action, cells: [p.effort, p.impact, p.cost, p.timeToComplete] })),
-    minWidth: 750,
+    rows: items.map(p => ({
+      th: p.action,
+      cells: [p.impact],
+      detail: [
+        el('p', {}, `Nakład pracy: ${p.effort}.`),
+        el('p', {}, `Koszt: ${p.cost}.`),
+      ],
+    })),
+    minWidth: 640,
   });
 }
 
@@ -133,15 +153,14 @@ export function renderPlan() {
     moduleHeader(MODULE_ID),
 
     section({ id: s1.id, title: s1.title, intro: INTRO_STEPS, block: 'process' },
-      process(STEPS.map(stepItem), { direction: 'vertical' }),
       worksheet(),
     ),
 
     section({ id: s2.id, title: s2.title, intro: INTRO_PRIORITIES, block: 'compareTable', tone: 'tint' },
-      el('h3', { class: 'sub-h' }, 'Szybkie efekty'),
-      priorityTable(PRIORITY_MAP.quickWins, 'Szybkie efekty: wysiłek, efekt, koszt i czas'),
-      el('h3', { class: 'sub-h' }, 'Działania długoterminowe'),
-      priorityTable(PRIORITY_MAP.longTerm, 'Działania długoterminowe: wysiłek, efekt, koszt i czas'),
+      el('h3', { class: 'sub-h' }, 'Możesz zacząć teraz'),
+      priorityTable(PRIORITY_MAP.quickWins, 'Pierwsze działania i ich efekty'),
+      el('h3', { class: 'sub-h' }, 'Większe projekty'),
+      priorityTable(PRIORITY_MAP.longTerm, 'Projekty wymagające budżetu i przygotowania'),
     ),
 
     moduleFooter(MODULE_ID),

@@ -13,10 +13,10 @@ import { simFrame, choice, refresh } from './frame.js';
 // ─── Constants ────────────────────────────────────────────
 
 const STRATEGIES = ['none', ...RISK_RESPONSES.map(r => r.id)];
-const STRATEGY_LABEL = { none: 'Bez decyzji', obniżać: 'Obniżaj', przenosić: 'Przenoś', akceptować: 'Akceptuj', unikać: 'Unikaj' };
+const STRATEGY_LABEL = { none: 'Bez decyzji', obniżać: 'Obniż ryzyko', przenosić: 'Przenieś koszt', akceptować: 'Zaakceptuj ryzyko', unikać: 'Unikaj działania' };
 const BAND_STATUS = { niskie: 'yes', średnie: 'partial', wysokie: 'no', krytyczne: 'no' };
 
-const AVOID_NOTE = 'Unikanie oznacza rezygnację z działania, które tworzy ryzyko: z wdrożenia, usługi albo sposobu pracy. Razem z ryzykiem znikają korzyści, dla których to działanie podejmowano.';
+const AVOID_NOTE = 'Unikanie oznacza rezygnację z działania, które tworzy ryzyko: wdrożenia, usługi albo sposobu pracy. Razem z ryzykiem znika planowana korzyść.';
 
 const TRANSFER_NOTE = 'Ubezpieczenie przenosi koszt finansowy, ale nie zmienia prawdopodobieństwa. Przestój, utrata danych i zaufania nadal dotykają organizację, dlatego punkt na siatce stoi w miejscu.';
 
@@ -71,7 +71,7 @@ export function renderRiskMatrix() {
     root.dataset.strategy = state.strategy;
     root.dataset.score = String(r.score);
     const position = r.removed
-      ? el('p', { class: 'ap-summary' }, 'Ryzyko znika z siatki razem z działaniem, które je tworzyło.')
+      ? el('p', { class: 'ap-summary' }, 'Ryzyko znika z wykresu razem z działaniem, które je tworzyło.')
       : el('p', { class: 'ap-summary' },
         `Prawdopodobieństwo ${r.l} z 5, skutek ${r.i} z 5, wynik ${r.score}. Poziom ryzyka: `,
         el('span', { class: `st st-${BAND_STATUS[r.band]}` }, r.band));
@@ -81,7 +81,7 @@ export function renderRiskMatrix() {
         el('div', { class: 'rm-text' },
           el('p', {}, RISK_SCENARIOS.find(s => s.id === state.scenario).risk + '.'),
           position,
-          response ? el('p', {}, response.description) : el('p', {}, 'Stan wyjściowy, zanim organizacja podejmie decyzję. Wybierz odpowiedź na ryzyko.'),
+          response ? el('p', {}, response.description) : el('p', {}, 'Stan wyjściowy. Wybierz odpowiedź na ryzyko.'),
           r.financialTransferred ? el('p', { class: 'ap-note' }, TRANSFER_NOTE) : null,
           r.removed ? el('p', { class: 'ap-note' }, AVOID_NOTE) : null,
           state.strategy === 'obniżać' ? el('p', { class: 'rm-legend' }, 'Pusty krąg pokazuje pozycję przed decyzją.') : null,
@@ -93,7 +93,7 @@ export function renderRiskMatrix() {
   root = simFrame({
     id: 'risk-matrix',
     title: 'Macierz ryzyka',
-    lead: 'Wybierz ryzyko i jedną z czterech odpowiedzi. Zobaczysz, jak każda z nich zmienia położenie ryzyka na siatce: prawdopodobieństwo w pionie, skutek w poziomie.',
+    lead: 'Wybierz zagrożenie i sposób reakcji. Zobacz, co zmienia się na wykresie: prawdopodobieństwo rośnie w górę, a skutek w prawo.',
     controls: [
       choice({ name: 'rm-risk', legend: 'Ryzyko', options: RISK_SCENARIOS.map(s => ({ value: s.id, label: RISK_POSITIONS[s.id].short })), value: state.scenario, onChange: v => { state.scenario = v; update(); } }),
       choice({ name: 'rm-strategy', legend: 'Odpowiedź na ryzyko', options: STRATEGIES.map(v => ({ value: v, label: STRATEGY_LABEL[v] })), value: state.strategy, onChange: v => { state.strategy = v; update(); } }),

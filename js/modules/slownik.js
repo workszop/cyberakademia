@@ -25,24 +25,35 @@ function letterOf(term) {
 // ─── Render ───────────────────────────────────────────────
 
 function termEntry(t) {
-  return el('article', { class: 'term-entry no-terms', id: `t-${t.term}`, 'data-term-entry': t.term },
+  const detail = [
+    t.full ? el('p', { class: 'te-full' }, t.full) : null,
+    t.long ? el('p', {}, t.long) : null,
+  ].filter(Boolean);
+  return el('article', {
+    class: 'term-entry no-terms', id: `t-${t.term}`, 'data-term-entry': t.term,
+    'data-term-tier': t.tier || 'reference', 'data-term-group': t.group || 'inne',
+  },
     el('div', { class: 'te-head' },
       el('h3', { class: 'te-term mono' }, t.term),
-      t.full ? el('span', { class: 'te-full' }, t.full) : null,
     ),
     el('p', { class: 'te-short' }, t.short),
-    t.long ? el('details', { class: 'te-more' }, el('summary', {}, 'Pełna definicja'), el('p', {}, t.long)) : null,
+    detail.length ? el('details', { class: 'te-more' }, el('summary', {}, 'Szczegóły'), detail) : null,
   );
 }
 
 export function renderSlownik() {
   const mod = getModule('slownik');
   const terms = getAllTerms();
-  const searchText = new Map(terms.map(t => [t.term, normalize(`${t.term} ${t.full || ''} ${t.short} ${t.long || ''}`)]));
+  const searchText = new Map(terms.map(t => [
+    t.term,
+    normalize(`${t.term} ${t.full || ''} ${t.short} ${t.long || ''} ${t.group || ''} ${(t.aliases || []).join(' ')}`),
+  ]));
   const letters = [...new Set(terms.map(t => letterOf(t.term)))];
+  const coreCount = terms.filter(t => t.tier === 'core').length;
+  let showReference = false;
 
-  const count = el('span', { class: 'gl-count', 'aria-live': 'polite' }, pluralPl(terms.length, TERM_FORMS));
-  const empty = el('p', { class: 'gl-empty', hidden: true }, 'Brak pojęć pasujących do wpisanej frazy.');
+  const count = el('span', { class: 'gl-count', 'aria-live': 'polite' }, '');
+  const empty = el('p', { class: 'gl-empty', hidden: true }, 'Nie znaleziono pojęcia. Spróbuj krótszej nazwy lub skrótu.');
 
   const groups = letters.map(letter => el('section', { class: 'gl-group', id: `l-${letter}`, 'data-letter': letter },
     el('div', { class: 'gl-letter mono', 'aria-hidden': 'true' }, letter),
@@ -56,22 +67,30 @@ export function renderSlownik() {
     'aria-label': 'Filtruj pojęcia',
   });
 
+  const referenceToggle = el('button', {
+    type: 'button', class: 'btn btn-ghost gl-toggle', 'aria-pressed': 'false',
+  }, `Pokaż pozostałe (${terms.length - coreCount})`);
+
   const letterBar = el('nav', { class: 'gl-letters', 'aria-label': 'Litery' },
     letters.map(letter => el('a', { href: `#/slownik`, 'data-jump': letter, 'aria-label': `Litera ${letter}` }, letter)));
 
   const tools = el('div', { class: 'gl-tools' },
     el('label', { class: 'gl-search' }, icon('search', 18), input),
     count,
+    referenceToggle,
     letterBar,
   );
 
   function applyFilter() {
     const q = normalize(input.value.trim());
+    referenceToggle.hidden = Boolean(q);
     let visible = 0;
     groups.forEach(g => {
       let inGroup = 0;
       g.querySelectorAll('[data-term-entry]').forEach(entry => {
-        const show = !q || searchText.get(entry.dataset.termEntry).includes(q);
+        const matches = !q || searchText.get(entry.dataset.termEntry).includes(q);
+        const inDefaultView = showReference || entry.dataset.termTier === 'core' || Boolean(q);
+        const show = matches && inDefaultView;
         entry.hidden = !show;
         if (show) inGroup++;
       });
@@ -81,11 +100,20 @@ export function renderSlownik() {
       const jump = letterBar.querySelector(`[data-jump="${g.dataset.letter}"]`);
       jump.hidden = g.hidden;
     });
-    count.textContent = q
-      ? `${pluralPl(visible, TERM_FORMS)} z ${terms.length}`
-      : pluralPl(terms.length, TERM_FORMS);
+    count.textContent = q || showReference
+      ? (visible === terms.length ? pluralPl(visible, TERM_FORMS) : `${visible} z ${terms.length} pojęć`)
+      : `${visible} z ${terms.length} pojęć`;
     empty.hidden = visible > 0;
   }
+
+  referenceToggle.addEventListener('click', () => {
+    showReference = !showReference;
+    referenceToggle.setAttribute('aria-pressed', String(showReference));
+    referenceToggle.textContent = showReference
+      ? 'Pokaż tylko najważniejsze'
+      : `Pokaż pozostałe (${terms.length - coreCount})`;
+    applyFilter();
+  });
 
   input.addEventListener('input', applyFilter);
   letterBar.addEventListener('click', e => {
@@ -100,7 +128,7 @@ export function renderSlownik() {
     group.scrollIntoView({ behavior: REDUCED_MOTION.matches ? 'instant' : 'smooth', block: 'start' });
   });
 
-  return el('div', { class: 'module-page glossary-page' },
+  const page = el('div', { class: 'module-page glossary-page' },
     el('header', { class: 'mod-head gl-head' },
       el('div', { class: 'mod-head-main' },
         eyebrow('Materiały', 'layer-text'),
@@ -112,4 +140,6 @@ export function renderSlownik() {
     empty,
     el('div', { class: 'gl-list' }, groups),
   );
+  applyFilter();
+  return page;
 }

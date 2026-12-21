@@ -7,7 +7,7 @@ import { el } from '../dom.js';
 import { icon } from '../icons.js';
 import { getModule, COURSE_MODULES, LAYERS } from '../course.js';
 import { getModuleProgress, getCourseProgress, getNextSection, subscribe } from '../store.js';
-import { eyebrow, chips } from '../sections.js';
+import { eyebrow } from '../sections.js';
 
 // ─── Helpers ──────────────────────────────────────────────
 
@@ -31,20 +31,11 @@ function stratum(mod, { label } = {}) {
     el('div', { class: 'st-label' },
       el('span', { class: 'eyebrow' }, label || layer.name),
       el('strong', {}, mod.title),
-      el('span', { class: 'q' }, layer.question),
     ),
     el('div', { class: 'st-body' },
       el('p', {}, mod.desc),
-      chips(mod.concepts),
     ),
     progressLine(mod),
-  );
-}
-
-function connector(rel, note) {
-  return el('div', { class: 'connector', 'aria-hidden': 'true' },
-    el('span', { class: 'rel' }, icon('arrow-down', 16), rel),
-    note ? el('span', { class: 'note' }, note) : null,
   );
 }
 
@@ -102,74 +93,38 @@ export function renderHome() {
   const integracja = getModule('integracja');
   const plan = getModule('plan');
   const slownik = getModule('slownik');
-  const totalMinutes = COURSE_MODULES.reduce((sum, mod) => sum + Number(mod.time.match(/\d+/)?.[0] || 0), 0);
-
   const head = el('header', { class: 'start-head' },
     el('div', {},
-      eyebrow('Kurs · cyberbezpieczeństwo w organizacji'),
+      eyebrow('Kurs dla osób zarządzających firmą i zespołem'),
       el('h1', {}, 'Cyberbezpieczeństwo ', el('em', {}, 'w trzech warstwach')),
       el('p', { class: 'lead' },
-        'Skuteczne cyberbezpieczeństwo opiera się na trzech wzajemnie uzupełniających się warstwach: ',
-        el('b', { class: 't-reg' }, 'regulacje'), ' wyznaczają wymagania i zakres odpowiedzialności, ',
-        el('b', { class: 't-org' }, 'organizacja'), ' przekłada je na procesy, role i procedury, a ',
-        el('b', { class: 't-tech' }, 'technologia'), ' dostarcza narzędzi do ich praktycznej realizacji.'),
-    ),
+        el('b', { class: 't-reg' }, 'Przepisy'), ' mówią, co firma musi zrobić. ',
+        el('b', { class: 't-org' }, 'Ludzie'), ' dzielą się zadaniami. ',
+        el('b', { class: 't-tech' }, 'Narzędzia'), ' pomagają im wykryć atak i przywrócić pracę.')),
     nextPanel(),
     progressStrip(),
     el('div', { class: 'start-details' },
-      el('div', {},
-        el('p', {}, 'Kurs dla menedżerów, właścicieli procesów i osób koordynujących bezpieczeństwo w organizacji.'),
-        el('p', { class: 'course-time' }, `Nie potrzebujesz wiedzy technicznej. Cała lektura zajmuje około ${totalMinutes} min.`)),
-      el('div', {},
-        el('h2', {}, 'Po lekturze potrafisz'),
-        el('ul', { class: 'start-outcomes' },
-          el('li', {}, 'Powiązać obowiązek z osobą odpowiedzialną, procesem i narzędziem.'),
-          el('li', {}, 'Rozróżnić role i narzędzia podczas rozmowy o incydencie.'),
-          el('li', {}, 'Ułożyć pierwsze kroki i priorytety wdrożenia.')))),
-  );
+      el('p', {}, 'Nie potrzebujesz wiedzy technicznej. Dodatkowe wyjaśnienia możesz pominąć.'),
+      el('p', {}, 'Postęp zapisuje się po dotarciu do końca sekcji.')));
 
   const map = el('section', { class: 'map', 'aria-labelledby': 'map-h' },
-    el('div', { class: 'map-head' },
-      el('h2', { id: 'map-h' }, 'Mapa kursu'),
-      el('p', {}, 'Kliknij warstwę, aby przejść do modułu. Strzałki pokazują kierunek zależności.'),
-    ),
-    stratum(fund, { label: 'Podstawy' }),
-    connector('na tym stoją trzy warstwy'),
-    el('div', { class: 'strata' },
-      stratum(getModule('regulacje'), { label: 'Warstwa 1' }),
-      connector('wymusza', 'Prawo nie mówi: „kup SIEM”. Mówi raczej: „musisz wykrywać i zgłaszać incydenty”.'),
-      stratum(getModule('organizacja'), { label: 'Warstwa 2' }),
-      connector('sięga po', 'Dopiero zespół i procesy decydują, jakie narzędzia są potrzebne.'),
-      stratum(getModule('technologia'), { label: 'Warstwa 3' }),
-    ),
-    connector('razem tworzą system'),
+    el('div', { class: 'map-head' }, el('h2', { id: 'map-h' }, 'Mapa kursu')),
     el('div', { class: 'synth-row' },
-      stratum(integracja, { label: 'Synteza' }),
-      stratum(plan, { label: 'Synteza' }),
-    ),
+      stratum(fund, { label: 'Na początek' }),
+      stratum(getModule('regulacje'), { label: 'Warstwa 1' }),
+      stratum(getModule('organizacja'), { label: 'Warstwa 2' }),
+      stratum(getModule('technologia'), { label: 'Warstwa 3' }),
+      stratum(integracja),
+      stratum(plan)),
     el('a', { class: 'ref-tile', href: slownik.route, 'data-layer': 'ref' },
-      icon('book-open', 20),
-      el('span', {}, el('b', {}, 'Słownik'), el('span', {}, slownik.desc)),
-      icon('arrow-right', 16),
-    ),
-  );
+      icon('book-open', 20), el('span', {}, el('b', {}, 'Słownik'), slownik.desc), icon('arrow-right', 16)));
 
   const side = el('aside', { class: 'side' },
     el('div', { class: 'howto' },
-      el('h3', {}, 'Jak korzystać'),
-      el('ol', {},
-        el('li', {}, el('span', { class: 'mono' }, '01'),
-          el('div', {}, el('b', {}, 'Czytaj w kolejności warstw'),
-            el('span', {}, 'Regulacja wymusza powstanie organizacji, a organizacja sięga po technologię. Sekcja zalicza się sama, gdy dojdziesz do jej końca.'))),
-        el('li', {}, el('span', { class: 'mono' }, '02'),
-          el('div', {}, el('b', {}, 'Skróty z podpowiedziami'),
-            el('span', {}, 'Podkreślone pojęcia pokazują definicję po najechaniu, kliknięciu lub dotknięciu. Z klawiatury wybierz pojęcie klawiszem Tab. Escape zamyka definicję.'))),
-        el('li', { class: 'howto-keys' }, el('span', { class: 'mono' }, '03'),
-          el('div', {}, el('b', {}, 'Klawiatura'),
-            el('span', {}, 'J i K przechodzą między sekcjami, N otwiera następny krok, ? pokazuje wszystkie skróty.'))),
-      ),
-    ),
-  );
+      el('h3', {}, 'Zastosuj w swojej firmie'),
+      el('p', {}, 'Wybierz działanie, osobę odpowiedzialną i termin. Gotowy arkusz możesz wydrukować.')),
+    el('a', { class: 'btn btn-ghost', href: '#/plan?s=worksheet' }, 'Przejdź do arkusza', icon('arrow-right', 16)),
+    el('p', {}, 'Dotknij podkreślonego pojęcia lub najedź na nie kursorem, żeby zobaczyć wyjaśnienie.'));
 
   return el('div', { class: 'start' }, head, el('div', { class: 'start-body' }, map, side));
 }
