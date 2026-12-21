@@ -50,7 +50,8 @@ export function renderInjectDeck() {
   function update() {
     const total = state.order.length;
     root.dataset.card = String(state.pos + 1);
-    nextBtn.disabled = state.pos >= total - 1;
+    // aria-disabled, not disabled: a disabled button would drop keyboard focus to <body>
+    nextBtn.setAttribute('aria-disabled', String(state.pos >= total - 1));
     if (state.pos < 0) {
       refresh(output, el('p', {}, `Talia ma ${total} komunikatów. Prowadzący odsłania je po kolei, a każda osoba przy stole odpowiada na pytanie dla swojej roli.`));
       return;
@@ -62,7 +63,10 @@ export function renderInjectDeck() {
     );
   }
 
-  nextBtn.addEventListener('click', () => { state.pos += 1; update(); });
+  nextBtn.addEventListener('click', () => {
+    if (state.pos >= state.order.length - 1) return;
+    state.pos += 1; update();
+  });
   resetBtn.addEventListener('click', () => { state.order = INJECT_CARDS.map((_, i) => i); state.pos = -1; update(); });
   shuffleBtn.addEventListener('click', () => { state.order = drawOrder(INJECT_CARDS.length); state.pos = 0; update(); });
 

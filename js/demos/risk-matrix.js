@@ -16,6 +16,8 @@ const STRATEGIES = ['none', ...RISK_RESPONSES.map(r => r.id)];
 const STRATEGY_LABEL = { none: 'Bez decyzji', obniżać: 'Obniżaj', przenosić: 'Przenoś', akceptować: 'Akceptuj', unikać: 'Unikaj' };
 const BAND_STATUS = { niskie: 'yes', średnie: 'partial', wysokie: 'no', krytyczne: 'no' };
 
+const AVOID_NOTE = 'Unikanie oznacza rezygnację z działania, które tworzy ryzyko: z wdrożenia, usługi albo sposobu pracy. Razem z ryzykiem znikają korzyści, dla których to działanie podejmowano.';
+
 const TRANSFER_NOTE = 'Ubezpieczenie przenosi koszt finansowy, ale nie zmienia prawdopodobieństwa. Przestój, utrata danych i zaufania nadal dotykają organizację, dlatego punkt na siatce stoi w miejscu.';
 
 // ─── Model ────────────────────────────────────────────────
@@ -81,6 +83,7 @@ export function renderRiskMatrix() {
           position,
           response ? el('p', {}, response.description) : el('p', {}, 'Stan wyjściowy, zanim organizacja podejmie decyzję. Wybierz odpowiedź na ryzyko.'),
           r.financialTransferred ? el('p', { class: 'ap-note' }, TRANSFER_NOTE) : null,
+          r.removed ? el('p', { class: 'ap-note' }, AVOID_NOTE) : null,
           state.strategy === 'obniżać' ? el('p', { class: 'rm-legend' }, 'Pusty krąg pokazuje pozycję przed decyzją.') : null,
         ),
       ),

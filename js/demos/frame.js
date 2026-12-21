@@ -59,10 +59,11 @@ export function toggle({ label, checked, onChange }) {
 export function slider({ label, min, max, step = 1, value, format = String, onInput }) {
   const id = nextId('sim-range');
   const out = el('output', { for: id }, format(value));
-  const input = el('input', { type: 'range', id, min: String(min), max: String(max), step: String(step), value: String(value) });
+  const input = el('input', { type: 'range', id, min: String(min), max: String(max), step: String(step), value: String(value), 'aria-valuetext': format(value) });
   input.addEventListener('input', () => {
     const v = Number(input.value);
     out.textContent = format(v);
+    input.setAttribute('aria-valuetext', format(v));
     onInput(v);
   });
   return el('div', { class: 'sim-slider' },

@@ -188,8 +188,8 @@ export const CLOCK_SCENARIOS = [
 
 export const CLOCK_NOTES = {
   ksc: 'Jeśli incydent wciąż trwa, gdy mija termin sprawozdania końcowego, w tym terminie składa się sprawozdanie z postępów, a końcowe w ciągu miesiąca od zakończenia obsługi incydentu.',
-  dora: 'Terminy DORA liczą się od uznania incydentu za poważny, a nie od wykrycia. Przesuń suwak klasyfikacji i zobacz, jak to zmienia termin wstępnego powiadomienia.',
-  rodo: 'Osoby, których dane dotyczą, zawiadamia się bez zbędnej zwłoki, gdy naruszenie może powodować wysokie ryzyko dla ich praw i wolności. Przepis nie podaje liczby godzin.',
+  dora: 'Wstępne powiadomienie liczy się od uznania incydentu za poważny (4 h), ale nie później niż 24 h od wykrycia. Kolejne terminy liczą się od poprzedniego zgłoszenia. Przesuń suwak klasyfikacji i zobacz, jak to zmienia termin wstępnego powiadomienia.',
+  rodo: 'Zgłoszenie do UODO po 72 h nadal jest wymagane, ale musi wyjaśniać przyczyny opóźnienia. Osoby, których dane dotyczą, zawiadamia się bez zbędnej zwłoki, gdy naruszenie może powodować wysokie ryzyko dla ich praw i wolności. Przepis nie podaje liczby godzin.',
 };
 
 // ── Talia komunikatów do ćwiczenia sztabowego (3.7) ─────────────────────────

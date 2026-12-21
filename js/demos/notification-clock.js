@@ -35,7 +35,7 @@ const REGIMES = {
     ];
   },
   rodo: () => [
-    { authority: 'UODO', report: 'Zgłoszenie naruszenia', dueH: 72, anchor: '72 h od stwierdzenia naruszenia' },
+    { authority: 'UODO', report: 'Zgłoszenie naruszenia', dueH: 72, anchor: 'w miarę możliwości 72 h od stwierdzenia naruszenia' },
     { authority: 'Osoby, których dane dotyczą', report: 'Zawiadomienie', dueH: null, anchor: 'bez zbędnej zwłoki, gdy ryzyko jest wysokie' },
   ],
 };
