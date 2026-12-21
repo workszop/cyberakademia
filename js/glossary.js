@@ -165,7 +165,10 @@ function textBefore(node) {
 function explain(span) {
   const term = span.dataset.term;
   const meaning = GLOSSARY[term]?.meaning;
-  if (!meaning || explained.has(term) || span.closest(NO_ROOM)) return;
+  if (!meaning || explained.has(term)) return;
+  // A term used as a definition-list label is being defined right there
+  if (span.closest('dt')) { explained.add(term); return; }
+  if (span.closest(NO_ROOM)) return;
   const before = textBefore(span);
   const after = span.nextSibling?.nodeType === Node.TEXT_NODE ? span.nextSibling.nodeValue : '';
   // The meaning is already spelled out here: 'System Zarządzania … (ISMS)', 'NGFW – zapora …'

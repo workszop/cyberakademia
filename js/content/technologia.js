@@ -429,3 +429,46 @@ export const OFFENSIVE_TESTING = [
     regulatoryLink: 'DORA Art. 26: TLPT co 3 lata dla instytucji istotnych. Wyniki trafiają do EBA/ESMA/EIOPA lub właściwego organu krajowego (w Polsce KNF).'
   },
 ];
+
+// ── Chmura: podział odpowiedzialności (4.5) ─────────────────────────────────
+
+export const CLOUD_RESPONSIBILITY = {
+  intro: 'Chmura przejmuje część pracy, ale nie całą odpowiedzialność. Im więcej dostawca prowadzi za Ciebie (IaaS, PaaS, SaaS), tym mniej warstw zostaje po Twojej stronie. Dane, konta użytkowników i ich urządzenia zostają Twoje w każdym modelu.',
+  yoursTitle: 'Co zostaje po stronie organizacji także w SaaS',
+  yours: [
+    'Dane: za ochronę i odtworzenie usuniętych lub zaszyfrowanych danych odpowiadasz Ty. Sprawdź, co obejmuje umowa i ustawienia retencji, i czy potrzebna jest osobna kopia.',
+    'Konta i uprawnienia: MFA, odbieranie dostępu osobom, które odchodzą z firmy, ochrona kont administratorów.',
+    'Konfiguracja: kto może udostępniać pliki na zewnątrz, które zasoby są publiczne, czy zdarzenia trafiają do logów.',
+    'Umowa z dostawcą: DORA wymaga od podmiotów finansowych rejestru umów z dostawcami ICT i planów wyjścia.',
+  ],
+  sourceNote: 'Zalecana praktyka. Podział według modelu Microsoft; u innych dostawców granice mogą przebiegać trochę inaczej. ',
+};
+
+// ── Poczta i tożsamość: współczesne ataki (4.6) ─────────────────────────────
+
+export const MAIL_IDENTITY = {
+  intro: 'Przestępcy podszywają się pod firmę w e-mailach i przejmują konta mimo haseł, a czasem mimo MFA. Ta sekcja pokazuje, co chroni domenę firmy, a co konto użytkownika.',
+  domainTitle: 'Domena firmy: SPF, DKIM i DMARC',
+  domain: [
+    { label: 'SPF', value: 'Lista serwerów, które mogą wysyłać pocztę w imieniu domeny firmy.' },
+    { label: 'DKIM', value: 'Podpis cyfrowy wiadomości. Serwer odbiorcy sprawdza nim, że treść nie została zmieniona i pochodzi z domeny nadawcy.' },
+    { label: 'DMARC', value: 'Reguła dla serwerów odbiorców: co zrobić z wiadomością, która nie przechodzi SPF i DKIM (odrzucić, przenieść do spamu albo przepuścić). Właściciel domeny dostaje też raporty o takich próbach.' },
+  ],
+  lookalikeTitle: 'Podobna domena to inna domena',
+  lookalike: 'SPF, DKIM i DMARC chronią tylko prawdziwą domenę firmy. Wiadomość z domeny firma-pl.com przejdzie wszystkie trzy testy, bo przestępca ustawił je dla własnej domeny. Tu pomagają szkolenia, oznaczanie poczty spoza firmy i procedura weryfikacji przelewów.',
+  accountTitle: 'Konto użytkownika: co zatrzyma które MFA',
+  phishingResistant: 'Klucze FIDO2 i passkey są odporne na phishing, bo przeglądarka podaje im adres strony, a klucz nie zaloguje się na fałszywej domenie. CISA zaleca MFA odporne na phishing jako rozwiązanie docelowe. Wdrożenie warto zacząć od kont administratorów i innych kont o dużych uprawnieniach.',
+  sourceNote: 'Zalecana praktyka. ',
+};
+
+// ── Klucze API i sekrety (blok w 4.2.4) ─────────────────────────────────────
+
+export const API_SECRETS = {
+  title: 'Klucze API i sekrety',
+  text: 'Klucz API to hasło, którym jeden system loguje się do drugiego. Kto ma klucz, ma dostęp, zwykle bez MFA i bez wiedzy użytkowników.',
+  points: [
+    'Klucze wyciekają m.in. przez kod lub pliki konfiguracyjne w publicznym repozytorium, logi, zrzuty ekranu i wiadomości na czatach.',
+    'Sekrety trzymaj w menedżerze sekretów, nie w kodzie. Klucz dostaje tylko potrzebne uprawnienia i termin ważności.',
+    'Po wycieku klucz trzeba unieważnić i wydać nowy. Usunięcie go z kodu nie wystarcza, bo kopia zostaje w historii zmian i u każdego, kto ją pobrał.',
+  ],
+};

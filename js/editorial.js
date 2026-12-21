@@ -13,6 +13,10 @@ export const SOURCES = {
   rodoAct: { label: 'RODO: art. 83', url: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj/pol' },
   iso: { label: 'ISO: ISO/IEC 27001', url: 'https://www.iso.org/standard/27001' },
   backup: { label: 'CISA: zasada 3-2-1 (PDF)', url: 'https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf' },
+  cloudShared: { label: 'Microsoft Learn: podział odpowiedzialności w chmurze', url: 'https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility' },
+  cisaMfa: { label: 'CISA: MFA odporne na phishing (PDF)', url: 'https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf' },
+  dmarc: { label: 'DMARC: RFC 7489', url: 'https://www.rfc-editor.org/rfc/rfc7489' },
+  owaspSecrets: { label: 'OWASP: zarządzanie sekretami', url: 'https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html' },
   backupExtension: { label: 'Veeam: praktyka 3-2-1-1-0', url: 'https://www.veeam.com/blog/321-backup-rule.html' },
 };
 
@@ -32,7 +36,7 @@ export const MODULE_NOTES = {
   },
   technologia: {
     takeaways: ['Dobieraj narzędzia do ryzyka i procesów, nie tylko do listy produktów.', 'Sprawdź MFA, dostęp administracyjny i odtwarzanie kopii; zmierz wynik względem RPO i RTO.'],
-    sources: ['original', 'backup', 'backupExtension'],
+    sources: ['original', 'backup', 'backupExtension', 'cloudShared', 'cisaMfa', 'dmarc', 'owaspSecrets'],
     checked: 'Sprawdzenie punktowe 6.10.2026: zasada 3-2-1, w tym kopia poza siedzibą. Offline lub niezmienialność to osobne zabezpieczenie, opisane w rozszerzeniu 3-2-1-1-0.',
   },
   integracja: {

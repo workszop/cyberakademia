@@ -84,3 +84,23 @@
   .sim-controls, .sim-out, .sim-note, .sim .btn { display: none !important; }
   .sim-print { display: block; font-size: var(--fs-sm); color: var(--fg-2); }
 }
+
+/* ─── Shared responsibility ─── */
+.sr-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.sr-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); border: 1px solid var(--border-2); }
+.sr-row[data-owner="org"] { background: var(--lc); border-color: var(--lc); color: var(--fg-on-dark); }
+.sr-row[data-owner="shared"] { background: var(--bg-2); border: 2px dashed var(--lc); }
+.sr-row[data-owner="provider"] { background: var(--bg-1); color: var(--fg-2); }
+.sr-owner { font-family: var(--font-mono); font-size: var(--fs-micro); text-transform: uppercase; letter-spacing: 0.04em; }
+.sr-print-table { border-collapse: collapse; font-size: 9pt; width: 100%; margin-top: 4mm; }
+.sr-print-table th, .sr-print-table td { border: 1px solid var(--border-2); padding: 1mm 2mm; text-align: left; }
+
+/* ─── MFA matrix ─── */
+.mfa-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.mfa-row { display: grid; grid-template-columns: 200px auto minmax(0, 1fr); gap: var(--space-3); align-items: baseline; padding: var(--space-2) 0; border-bottom: 1px solid var(--border-1); }
+.mfa-row .st { justify-self: start; }
+.mfa-why { color: var(--fg-2); }
+@media (max-width: 768px) {
+  .mfa-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .mfa-why { grid-column: 1 / -1; }
+}

@@ -9,7 +9,7 @@ import { getModule } from '../course.js';
 import {
   moduleHeader, moduleFooter, section,
   layerStack, numberedList, compareTable, split, propertyColumns, statStrip,
-  flow, chips, callout, facts, sectionDomId, sourceLink,
+  flow, chips, callout, facts, sectionDomId, sourceLink, bullets,
 } from '../sections.js';
 import {
   DEFENSE_LAYERS,
@@ -19,9 +19,14 @@ import {
   IDENTITY_TOOLS,
   DATA_PROTECTION,
   OFFENSIVE_TESTING,
+  CLOUD_RESPONSIBILITY,
+  MAIL_IDENTITY,
+  API_SECRETS,
 } from '../content/technologia.js';
 import { renderAttackPath } from '../demos/attack-path.js';
 import { renderBackup as renderBackupSim } from '../demos/backup.js';
+import { renderSharedResponsibility } from '../demos/shared-responsibility.js';
+import { renderMfaMatrix } from '../demos/mfa-matrix.js';
 
 // ─── Constants ────────────────────────────────────────────
 
@@ -315,6 +320,11 @@ function renderTools(meta) {
     subHeading('4.2.4', 'Ochrona danych'),
     intro('Poufność, integralność i dostępność danych: szyfrowanie (w spoczynku i w tranzycie), kopie zapasowe według zasady 3-2-1 oraz DLP zapobiegające wyciekom.'),
     dataTable(),
+    callout({
+      title: API_SECRETS.title,
+      iconName: 'key',
+      text: [el('p', {}, API_SECRETS.text), bullets(API_SECRETS.points), el('p', { class: 'source-note' }, 'Zalecana praktyka. ', sourceLink('owaspSecrets'))],
+    }),
     subHeading('4.2.5', 'Testowanie ofensywne'),
     intro('Najlepszy sposób, by sprawdzić obronę, to ją zaatakować w kontrolowanych warunkach: od testu penetracyjnego, przez ćwiczenia Red/Blue Team, po regulacyjne TLPT wymagane przez DORA.'),
     offensiveTable(),
@@ -400,6 +410,33 @@ function renderBackup(meta) {
   );
 }
 
+// ─── Render: 4.5 ──────────────────────────────────────────
+
+function renderCloud(meta) {
+  const c = CLOUD_RESPONSIBILITY;
+  return section({ id: meta.id, title: meta.title, block: 'responsibilityMatrix', tone: 'tint', intro: c.intro },
+    renderSharedResponsibility(),
+    el('h3', { class: 'sub-h' }, c.yoursTitle),
+    bullets(c.yours),
+    el('p', { class: 'source-note' }, c.sourceNote, sourceLink('cloudShared')),
+  );
+}
+
+// ─── Render: 4.6 ──────────────────────────────────────────
+
+function renderMailIdentity(meta) {
+  const m = MAIL_IDENTITY;
+  return section({ id: meta.id, title: meta.title, block: 'mfaMatrix', intro: m.intro },
+    el('h3', { class: 'sub-h' }, m.domainTitle),
+    facts(m.domain),
+    callout({ title: m.lookalikeTitle, text: m.lookalike, tone: 'warn', iconName: 'alert-triangle' }),
+    el('h3', { class: 'sub-h' }, m.accountTitle),
+    renderMfaMatrix(),
+    el('p', {}, m.phishingResistant),
+    el('p', { class: 'source-note' }, m.sourceNote, sourceLink('cisaMfa'), ' · ', sourceLink('dmarc')),
+  );
+}
+
 // ─── Page ─────────────────────────────────────────────────
 
 export function renderTechnologia() {
@@ -409,6 +446,8 @@ export function renderTechnologia() {
     '4.2': renderTools,
     '4.3': renderZeroTrust,
     '4.4': renderBackup,
+    '4.5': renderCloud,
+    '4.6': renderMailIdentity,
   };
   return el('div', { class: 'module-page' },
     moduleHeader(MODULE_ID),

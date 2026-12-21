@@ -275,6 +275,60 @@ export const GLOSSARY = {
     short: 'Średni czas reakcji na incydent albo przywrócenia usługi, zależnie od przyjętej definicji.',
     long: 'MTTR to średni czas reakcji na wykryty incydent (Mean Time to Respond) albo przywrócenia normalnego działania (Mean Time to Recover). Organizacja powinna ustalić, którą definicję stosuje, i mierzyć ją razem z MTTD, aby widzieć cały czas od wykrycia do opanowania incydentu.'
   },
+  IaaS: {
+    full: 'Infrastructure as a Service',
+    meaning: 'infrastruktura jako usługa',
+    short: 'Infrastruktura jako usługa: dostawca chmury daje serwery, sieć i centrum danych, resztę utrzymuje klient.',
+    long: 'IaaS (Infrastructure as a Service) to model chmury, w którym dostawca udostępnia sprzęt, sieć i centrum danych, zwykle w postaci maszyn wirtualnych. System operacyjny, aplikacje, konta i dane utrzymuje klient, więc większość zabezpieczeń zostaje po jego stronie.'
+  },
+  PaaS: {
+    full: 'Platform as a Service',
+    meaning: 'platforma jako usługa',
+    short: 'Platforma jako usługa: dostawca prowadzi też system operacyjny i środowisko uruchomieniowe.',
+    long: 'PaaS (Platform as a Service) to model chmury, w którym dostawca prowadzi infrastrukturę, system operacyjny i środowisko, w którym działa aplikacja klienta, np. bazę danych jako usługę. Klient odpowiada za swoją aplikację, konta, konfigurację i dane.'
+  },
+  SaaS: {
+    full: 'Software as a Service',
+    meaning: 'oprogramowanie jako usługa',
+    short: 'Oprogramowanie jako usługa: gotowa aplikacja w chmurze, np. poczta lub pakiet biurowy.',
+    long: 'SaaS (Software as a Service) to gotowa aplikacja udostępniana przez internet, np. poczta, pakiet biurowy lub system CRM. Dostawca prowadzi aplikację i całą infrastrukturę pod nią. Klient nadal odpowiada za dane, konta użytkowników, ich uprawnienia i urządzenia, z których korzysta.'
+  },
+  SPF: {
+    full: 'Sender Policy Framework',
+    meaning: 'lista serwerów uprawnionych do wysyłania poczty domeny',
+    short: 'Wpis w DNS domeny wskazujący serwery, które mogą wysyłać pocztę w jej imieniu.',
+    long: 'SPF (Sender Policy Framework) to wpis w DNS, w którym właściciel domeny wskazuje serwery uprawnione do wysyłania poczty w jej imieniu. Serwer odbiorcy porównuje z tą listą serwer, z którego przyszła wiadomość. SPF chroni prawdziwą domenę, ale nie zatrzyma wiadomości z domeny tylko podobnej.'
+  },
+  DKIM: {
+    full: 'DomainKeys Identified Mail',
+    meaning: 'podpis cyfrowy wiadomości e-mail',
+    short: 'Podpis cyfrowy dodawany do wiadomości, który odbiorca sprawdza kluczem z DNS nadawcy.',
+    long: 'DKIM (DomainKeys Identified Mail) dodaje do wiadomości podpis cyfrowy. Serwer odbiorcy pobiera klucz publiczny z DNS domeny nadawcy i sprawdza, czy wiadomość pochodzi z tej domeny i czy nikt nie zmienił jej treści po drodze.'
+  },
+  DMARC: {
+    full: 'Domain-based Message Authentication, Reporting and Conformance',
+    meaning: 'reguła postępowania z pocztą, która nie przechodzi SPF i DKIM',
+    short: 'Reguła w DNS domeny: co odbiorca ma zrobić z wiadomością, która nie przechodzi SPF i DKIM.',
+    long: 'DMARC (Domain-based Message Authentication, Reporting and Conformance) łączy wyniki SPF i DKIM z adresem nadawcy widocznym dla użytkownika. Właściciel domeny ustala, co robić z wiadomościami, które nie przechodzą testów: przepuścić, przenieść do spamu albo odrzucić, i dostaje raporty o próbach podszycia. Opisuje go RFC 7489.'
+  },
+  AiTM: {
+    full: 'Adversary-in-the-Middle',
+    meaning: 'atak przez pośredniczący serwer przestępcy',
+    short: 'Phishing, w którym fałszywa strona na bieżąco pośredniczy w logowaniu i przejmuje sesję mimo MFA.',
+    long: 'AiTM (Adversary-in-the-Middle) to odmiana phishingu, w której fałszywa strona działa jak pośrednik: przekazuje prawdziwej stronie hasło i kod MFA wpisane przez użytkownika, a potem przejmuje zalogowaną sesję. Kody SMS, kody z aplikacji i powiadomienia push nie chronią przed tym atakiem. Chronią klucze FIDO2 i passkey, które sprawdzają adres strony.'
+  },
+  FIDO2: {
+    full: 'Fast IDentity Online 2',
+    meaning: 'standard logowania kluczem kryptograficznym',
+    short: 'Standard logowania kluczem sprzętowym lub passkey, odporny na phishing.',
+    long: 'FIDO2 to standard logowania bez przepisywania kodów: urządzenie (klucz sprzętowy, telefon, komputer) podpisuje logowanie kluczem kryptograficznym przypisanym do konkretnej strony. Klucz nie zadziała na fałszywej domenie, dlatego FIDO2 jest odporne na phishing, także na ataki AiTM.'
+  },
+  passkey: {
+    full: 'passkey (klucz dostępu)',
+    meaning: 'klucz dostępu zastępujący hasło',
+    short: 'Klucz dostępu FIDO2 zapisany na telefonie lub komputerze, który zastępuje hasło.',
+    long: 'Passkey to klucz dostępu zgodny z FIDO2, przechowywany na urządzeniu użytkownika albo w jego menedżerze haseł. Logowanie potwierdza się odciskiem palca, twarzą lub kodem urządzenia. Klucz jest przypisany do konkretnej strony, więc nie zadziała na stronie podszywającej się pod nią.'
+  },
   ISO: {
     full: 'International Organization for Standardization',
     meaning: 'Międzynarodowa Organizacja Normalizacyjna',
