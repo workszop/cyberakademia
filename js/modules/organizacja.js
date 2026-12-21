@@ -8,7 +8,7 @@ import { el } from '../dom.js';
 import { getModule } from '../course.js';
 import {
   moduleHeader, moduleFooter, section, eyebrow, bullets, callout,
-  compareTable, process, numberedList, hierarchy, labelled,
+  compareTable, process, numberedList, hierarchy, labelled, facts, sourceLink,
 } from '../sections.js';
 import {
   ROLES,
@@ -17,7 +17,11 @@ import {
   IR_PHASES,
   PROCESSES,
   GOVERNANCE_FRAMEWORKS,
+  CRISIS_COMMS,
+  SUPPLIER_RISK,
 } from '../content/organizacja.js';
+import { renderInjectDeck } from '../demos/inject-deck.js';
+import { renderSocExplorer } from '../demos/soc-explorer.js';
 
 // ─── Constants ────────────────────────────────────────────
 
@@ -96,7 +100,7 @@ function renderSocModels(s) {
       detail: m.relatedConcept ? labelled('Warto wiedzieć: ', m.relatedConcept) : null,
     })),
   });
-  return section({ ...s, intro: INTROS[s.id], block: 'compareTable' }, table);
+  return section({ ...s, intro: INTROS[s.id], block: 'compareTable' }, renderSocExplorer(), table);
 }
 
 function renderIrCycle(s) {
@@ -138,6 +142,26 @@ function renderProcesses(s) {
   return section({ ...s, intro: INTROS[s.id], block: 'numberedList' }, numberedList(items));
 }
 
+function renderCrisisComms(s) {
+  const c = CRISIS_COMMS;
+  return section({ ...s, intro: c.intro, block: 'injectDeck', tone: 'tint' },
+    facts(c.principles.map(p => ({ label: p.title, value: p.summary }))),
+    el('h3', { class: 'sub-h' }, c.exerciseTitle),
+    el('p', {}, c.exercise),
+    renderInjectDeck(),
+    el('p', { class: 'source-note' }, c.sourceNote, sourceLink('nist80061')),
+  );
+}
+
+function renderSupplierRisk(s) {
+  const r = SUPPLIER_RISK;
+  return section({ ...s, intro: r.intro, block: 'numberedList' },
+    numberedList(r.items),
+    el('p', { class: 'source-note' }, r.sourceNote,
+      sourceLink('nis2SupplyChain'), ' · ', sourceLink('doraThirdParty'), ' · ', sourceLink('nist800161'), ' · ', sourceLink('cisaSbom')),
+  );
+}
+
 const RENDERERS = {
   '3.1': renderRoles,
   '3.2': renderSocComponents,
@@ -145,6 +169,8 @@ const RENDERERS = {
   '3.4': renderIrCycle,
   '3.5': renderGovernance,
   '3.6': renderProcesses,
+  '3.7': renderCrisisComms,
+  '3.8': renderSupplierRisk,
 };
 
 // ─── Render: page ─────────────────────────────────────────

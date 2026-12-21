@@ -17,6 +17,11 @@ export const SOURCES = {
   cisaMfa: { label: 'CISA: MFA odporne na phishing (PDF)', url: 'https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf' },
   dmarc: { label: 'DMARC: RFC 7489', url: 'https://www.rfc-editor.org/rfc/rfc7489' },
   owaspSecrets: { label: 'OWASP: zarządzanie sekretami', url: 'https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html' },
+  nist80061: { label: 'NIST SP 800-61r3: reagowanie na incydenty', url: 'https://csrc.nist.gov/pubs/sp/800/61/r3/final' },
+  nist800161: { label: 'NIST SP 800-161r1: ryzyko łańcucha dostaw', url: 'https://csrc.nist.gov/pubs/sp/800/161/r1/final' },
+  cisaSbom: { label: 'CISA: SBOM', url: 'https://www.cisa.gov/sbom' },
+  nis2SupplyChain: { label: 'NIS2: art. 21 ust. 2 lit. d', url: 'https://eur-lex.europa.eu/eli/dir/2022/2555/oj/pol' },
+  doraThirdParty: { label: 'DORA: art. 28 i 30', url: 'https://eur-lex.europa.eu/eli/reg/2022/2554/oj/pol' },
   backupExtension: { label: 'Veeam: praktyka 3-2-1-1-0', url: 'https://www.veeam.com/blog/321-backup-rule.html' },
 };
 
@@ -32,7 +37,7 @@ export const MODULE_NOTES = {
   },
   organizacja: {
     takeaways: ['Przypisz role i uprawnienia decyzyjne, także poza godzinami pracy.', 'Sprawdź procedurę reagowania i ciągłość działania w ćwiczeniu; zapisz luki i działania naprawcze.'],
-    sources: ['original'],
+    sources: ['original', 'nist80061', 'nist800161', 'cisaSbom', 'nis2SupplyChain', 'doraThirdParty'],
   },
   technologia: {
     takeaways: ['Dobieraj narzędzia do ryzyka i procesów, nie tylko do listy produktów.', 'Sprawdź MFA, dostęp administracyjny i odtwarzanie kopii; zmierz wynik względem RPO i RTO.'],

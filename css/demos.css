@@ -137,3 +137,31 @@
 
 /* hidden must win over the display rules above */
 .sim [hidden] { display: none !important; }
+
+/* ─── Inject deck ─── */
+.sim-buttons { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.ij-count { font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--fg-3); text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 var(--space-2); }
+.ij-card { border: 1px solid var(--border-2); border-left: 4px solid var(--lc); border-radius: var(--radius-sm); padding: var(--space-4); background: var(--bg-1); }
+.ij-at { margin: 0; color: var(--lc); font-weight: 600; }
+.ij-text { font-size: var(--fs-read); margin: var(--space-2) 0 var(--space-4); }
+.ij-prompts { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--space-2) var(--space-4); margin: 0; }
+.ij-prompts dt { font-weight: 600; }
+.ij-prompts dd { margin: 0; color: var(--fg-2); }
+@media (max-width: 768px) { .ij-prompts { grid-template-columns: 1fr; } .ij-prompts dd { margin-bottom: var(--space-2); } }
+
+/* ─── SOC explorer ─── */
+.soc-bars { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: grid; gap: var(--space-2); }
+.soc-bar { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: var(--space-3); align-items: center; }
+.soc-track { height: 12px; border-radius: 6px; background: var(--bg-2); border: 1px solid var(--border-2); overflow: hidden; }
+.soc-track span { display: block; height: 100%; background: var(--lc); transition: width 0.2s ease; }
+.soc-pc { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.soc-pc small { font-family: var(--font-mono); font-size: var(--fs-micro); text-transform: uppercase; letter-spacing: 0.06em; color: var(--fg-3); }
+@media (max-width: 768px) { .soc-bar, .soc-pc { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .soc-track span { transition: none; } }
+
+/* Secondary simulator button: outline on the primary pill */
+.sim .btn-ghost { background: transparent; color: var(--fg-1); box-shadow: inset 0 0 0 1px var(--border-2); }
+.sim .btn-ghost:hover { background: var(--bg-2); }
+.sim .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.sim .btn:disabled:hover { background: var(--quantica-pink); }
+.sim-buttons .btn { align-self: auto; }

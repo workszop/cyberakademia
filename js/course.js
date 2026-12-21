@@ -65,7 +65,7 @@ const MODULES = [
     fullTitle: 'Organizacja cyberbezpieczeństwa',
     layer: 'org',
     icon: 'building-2',
-    time: '~20 min',
+    time: '~30 min',
     lead: 'Organizacja określa, kto i jak to robi: role, zespoły (np. SOC) i procesy reagowania na incydenty.',
     desc: 'Role, SOC i CSIRT: kto i jak wykonuje obowiązki wynikające z regulacji.',
     concepts: ['Role', 'SOC', 'CSIRT', 'Reagowanie na incydenty', 'Ramy ładu'],
@@ -76,6 +76,8 @@ const MODULES = [
       { id: '3.4', title: 'Cykl reagowania na incydenty' },
       { id: '3.5', title: 'Ramy ładu' },
       { id: '3.6', title: 'Procesy bezpieczeństwa' },
+      { id: '3.7', title: 'Komunikacja kryzysowa' },
+      { id: '3.8', title: 'Ryzyko dostawców w praktyce' },
     ],
   },
   {

@@ -337,3 +337,59 @@ export const GOVERNANCE_FRAMEWORKS = [
     strengths: ['Konkretne, techniczne działania', 'Priorytetyzacja (IG1/IG2/IG3)', 'Odpowiedni dla MŚP', 'Oparte na realnych zagrożeniach']
   },
 ];
+
+// ── Komunikacja kryzysowa (3.7) ─────────────────────────────────────────────
+
+export const CRISIS_COMMS = {
+  intro: 'Incydent sprawdza też komunikację. Pracownicy, klienci, media, nadzór i zarząd potrzebują różnych informacji w różnym czasie, a każda wypowiedź może później trafić do zgłoszenia albo do sporu.',
+  principles: [
+    { title: 'Jeden rzecznik', summary: 'Zespół kryzysowy wyznacza osobę, która mówi w imieniu firmy. Pozostali kierują pytania do niej, także te od znajomych dziennikarzy.' },
+    { title: 'Najpierw pracownicy', summary: 'Pracownicy powinni usłyszeć o incydencie od firmy, zanim przeczytają o nim w mediach. Dostają prostą instrukcję: komu zgłaszać podejrzane zdarzenia i czego nie komentować publicznie.' },
+    { title: 'Fakty osobno, hipotezy osobno', summary: 'Komunikat mówi, co wiadomo, czego jeszcze nie wiadomo i kiedy będzie kolejna informacja. Wcześniejsze domysły o sprawcy albo skali wracają potem jako zarzut.' },
+    { title: 'Stały rytm informacji', summary: 'Lepiej zapowiedzieć kolejną informację o konkretnej godzinie i dotrzymać terminu, niż milczeć, dopóki wszystko się nie wyjaśni.' },
+    { title: 'Zgodność ze zgłoszeniami', summary: 'To, co firma mówi publicznie, musi zgadzać się z tym, co zgłasza do CSIRT, KNF lub UODO. Dlatego dział prawny i IOD czytają komunikaty przed publikacją.' },
+    { title: 'Dziennik decyzji', summary: 'Przez cały incydent ktoś zapisuje, kto co zdecydował i o której. Ten zapis przydaje się przy zgłoszeniach, sprawozdaniu końcowym i omówieniu wniosków.' },
+  ],
+  exerciseTitle: 'Ćwiczenie sztabowe',
+  exercise: 'Ćwiczenie sztabowe (tabletop) sprawdza plan reagowania bez dotykania systemów. Zespół siada przy stole, prowadzący odczytuje kolejne komunikaty, a uczestnicy podejmują decyzje w swoich rolach. Najwięcej uczą luki: brak numeru telefonu, niejasne uprawnienia, procedura, której nikt nie czytał.',
+  sourceNote: 'Zalecana praktyka. ',
+};
+
+// ── Ryzyko dostawców w praktyce (3.8) ───────────────────────────────────────
+
+export const SUPPLIER_RISK = {
+  intro: 'Ocena dostawców trwa przez cały okres współpracy. NIS2 wymaga, żeby zarządzanie ryzykiem obejmowało bezpieczeństwo łańcucha dostaw, a DORA nakłada na podmioty finansowe konkretne obowiązki wobec dostawców usług ICT.',
+  items: [
+    {
+      title: 'Rejestr dostawców',
+      summary: 'Lista dostawców z informacją, do jakich danych i systemów mają dostęp i które procesy od nich zależą.',
+      detail: 'Podmioty finansowe prowadzą rejestr informacji o wszystkich umowach na usługi ICT i udostępniają go nadzorowi na żądanie (art. 28 ust. 3 DORA). W innych firmach taka lista pokazuje, którym dostawcom poświęcić najwięcej uwagi.',
+    },
+    {
+      title: 'Ankieta i dowody',
+      summary: 'Ankieta bezpieczeństwa pyta o certyfikaty, MFA, kopie zapasowe, testy, podwykonawców i sposób zgłaszania incydentów.',
+      detail: 'Odpowiedź „tak” niewiele znaczy bez dowodu: raportu z audytu, certyfikatu, którego zakres obejmuje kupowaną usługę, wyników testów. Ankietę powtarza się okresowo przez cały czas trwania umowy.',
+    },
+    {
+      title: 'Zapisy w umowie',
+      summary: 'Umowa ustala, w jakim czasie dostawca zgłasza incydent, czy można go audytować i komu może zlecać prace.',
+      detail: 'Bez takiego zapisu klient może dowiedzieć się o incydencie u dostawcy z mediów, już po upływie własnych terminów zgłoszeń. Minimalną treść umów na usługi ICT dla podmiotów finansowych określa art. 30 DORA.',
+    },
+    {
+      title: 'Ryzyko koncentracji',
+      summary: 'Gdy wiele ważnych procesów zależy od jednego dostawcy, jego awaria zatrzymuje je wszystkie naraz.',
+      detail: 'Dotyczy to też zależności pośrednich: dwie różne usługi mogą działać w tej samej chmurze. Mapa zależności pokazuje takie miejsca, zanim ujawni je awaria.',
+    },
+    {
+      title: 'SBOM, czyli wykaz składników oprogramowania',
+      summary: 'SBOM pokazuje, z jakich bibliotek i komponentów zbudowany jest produkt dostawcy.',
+      detail: 'Gdy w popularnej bibliotece wychodzi na jaw podatność, firma, która ma SBOM-y od dostawców, od razu wie, których systemów to dotyczy. Bez nich musi pytać każdego dostawcę osobno i czekać na odpowiedzi.',
+    },
+    {
+      title: 'Plan wyjścia',
+      summary: 'Plan przeniesienia usługi do innego dostawcy albo do własnej infrastruktury, gdyby obecny dostawca zawiódł lub umowa się skończyła.',
+      detail: 'Plan określa, w jakim formacie i terminie dostawca oddaje dane, ile trwa przejście i co działa w tym czasie. DORA wymaga strategii wyjścia dla usług ICT wspierających funkcje krytyczne lub istotne (art. 28 ust. 8).',
+    },
+  ],
+  sourceNote: 'Zalecana praktyka uzupełniona o wymogi prawa. ',
+};

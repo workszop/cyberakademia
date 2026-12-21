@@ -191,3 +191,122 @@ export const CLOCK_NOTES = {
   dora: 'Terminy DORA liczą się od uznania incydentu za poważny, a nie od wykrycia. Przesuń suwak klasyfikacji i zobacz, jak to zmienia termin wstępnego powiadomienia.',
   rodo: 'Osoby, których dane dotyczą, zawiadamia się bez zbędnej zwłoki, gdy naruszenie może powodować wysokie ryzyko dla ich praw i wolności. Przepis nie podaje liczby godzin.',
 };
+
+// ── Talia komunikatów do ćwiczenia sztabowego (3.7) ─────────────────────────
+// Scenariusz: ransomware w firmie, która jest podmiotem kluczowym w rozumieniu KSC.
+
+export const INJECT_ROLES = [
+  { id: 'zarzad', label: 'Zarząd' },
+  { id: 'ciso', label: 'CISO' },
+  { id: 'dpo', label: 'IOD (DPO)' },
+  { id: 'komunikacja', label: 'Komunikacja' },
+  { id: 'prawnik', label: 'Dział prawny' },
+];
+
+export const INJECT_CARDS = [
+  {
+    at: 'T+0 h',
+    text: 'SOC zgłasza, że na kilkunastu serwerach pliki mają nowe rozszerzenie, a w katalogach pojawiła się notatka z żądaniem okupu.',
+    prompts: {
+      zarzad: 'Kto podejmuje decyzje w tym incydencie i kiedy zbiera się zespół kryzysowy?',
+      ciso: 'Co izolujecie od razu, a co zostawiacie włączone, żeby zachować ślady do analizy?',
+      dpo: 'Czy na zaszyfrowanych serwerach są dane osobowe i skąd to wiecie?',
+      komunikacja: 'Co mówicie pracownikom, zanim ktoś z zewnątrz zacznie pytać?',
+      prawnik: 'Od którego momentu liczycie terminy zgłoszeń i kto zapisuje godziny decyzji?',
+    },
+  },
+  {
+    at: 'T+2 h',
+    text: 'Kopie zapasowe dostępne z sieci też są zaszyfrowane. Ostatnia kopia offline ma sześć dni.',
+    prompts: {
+      zarzad: 'Które procesy firma musi utrzymać ręcznie albo w trybie awaryjnym przez kilka dni?',
+      ciso: 'Ile potrwa odtworzenie z kopii offline i czy ktoś to kiedyś sprawdzał?',
+      dpo: 'Których danych z ostatnich sześciu dni może nie dać się odtworzyć?',
+      komunikacja: 'Jak wytłumaczyć klientom opóźnienia bez zgadywania przyczyny?',
+      prawnik: 'Co umowy z klientami mówią o opóźnieniach i przerwach w usługach?',
+    },
+  },
+  {
+    at: 'T+5 h',
+    text: 'Dziennikarz lokalnego portalu dzwoni do recepcji: „Słyszeliśmy, że padły wam systemy. To atak hakerski?”',
+    prompts: {
+      zarzad: 'Kto jest jedynym rzecznikiem firmy w tej sprawie?',
+      ciso: 'Jakich informacji technicznych nie wolno teraz ujawnić, bo pomogłyby przestępcom?',
+      dpo: 'Czy wiecie już coś pewnego o danych klientów, czy to za wcześnie?',
+      komunikacja: 'Jak brzmi pierwsze zdanie dla dziennikarza i kiedy obiecujecie kolejną informację?',
+      prawnik: 'Które sformułowania w oświadczeniu mogą później zaszkodzić firmie w sporze?',
+    },
+  },
+  {
+    at: 'T+20 h',
+    text: 'Termin wczesnego ostrzeżenia do CSIRT mija za 4 godziny. Zespół techniczny wciąż nie wie, jak przestępcy weszli do sieci.',
+    prompts: {
+      zarzad: 'Czy zatwierdzacie zgłoszenie z niepełnymi informacjami?',
+      ciso: 'Co wiecie na pewno, a co jest na razie hipotezą?',
+      dpo: 'Czy równolegle przygotowujecie zgłoszenie naruszenia do UODO?',
+      komunikacja: 'Czy zespół rozumie, że zgłoszenie to obowiązek, a nie przyznanie się do winy?',
+      prawnik: 'Kto podpisuje zgłoszenie i jak dokumentujecie godzinę wysłania?',
+    },
+  },
+  {
+    at: 'T+30 h',
+    text: 'Przestępcy publikują na swojej stronie próbkę skradzionych plików: skany umów i listę klientów z adresami e-mail.',
+    prompts: {
+      zarzad: 'Czy to zmienia waszą ocenę skali incydentu i skład zespołu kryzysowego?',
+      ciso: 'Jak sprawdzicie, czy próbka naprawdę pochodzi z waszych systemów?',
+      dpo: 'Czy trzeba zawiadomić klientów, których dane wyciekły, i co ma się znaleźć w zawiadomieniu?',
+      komunikacja: 'Klienci mogą się o tym dowiedzieć z mediów. Co publikujecie w ciągu godziny?',
+      prawnik: 'Kto w firmie może zdecydować o jakimkolwiek kontakcie z przestępcami i na jakiej podstawie?',
+    },
+  },
+  {
+    at: 'T+48 h',
+    text: 'Odtwarzanie z kopii offline zatrzymuje się w połowie: część plików jest uszkodzona.',
+    prompts: {
+      zarzad: 'Jaki jest plan awaryjny i ile kosztuje każdy kolejny dzień przestoju?',
+      ciso: 'Czy da się odbudować systemy z innych źródeł i ile to potrwa?',
+      dpo: 'Czy trwała utrata danych zmienia zgłoszenie do UODO?',
+      komunikacja: 'Jak korygujecie wcześniej podany termin przywrócenia usług?',
+      prawnik: 'Za dobę mija termin zgłoszenia incydentu do CSIRT. Co w nim uzupełniacie po tej informacji?',
+    },
+  },
+  {
+    at: 'T+72 h',
+    text: 'Główny dostawca usług IT pyta, czy ma odciąć połączenie z waszą siecią, i prosi o oficjalną informację na piśmie.',
+    prompts: {
+      zarzad: 'Kto rozmawia z dostawcami i partnerami biznesowymi?',
+      ciso: 'Jakie wskaźniki ataku przekazujecie partnerom, żeby mogli sprawdzić swoje systemy?',
+      dpo: 'Czy dostawca przetwarza dane w waszym imieniu i czy sam musi coś zgłosić?',
+      komunikacja: 'Jeden komunikat dla wszystkich partnerów czy osobne wersje?',
+      prawnik: 'Co umowa z dostawcą mówi o obowiązkach obu stron w razie incydentu?',
+    },
+  },
+  {
+    at: 'T+7 dni',
+    text: 'Systemy działają. Zarząd prosi o wnioski z incydentu na najbliższe posiedzenie rady nadzorczej.',
+    prompts: {
+      zarzad: 'Które decyzje z ostatniego tygodnia podjęlibyście dziś inaczej?',
+      ciso: 'Jakie zmiany techniczne zatrzymałyby ten atak wcześniej albo ograniczyły jego skutki?',
+      dpo: 'Czy naruszenie jest opisane w wewnętrznym rejestrze i kto pilnuje zawiadomień klientów?',
+      komunikacja: 'Co mówicie publicznie o wnioskach, a co zostaje wewnątrz firmy?',
+      prawnik: 'Kiedy mija termin sprawozdania końcowego do CSIRT i kto je przygotowuje?',
+    },
+  },
+];
+
+// ── Dobór modelu SOC (3.3) ──────────────────────────────────────────────────
+// Wagi ilustracyjne: wynik = Σ waga × (wartość suwaka − 3). Dodatnia waga oznacza,
+// że wysoka wartość czynnika przemawia za danym modelem.
+
+export const SOC_FACTORS = [
+  { id: 'size', label: 'Wielkość organizacji', low: 'mała', high: 'duża' },
+  { id: 'budget', label: 'Budżet na bezpieczeństwo', low: 'skromny', high: 'duży' },
+  { id: 'coverage', label: 'Potrzeba monitoringu 24/7', low: 'w godzinach pracy', high: 'całodobowo' },
+  { id: 'sensitivity', label: 'Wrażliwość danych', low: 'niska', high: 'bardzo wysoka' },
+];
+
+export const SOC_WEIGHTS = {
+  inhouse: { size: 1, budget: 1.5, coverage: -0.5, sensitivity: 1.5 },
+  mssp: { size: -1, budget: -1, coverage: 1.5, sensitivity: -1 },
+  hybrid: { size: 0.5, budget: 0, coverage: 1, sensitivity: 0.5 },
+};

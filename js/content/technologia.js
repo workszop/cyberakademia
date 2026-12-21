@@ -439,7 +439,7 @@ export const CLOUD_RESPONSIBILITY = {
     'Dane: za ochronę i odtworzenie usuniętych lub zaszyfrowanych danych odpowiadasz Ty. Sprawdź, co obejmuje umowa i ustawienia retencji, i czy potrzebna jest osobna kopia.',
     'Konta i uprawnienia: MFA, odbieranie dostępu osobom, które odchodzą z firmy, ochrona kont administratorów.',
     'Konfiguracja: kto może udostępniać pliki na zewnątrz, które zasoby są publiczne, czy zdarzenia trafiają do logów.',
-    'Umowa z dostawcą: DORA wymaga od podmiotów finansowych rejestru umów z dostawcami ICT i planów wyjścia.',
+    'Umowa z dostawcą: DORA wymaga od podmiotów finansowych rejestru wszystkich umów z dostawcami usług ICT, a dla usług wspierających funkcje krytyczne lub istotne także strategii wyjścia (art. 28).',
   ],
   sourceNote: 'Zalecana praktyka. Podział według modelu Microsoft; u innych dostawców granice mogą przebiegać trochę inaczej. ',
 };

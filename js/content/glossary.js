@@ -329,6 +329,12 @@ export const GLOSSARY = {
     short: 'Klucz dostępu FIDO2 zapisany na telefonie lub komputerze, który zastępuje hasło.',
     long: 'Passkey to klucz dostępu zgodny z FIDO2, przechowywany na urządzeniu użytkownika albo w jego menedżerze haseł. Logowanie potwierdza się odciskiem palca, twarzą lub kodem urządzenia. Klucz jest przypisany do konkretnej strony, więc nie zadziała na stronie podszywającej się pod nią.'
   },
+  SBOM: {
+    full: 'Software Bill of Materials',
+    meaning: 'wykaz składników oprogramowania',
+    short: 'Lista bibliotek i komponentów, z których zbudowano program, z ich wersjami.',
+    long: 'SBOM (Software Bill of Materials) to lista składników programu: bibliotek, komponentów i ich wersji, podobna do listy składników na etykiecie produktu. Gdy w jakiejś bibliotece wychodzi na jaw podatność, SBOM pozwala szybko ustalić, których systemów to dotyczy.'
+  },
   ISO: {
     full: 'International Organization for Standardization',
     meaning: 'Międzynarodowa Organizacja Normalizacyjna',
