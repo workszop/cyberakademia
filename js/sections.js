@@ -141,7 +141,7 @@ export function moduleFooter(moduleId) {
       el('details', { class: 'module-sources', 'data-module-sources': moduleId },
         el('summary', {}, 'Źródła i zakres opracowania'),
         el('p', {}, 'Materiał edukacyjny na podstawie przewodnika z 9.06.2026. Wymagania prawne zależą od zakresu przepisów; zalecenia wdrożeniowe i scenariusze są praktyką lub przykładami, nie dodatkowymi obowiązkami.'),
-        el('p', {}, notes.checked || 'Ten moduł nie ma odrębnej, pełnej weryfikacji aktualności.'),
+        notes.checked ? el('p', {}, notes.checked) : null,
         bullets(notes.sources.map(key => sourceLink(key))),
       ),
     ] : null,
