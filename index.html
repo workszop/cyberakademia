@@ -32,12 +32,12 @@
   <link rel="preconnect" href="https://api.fontshare.com" />
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
   <link rel="stylesheet" id="satoshi-css" media="print" onload="this.media='all'" href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" />
-  <link rel="stylesheet" href="css/quantica.css" />
-  <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/shell.css" />
-  <link rel="stylesheet" href="css/blocks.css" />
-  <link rel="stylesheet" href="css/pages.css" />
-  <link rel="stylesheet" href="css/demos.css" />
+  <link rel="stylesheet" href="css/quantica.css?v=6266ad4b" />
+  <link rel="stylesheet" href="css/base.css?v=dbe057c8" />
+  <link rel="stylesheet" href="css/shell.css?v=2a8828e9" />
+  <link rel="stylesheet" href="css/blocks.css?v=26b18dad" />
+  <link rel="stylesheet" href="css/pages.css?v=b8f2ab60" />
+  <link rel="stylesheet" href="css/demos.css?v=5ea1047e" />
 </head>
 <body data-route="start" data-layer="base">
   <noscript><style>html:not(.app-ready) body { visibility: visible; }</style>
@@ -60,6 +60,51 @@
   <div class="sr-only" id="live" aria-live="polite" aria-atomic="true"></div>
   <div id="tooltip" class="tooltip-box" role="tooltip" aria-hidden="true"></div>
 
-  <script type="module" src="js/main.js"></script>
+  <script type="importmap">
+{
+  "imports": {
+    "./js/content/fundamenty.js": "./js/content/fundamenty.js?v=6625639b",
+    "./js/content/glossary.js": "./js/content/glossary.js?v=e002a497",
+    "./js/content/organizacja.js": "./js/content/organizacja.js?v=b3e8d8cc",
+    "./js/content/regulacje.js": "./js/content/regulacje.js?v=ceca73d6",
+    "./js/content/sciezka.js": "./js/content/sciezka.js?v=d814b345",
+    "./js/content/spiecie.js": "./js/content/spiecie.js?v=1b60ed02",
+    "./js/content/symulatory.js": "./js/content/symulatory.js?v=a2f25939",
+    "./js/content/technologia.js": "./js/content/technologia.js?v=98a616c9",
+    "./js/content/threats.js": "./js/content/threats.js?v=c7c2fe5b",
+    "./js/course.js": "./js/course.js?v=5e150e7f",
+    "./js/demos/attack-path.js": "./js/demos/attack-path.js?v=5756605e",
+    "./js/demos/backup.js": "./js/demos/backup.js?v=f7c8198a",
+    "./js/demos/frame.js": "./js/demos/frame.js?v=b5fbfb11",
+    "./js/demos/inject-deck.js": "./js/demos/inject-deck.js?v=6e22e2cc",
+    "./js/demos/law-finder.js": "./js/demos/law-finder.js?v=eb3035f9",
+    "./js/demos/mfa-matrix.js": "./js/demos/mfa-matrix.js?v=53872f22",
+    "./js/demos/notification-clock.js": "./js/demos/notification-clock.js?v=0b23257e",
+    "./js/demos/risk-matrix.js": "./js/demos/risk-matrix.js?v=4dc7139e",
+    "./js/demos/shared-responsibility.js": "./js/demos/shared-responsibility.js?v=5fef0dc2",
+    "./js/demos/soc-explorer.js": "./js/demos/soc-explorer.js?v=34158176",
+    "./js/dom.js": "./js/dom.js?v=221833b1",
+    "./js/editorial.js": "./js/editorial.js?v=f8cbe7b8",
+    "./js/glossary.js": "./js/glossary.js?v=26e9213f",
+    "./js/icons.js": "./js/icons.js?v=a81900c1",
+    "./js/main.js": "./js/main.js?v=de9ae213",
+    "./js/modules/fundamenty.js": "./js/modules/fundamenty.js?v=c626d1b3",
+    "./js/modules/home.js": "./js/modules/home.js?v=d9e69c6f",
+    "./js/modules/integracja.js": "./js/modules/integracja.js?v=bfa8e6ab",
+    "./js/modules/organizacja.js": "./js/modules/organizacja.js?v=c5fbf436",
+    "./js/modules/plan.js": "./js/modules/plan.js?v=87e389ff",
+    "./js/modules/regulacje.js": "./js/modules/regulacje.js?v=2bfbfeb5",
+    "./js/modules/slownik.js": "./js/modules/slownik.js?v=6c064d72",
+    "./js/modules/technologia.js": "./js/modules/technologia.js?v=16b9461d",
+    "./js/router.js": "./js/router.js?v=0b1a25ce",
+    "./js/sections.js": "./js/sections.js?v=259685c8",
+    "./js/shell.js": "./js/shell.js?v=829a0ba9",
+    "./js/store.js": "./js/store.js?v=d28ad90a",
+    "./js/text.js": "./js/text.js?v=f012be38",
+    "./js/worksheet.js": "./js/worksheet.js?v=6924b219"
+  }
+}
+  </script>
+  <script type="module" src="js/main.js?v=de9ae213"></script>
 </body>
 </html>
