@@ -16,7 +16,7 @@ export const THREATS = [
     effect: 'Zaszyfrowanie wszystkich danych na urządzeniu i w udziałach sieciowych, przez co systemy przestają działać. Nowoczesny ransomware stosuje podwójne wymuszenie: najpierw wykrada dane (eksfiltracja), potem je szyfruje i grozi ich opublikowaniem, jeśli ofiara nie zapłaci okupu.',
     cia: 'Dostępność (A) – systemy niedostępne; Poufność (C) – dane wykradzione przed szyfrowaniem.',
     defense: 'Backup 3-2-1 (1 kopia poza siedzibą) z osobnym zabezpieczeniem offline lub immutable, EDR z wykrywaniem behawioralnym, MFA na wszystkich kontach, segmentacja sieci, aktualizacje oprogramowania, szkolenia antyphishingowe.',
-    example: 'Przykład fikcyjny. Atak ransomware na szpital: systemy medyczne niedostępne przez tydzień, brak dostępu do historii chorób pacjentów, groźba ujawnienia danych 50 000 pacjentów. Koszt odtworzenia: kilka milionów złotych.'
+    example: 'Przykład fikcyjny. Napastnicy zaszyfrowali pliki szpitala i zażądali okupu. Przez tydzień lekarze nie mieli dostępu do historii chorób. Przestępcy grozili ujawnieniem danych 50 000 pacjentów. Przywrócenie systemów kosztowało kilka milionów złotych.'
   },
   {
     id: 'phishing',
@@ -30,7 +30,7 @@ export const THREATS = [
     effect: 'Wykradzenie haseł i danych logowania, przejęcie kont (Account Takeover), instalacja złośliwego oprogramowania, autoryzacja fałszywego przelewu (Business Email Compromise, BEC).',
     cia: 'Poufność (C) – wykradzione dane logowania; Integralność (I) – nieautoryzowane transakcje; Dostępność (A) – przejęte konta blokują dostęp prawowitemu użytkownikowi.',
     defense: 'MFA (mocno ogranicza ataki z użyciem wykradzionych haseł), szkolenia pracowników z rozpoznawania phishingu, filtrowanie poczty (SPF, DKIM, DMARC), symulacje phishingu, weryfikacja tożsamości dla przelewów.',
-    example: 'Przykład fikcyjny. CEO fraud (BEC): pracownik działu finansowego otrzymał e-mail „od prezesa” z pilną prośbą o przelew 2 mln PLN na nowe konto. E-mail wyglądał autentycznie: domena różniła się tylko jedną literą. Przelew wykonano, zanim ktoś zadzwonił do prezesa.'
+    example: 'Przykład fikcyjny. Ktoś podszył się pod prezesa i poprosił dział finansowy o pilny przelew 2 mln zł na nowe konto. Adres e-mail różnił się od prawdziwego tylko jedną literą. Pieniądze wyszły z konta, zanim ktoś zadzwonił do prezesa.'
   },
   {
     id: 'supply-chain',
@@ -40,7 +40,7 @@ export const THREATS = [
     effectShort: 'Jeden dostawca może narazić wiele organizacji.',
     defenseShort: 'Sprawdzanie dostawców i ograniczanie ich dostępu.',
     front: 'Kompromitacja organizacji przez zainfekowanie oprogramowania lub infrastruktury zaufanego dostawcy.',
-    entryPoint: 'Zainfekowana aktualizacja oprogramowania (SolarWinds, 3CX), złośliwy kod dodany do biblioteki open source (XZ Utils), zainfekowany sprzęt lub firmware, dostęp dostawcy IT do sieci klienta.',
+    entryPoint: 'Aktualizacja zawierająca szkodliwy kod (SolarWinds, 3CX), zmieniony przez napastnika składnik programu (XZ Utils), zainfekowane urządzenie lub jego oprogramowanie. Napastnik może też wykorzystać dostęp dostawcy IT do sieci klienta.',
     effect: 'Jeden zainfekowany dostawca może skompromitować tysiące klientów jednocześnie. Atakujący zyskują zaufany, podpisany cyfrowo wektor wejścia, który omija tradycyjne zabezpieczenia. To jeden z ataków najtrudniejszych do wykrycia i do obrony.',
     cia: 'Poufność (C) – eksfiltracja danych przez ukryte backdoory; Integralność (I) – zmodyfikowane oprogramowanie; Dostępność (A) – możliwość dezaktywacji systemów.',
     defense: 'Zarządzanie ryzykiem dostawców (wymagane przez NIS2 i DORA), weryfikacja integralności oprogramowania (podpisy cyfrowe, SBOM), segmentacja dostępów dla dostawców, monitoring zachowania oprogramowania po aktualizacjach.',
@@ -73,7 +73,7 @@ export const THREATS = [
     effect: 'Kradzież wrażliwych danych (własność intelektualna, dane klientów), sabotaż systemów, celowe wycieki, sprzedaż danych konkurencji lub obcym służbom. Zagrożenia wewnętrzne są najtrudniejsze do wykrycia, bo osoba ma legalny dostęp i zna procedury bezpieczeństwa.',
     cia: 'Poufność (C) – wykradzione dane; Integralność (I) – sabotaż, modyfikacja danych; Dostępność (A) – celowe usunięcie danych lub awaria systemów.',
     defense: 'Zasada minimalnych uprawnień (least privilege), PAM z nagrywaniem sesji, DLP, monitoring anomalii zachowania (UEBA), separacja obowiązków (4-eye principle), procedury offboardingu (natychmiastowe odcinanie dostępów), kultura zgłaszania incydentów.',
-    example: 'Przykład fikcyjny. Administrator IT, który odchodził z banku w konflikcie, skopiował 500 000 rekordów klientów na prywatny dysk USB. Wykryto to dopiero po 3 miesiącach dzięki analizie logów DLP. Sprawa skończyła się wyrokiem sądu, a bank dostał karę od UODO.'
+    example: 'Przykład fikcyjny. Administrator, który odchodził z banku po konflikcie, skopiował 500 000 wpisów z danymi klientów na prywatny dysk USB. Dopiero po trzech miesiącach zespół znalazł ślad kopiowania w zapisach systemu ochrony przed wyciekiem danych (DLP). Sprawa skończyła się wyrokiem sądu, a bank dostał karę od UODO.'
   },
   {
     id: 'apt',

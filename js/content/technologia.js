@@ -12,7 +12,7 @@ export const DEFENSE_LAYERS = [
     category: 'tożsamość',
     description: 'Wymaga dodatkowego potwierdzenia poza hasłem, więc skradzione hasło zwykle nie wystarcza.',
     blocks: ['hasła z wycieków', 'zgadywanie haseł'],
-    doesNotBlock: ['Ataków na sam drugi czynnik (przejęcie numeru telefonu, fałszywa strona przechwytująca kod); przed taką stroną chroni klucz FIDO2 lub passkey']
+    doesNotBlock: ['przejęcia numeru telefonu ani wyłudzenia kodu na fałszywej stronie. Przed taką stroną chroni klucz bezpieczeństwa (FIDO2) lub klucz dostępu (passkey)']
   },
   {
     id: 'backup',
@@ -35,8 +35,8 @@ export const DEFENSE_LAYERS = [
     name: 'NGFW – zapora sieciowa',
     category: 'sieć',
     description: 'Filtruje ruch między internetem a firmą i blokuje niebezpieczne połączenia.',
-    blocks: ['ataki z zewnątrz', 'pobieranie malware', 'komunikacja z C2'],
-    doesNotBlock: ['Dużych ataków DDoS, które zapychają łącze (tu pomaga operator lub CDN); zagrożeń wewnętrznych; ataków z zaszyfrowanym C2, jeśli nie odszyfrowuje SSL']
+    blocks: ['ataki z zewnątrz', 'pobieranie szkodliwych programów', 'połączenia z serwerem napastnika'],
+    doesNotBlock: ['ataków przeciążających łącze (DDoS) – tu pomaga operator lub sieć CDN', 'ataków z wnętrza firmy', 'poleceń napastnika w szyfrowanych połączeniach, jeśli zapora nie sprawdza ich treści']
   },
   {
     id: 'waf',
@@ -163,7 +163,7 @@ export const SOC_TOOLS = [
     full: 'Security Information and Event Management',
     description: 'Zbiera zapisy z wielu systemów i pokazuje podejrzane wzorce.',
     analogy: 'Centrala monitoringu z kamerami i czujnikami z całego budynku. Wszystko spływa w jedno miejsce: operator widzi cały obraz i dostaje alarm, gdy coś nie pasuje do wzorca.',
-    howItWorks: 'Zbiera logi ze wszystkich źródeł (agenty lub syslog), normalizuje je do wspólnego formatu, stosuje reguły korelacji (np. „5 nieudanych logowań z jednego IP w 60 sekund → alert brute-force”) i tworzy incydenty dla analityków. Reguły trzeba regularnie aktualizować, a alarmy i tak musi ocenić człowiek. Typowe zastosowania (use cases): wykrywanie ataków brute-force, lateral movement, eksfiltracji danych, anomalii behawioralnych.',
+    howItWorks: 'SIEM zbiera zapisy zdarzeń z różnych systemów i porównuje je ze sobą. Na przykład pięć nieudanych prób logowania z tego samego adresu w ciągu minuty może wywołać alarm. Człowiek sprawdza, czy ktoś zgaduje hasło, czy pracownik po prostu się pomylił. Inne reguły pomagają zauważyć, że ktoś przechodzi z komputera na komputer albo wysyła nietypowo dużo danych. Zespół regularnie aktualizuje te reguły.',
     examples: ['Splunk Enterprise Security', 'Microsoft Sentinel', 'IBM QRadar', 'Elastic SIEM', 'LogRhythm'],
     cons: ['Wymaga strojenia reguł', 'Wysokie koszty licencji', 'Alert fatigue bez SOAR', 'Wymaga doświadczonych analityków']
   },
@@ -183,7 +183,7 @@ export const SOC_TOOLS = [
     full: 'Endpoint Detection and Response',
     description: 'Obserwuje komputery i serwery, wykrywa podejrzane zachowania i pozwala odłączyć urządzenie.',
     analogy: 'Kamera bezpieczeństwa w każdym komputerze: nagrywa wszystko, co się dzieje (procesy, pliki, sieć), wykrywa podejrzane zachowania i pozwala „cofnąć czas” po incydencie.',
-    howItWorks: 'Agent EDR zainstalowany na każdym urządzeniu monitoruje w czasie rzeczywistym uruchamiane procesy, zmiany plików i rejestru, połączenia sieciowe i wykonywany kod. Wykrywa anomalie behawioralne (nie tylko sygnatury), także ataki bez pliku i z użyciem legalnych narzędzi systemowych. Funkcje IR: izolacja hosta, memory dump, oś czasu aktywności (timeline), usuwanie malware, wycofanie zmian (rollback).',
+    howItWorks: 'Na każdym urządzeniu działa program, który obserwuje, jakie aplikacje się uruchamiają, które pliki się zmieniają i dokąd komputer się łączy. Może zauważyć nietypowe zachowanie nawet wtedy, gdy napastnik używa zwykłych narzędzi systemowych. Zespół może odłączyć komputer od sieci, zapisać zawartość pamięci i odtworzyć przebieg zdarzeń. Niektóre narzędzia pozwalają też usunąć szkodliwy program i cofnąć zmiany.',
     examples: ['CrowdStrike Falcon', 'Microsoft Defender for Endpoint', 'SentinelOne', 'Palo Alto Cortex XDR', 'Carbon Black'],
     cons: ['Koszt agenta na każdym urządzeniu', 'Wpływ na wydajność systemu', 'False positives przy agresywnym strojeniu']
   },
@@ -256,7 +256,7 @@ export const NETWORK_TOOLS = [
     description: 'Chroni strony i API przed złośliwymi żądaniami.',
     detail: 'WAF (Web Application Firewall) analizuje ruch HTTP/HTTPS i blokuje złośliwe żądania, zanim dotrą do aplikacji. Chroni przed zagrożeniami z listy OWASP Top 10: SQL injection, XSS, CSRF, SSRF, XXE, insecure deserialization i innymi. Tryby: detection (loguje) i prevention (blokuje). WAF może być sprzętowy (on-premise), programowy (reverse proxy) albo chmurowy (CDN WAF). Wymaga strojenia pod konkretną aplikację: zbyt agresywny generuje false positives.',
     examples: ['Cloudflare WAF', 'AWS WAF', 'F5 Advanced WAF', 'ModSecurity (open source)', 'Imperva WAF'],
-    useCases: ['Ochrona aplikacji webowych (sklepy, portale klientów)', 'Ochrona API', 'Sklepy i serwisy płatnicze objęte PCI DSS']
+    useCases: ['Ochrona serwisów internetowych (sklepy, portale klientów)', 'Ochrona połączeń między aplikacjami (API)', 'Sklepy i serwisy płatnicze objęte PCI DSS']
   },
   {
     id: 'vpn-tool',
@@ -381,7 +381,7 @@ export const OFFENSIVE_TESTING = [
       { name: 'White box', description: 'Tester ma pełną dokumentację: test jest wydajniejszy i szybszy, ale mniej realistyczny.' },
       { name: 'Grey box', description: 'Kompromis: częściowa wiedza (jak u wewnętrznego atakującego lub przy skompromitowanym koncie).' },
     ],
-    scope: 'Może obejmować aplikacje webowe, infrastrukturę sieciową, sieci bezprzewodowe, socjotechnikę (phishing) i bezpieczeństwo fizyczne. Zakres dokładnie określa umowa (Rules of Engagement).',
+    scope: 'Test może objąć strony internetowe, sieci przewodowe i Wi-Fi, próby wyłudzenia informacji od pracowników oraz dostęp do budynków. Umowa określa dokładnie, co testerzy mogą sprawdzić i na jakich zasadach.',
     regulatoryLink: 'NIS2/KSC: testy penetracyjne są zalecane jako część zarządzania ryzykiem. DORA: regularne testowanie w sektorze finansowym, TLPT dla instytucji wyznaczonych przez nadzór.',
     frequency: 'Co najmniej raz w roku dla systemów krytycznych, przy każdej istotnej zmianie infrastruktury i po większych aktualizacjach.'
   },
@@ -396,7 +396,7 @@ export const OFFENSIVE_TESTING = [
     id: 'blue-team',
     name: 'Blue Team',
     description: 'Zespół, który wykrywa ataki, reaguje na nie i poprawia zabezpieczenia.',
-    detail: 'Blue team to operacyjny zespół bezpieczeństwa (analitycy SOC, inżynierowie bezpieczeństwa), który broni organizacji. W ćwiczeniach red/blue team blue team próbuje wykryć działania red teamu i na nie zareagować. Główne metryki: MTTD (czas wykrycia) i MTTC (czas opanowania).',
+    detail: 'Blue team to zespół, który broni firmy. Podczas ćwiczenia próbuje zauważyć i zatrzymać symulowany atak drugiego zespołu (red team). Po ćwiczeniach sprawdza, ile czasu średnio zajęło wykrycie ataku (MTTD) i jego opanowanie (MTTC).',
     purpleTeam: 'Purple team = czerwoni i niebiescy razem: red wykonuje atak → blue obserwuje → wspólnie poprawiają detekcję. To bardziej współpraca niż rywalizacja (adversarial).'
   },
   {
@@ -404,7 +404,7 @@ export const OFFENSIVE_TESTING = [
     name: 'TLPT',
     full: 'Threat-Led Penetration Testing',
     description: 'Zaawansowany test oparty na aktualnych informacjach o zagrożeniach. Dotyczy części instytucji finansowych objętych DORA.',
-    detail: 'TLPT to regulacyjna forma zaawansowanego testu penetracyjnego, oparta na ramach TIBER-EU opracowanych przez EBC. Wyróżniają ją: scenariusze ataków oparte na aktualnym threat intelligence dla danej instytucji i sektora (a nie generyczne), testerzy o potwierdzonych kwalifikacjach, ograniczona wiedza wewnętrznego SOC (realistyczny scenariusz), raportowanie wyników do regulatora i możliwość wzajemnego uznawania wyników między krajami (cross-border). Testerzy mogą być wewnętrzni za zgodą nadzoru, ale co trzeci test musi wykonać firma zewnętrzna. Banki uznane za istotne korzystają wyłącznie z testerów zewnętrznych.',
+    detail: 'W teście TLPT specjaliści naśladują ataki, które realnie grożą danej instytucji i jej branży. Zespół obrony zna tylko część planu, żeby ćwiczenie przypominało prawdziwy atak. Zasady opisuje TIBER-EU, opracowany przez Europejski Bank Centralny. Testerzy muszą mieć potwierdzone kwalifikacje. Za zgodą nadzoru instytucja może korzystać z własnych testerów, ale co trzeci test zleca firmie zewnętrznej. Banki uznane za istotne zawsze korzystają z testerów zewnętrznych. Wyniki trafiają do nadzoru i mogą zostać uznane także w innych krajach.',
     regulatoryLink: 'Art. 26 DORA: TLPT co najmniej raz na 3 lata dla instytucji wyznaczonych przez nadzór. Podsumowanie wyników i plan naprawczy trafiają do właściwego organu.'
   },
 ];

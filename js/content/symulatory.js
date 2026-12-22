@@ -175,7 +175,7 @@ export const CLOCK_SCENARIOS = [
   {
     id: 'szpital',
     label: 'Zaszyfrowane pliki w szpitalu',
-    assumption: 'Przykład: szpital jest podmiotem kluczowym w rozumieniu KSC i wdrożył już obowiązki. Atak zaszyfrował dane pacjentów. Przyjmujemy, że trzeba zgłosić zarówno incydent do CSIRT, jak i naruszenie danych do UODO.',
+    assumption: 'W tym przykładzie szpital należy do grupy podmiotów kluczowych i stosuje już zasady z ustawy o KSC. Napastnicy zaszyfrowali dane pacjentów. Zakładamy, że szpital musi zgłosić incydent do CSIRT, a naruszenie danych do UODO.',
     regimes: ['ksc', 'rodo'],
   },
   {
@@ -187,8 +187,8 @@ export const CLOCK_SCENARIOS = [
 ];
 
 export const CLOCK_NOTES = {
-  ksc: 'Zgłoszenia trafiają przez system S46 do CSIRT sektorowego. Dopóki ten nie ogłosi gotowości, przyjmuje je zwykle CSIRT NASK, GOV lub MON. Jeśli incydent nadal trwa, zamiast sprawozdania końcowego złóż w terminie informację o postępach. Na końcowe sprawozdanie masz miesiąc od zakończenia obsługi incydentu.',
-  dora: 'W tym przykładzie bank klasyfikuje awarię w pierwszej dobie. Ma 4 h od klasyfikacji, ale nie więcej niż 24 h od powzięcia wiedzy o incydencie. Kolejne terminy zależą od chwili wysłania poprzedniego zgłoszenia.',
+  ksc: 'Wyślij zgłoszenie przez S46 do zespołu CSIRT dla swojej branży. Dopóki nie ogłosi gotowości, zgłoszenia przyjmuje zwykle CSIRT NASK, GOV lub MON. Jeśli w dniu składania sprawozdania nadal pracujecie nad incydentem, opisz dotychczasowe postępy. Na sprawozdanie końcowe masz miesiąc od zakończenia tych prac.',
+  dora: 'W tym przykładzie bank uznaje awarię za poważny incydent w pierwszej dobie. Od tej decyzji ma 4 h na powiadomienie KNF. Musi też zdążyć przed upływem 24 h od chwili, gdy dowiedział się o awarii. Kolejne terminy liczy od wysłania poprzedniego zgłoszenia.',
   rodo: 'Zakładamy, że naruszenie wymaga zgłoszenia. Zgłoś je bez zbędnej zwłoki. Po 72 h wyjaśnij też przyczynę opóźnienia. Osoby zagrożone powiadamia się osobno, gdy ryzyko dla ich praw lub wolności jest wysokie.',
 };
 
@@ -316,7 +316,7 @@ export const SOC_WEIGHTS = {
 // i art. 2 DORA. Bez progów wielkości: odsyłamy do art. 5 ustawy.
 
 export const LAW_SECTORS = [
-  { id: 'essential', group: 'essential', label: 'Energia, transport, zdrowie, woda, infrastruktura cyfrowa', examples: 'energia, transport, ochrona zdrowia, woda pitna i ścieki, infrastruktura cyfrowa, zarządzanie usługami ICT, przestrzeń kosmiczna' },
+  { id: 'essential', group: 'essential', label: 'Energia, transport, zdrowie, woda, infrastruktura cyfrowa', examples: 'energia, transport, ochrona zdrowia, woda pitna i ścieki, infrastruktura cyfrowa, zarządzanie usługami informatycznymi i telekomunikacyjnymi, przestrzeń kosmiczna' },
   { id: 'important', group: 'important', label: 'Produkcja, żywność, chemia, odpady, poczta', examples: 'wybrane rodzaje produkcji, żywność, chemikalia, odpady, usługi pocztowe, platformy handlowe i wyszukiwarki, badania naukowe' },
   { id: 'finance', group: 'finance', label: 'Finanse', examples: 'banki, ubezpieczyciele, instytucje płatnicze, firmy inwestycyjne' },
   { id: 'public', group: 'public', label: 'Administracja publiczna', examples: 'urzędy, samorządy i inne podmioty publiczne' },
@@ -338,16 +338,16 @@ export const LAW_TEXTS = {
   ksc: {
     essential: 'Ta branża jest w załączniku nr 1 do ustawy. Sprawdź w nim rodzaj działalności, a w art. 5 wielkość firmy i wyjątki.',
     important: 'Ta branża jest w załączniku nr 2 do ustawy. Sprawdź w nim rodzaj działalności, a w art. 5 wielkość firmy i wyjątki.',
-    small: 'Branża jest w załączniku, ale zwykle liczy się też wielkość. Niektóre firmy podlegają ustawie niezależnie od niej, np. dostawcy usług DNS.',
+    small: 'Sprawdź, czy ustawa obejmuje firmy tej wielkości. W niektórych przypadkach wielkość nie ma znaczenia, np. gdy firma świadczy usługi DNS, które łączą nazwy stron z ich adresami w sieci.',
     public: 'Załączniki wymieniają rodzaje podmiotów publicznych. Tu wielkość zwykle nie decyduje.',
     finance: 'Banki i infrastruktura rynków finansowych też są w załączniku nr 1. Ryzyko informatyczne i zgłaszanie incydentów reguluje jednak przede wszystkim DORA.',
     supplier: 'Branży nie ma w załącznikach, ale klient objęty ustawą może wpisać do umowy wymagania bezpieczeństwa.',
     none: 'Tej branży nie ma w załącznikach. Sprawdź jeszcze wyjątki w art. 5 i to, czy firma nie prowadzi dodatkowej działalności.',
   },
   dora: {
-    finance: 'DORA wymienia rodzaje instytucji finansowych w art. 2. Mniejsze podmioty mogą mieć uproszczone zasady albo wyłączenie.',
-    supplier: 'DORA nakłada obowiązki na instytucję finansową, a ta przenosi część wymagań do umów z dostawcami usług ICT (art. 30).',
-    none: 'DORA dotyczy sektora finansowego i jego dostawców usług ICT.',
+    finance: 'Sprawdź w art. 2 DORA, czy na liście jest Twój rodzaj instytucji finansowej. Niektóre mniejsze instytucje mają mniej obowiązków albo w ogóle nie podlegają tym przepisom.',
+    supplier: 'To instytucja finansowa odpowiada za przestrzeganie DORA. Dlatego w umowie z dostawcą usług informatycznych lub telekomunikacyjnych określa, czego od niego wymaga (art. 30).',
+    none: 'DORA dotyczy sektora finansowego i jego dostawców usług informatycznych i telekomunikacyjnych.',
   },
   rodo: {
     yes: 'RODO obowiązuje niezależnie od branży i wielkości firmy. Naruszenie danych osobowych może wymagać zgłoszenia do UODO.',

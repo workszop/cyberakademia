@@ -11,7 +11,7 @@ export const STEPS = [
     n: 1,
     name: 'Sprawdź, które przepisy dotyczą firmy',
     description: 'Ustal, czy firmę obejmują NIS2/KSC, DORA lub RODO. Sprawdź sektor, wielkość firmy i wyjątki.',
-    detail: 'Zakres zależy między innymi od sektora, kodów PKD, wielkości firmy i rodzaju usług. Niektóre podmioty podlegają przepisom niezależnie od wielkości. Ostateczną kwalifikację potwierdź w ustawie lub z prawnikiem.',
+    detail: 'Sprawdź, jakie usługi świadczy firma, w jakiej branży działa i jakie ma kody działalności (PKD). Wielkość firmy też może mieć znaczenie, ale nie zawsze. Sprawdź w ustawie, czy przepisy dotyczą Twojej firmy. W razie wątpliwości zapytaj prawnika.',
     tools: ['Symulator „Które przepisy sprawdzić najpierw?” w module Regulacje', 'Ustawa o KSC', 'Analiza DORA dla sektora finansowego', 'Porada prawna w niejasnych przypadkach'],
     keyQuestions: [
       'W jakich sektorach działa firma?',
@@ -71,7 +71,7 @@ export const STEPS = [
     n: 5,
     name: 'Ustal, kto sprawdza alarmy i zgłasza incydenty',
     description: 'Zapewnij monitoring, instrukcje reagowania i kontakty na wypadek ataku. Ustal dyżur także poza godzinami pracy.',
-    detail: 'Wybierz model: własny zespół, zewnętrzna usługa albo połączenie obu. Przygotuj krótkie instrukcje dla ransomware, phishingu, wycieku danych i przeciążenia usługi. Zapisz kto ocenia alarm, kto podejmuje decyzję i kto wysyła zgłoszenie. Terminy zależą od regulacji, rodzaju zdarzenia i momentu, od którego liczy się czas: w KSC jest to wykrycie incydentu. Firma objęta KSC powinna też wcześniej założyć dostęp do systemu S46, przez który wysyła zgłoszenia.',
+    detail: 'Zdecyduj, czy na alarmy odpowie własny zespół, zewnętrzna firma czy oba zespoły razem. Przygotuj krótkie instrukcje na wypadek zaszyfrowania plików przez przestępców, próby wyłudzenia danych, wycieku i przeciążenia usługi. Zapisz, kto sprawdza alarm, kto podejmuje decyzję i kto wysyła zgłoszenie. Sprawdź, od kiedy liczyć czas. W KSC liczy się chwila wykrycia incydentu. Jeśli firma podlega tej ustawie, wcześniej zapewnij osobie wysyłającej zgłoszenia dostęp do systemu S46.',
     tools: ['Monitoring bezpieczeństwa własny lub zewnętrzny', 'Instrukcje reagowania na incydenty', 'Dostęp do systemu S46 i wzory zgłoszeń do CSIRT lub KNF', 'Lista kontaktów kryzysowych', 'Umowa wsparcia na wypadek poważnego ataku'],
     keyQuestions: [
       'Kto sprawdza alarmy poza godzinami pracy?',

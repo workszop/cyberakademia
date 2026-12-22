@@ -51,7 +51,7 @@ export const GLOSSARY = {
     full: 'Computer Security Incident Response Team',
     meaning: 'zespół reagowania na incydenty bezpieczeństwa',
     short: 'Zespół przyjmujący zgłoszenia i pomagający reagować na incydenty.',
-    long: 'CSIRT (Computer Security Incident Response Team) to zespół zajmujący się przyjmowaniem zgłoszeń o incydentach, ich analizą i koordynowaniem reagowania. Dyrektywa NIS2 i ustawa o KSC posługują się tym terminem w odniesieniu do krajowych struktur (CSIRT NASK, CSIRT GOV, CSIRT MON). Organizacje objęte KSC zgłaszają poważne incydenty do CSIRT sektorowego, a dopóki ten nie ogłosi gotowości, zwykle do CSIRT NASK, GOV lub MON.'
+    long: 'CSIRT to zespół, który przyjmuje zgłoszenia o atakach i awariach, sprawdza, co się stało, i pomaga ustalić, jak zareagować. Firmy objęte ustawą o KSC zgłaszają poważne incydenty zespołowi dla swojej branży. Dopóki ten zespół nie ogłosi gotowości, zgłoszenia przyjmuje zwykle jeden z trzech krajowych zespołów: CSIRT NASK, GOV lub MON.'
   },
   DLP: {
     full: 'Data Loss Prevention',
@@ -129,13 +129,13 @@ export const GLOSSARY = {
     full: 'Krajowy System Cyberbezpieczeństwa',
     meaning: 'polskie obowiązki cyberbezpieczeństwa',
     short: 'Polska ustawa określająca obowiązki cyberbezpieczeństwa wybranych organizacji.',
-    long: 'KSC (Krajowy System Cyberbezpieczeństwa) to polska ustawa implementująca dyrektywę NIS2. Nowelizacja KSC 2.0 weszła w życie 3 kwietnia 2026 roku. Ustawa dzieli podmioty na kluczowe i ważne, nakłada obowiązki wdrożenia SZBI, szacowania ryzyka, zgłaszania incydentów do CSIRT oraz audytów (podmioty kluczowe co najmniej raz na 3 lata). Większość kar można nakładać od 3 kwietnia 2028 roku: do 10 mln EUR lub 2% przychodów (podmioty kluczowe) i do 7 mln EUR lub 1,4% przychodów (podmioty ważne).'
+    long: 'KSC to krajowy system cyberbezpieczeństwa. Ustawa o KSC wprowadza w Polsce zasady unijnej dyrektywy NIS2. Zmiany weszły w życie 3 kwietnia 2026 roku. Ustawa wyróżnia dwie grupy organizacji: podmioty kluczowe i ważne. Obie muszą oceniać ryzyko, ustalić zasady ochrony informacji (SZBI) i zgłaszać poważne incydenty do CSIRT. Podmioty kluczowe muszą też przechodzić audyt co najmniej raz na 3 lata. Większość kar można nakładać od 3 kwietnia 2028 roku. Dla podmiotów kluczowych limit to 10 mln EUR lub 2% przychodów, a dla ważnych 7 mln EUR lub 1,4% przychodów.'
   },
   MFA: {
     full: 'Multi-Factor Authentication',
     meaning: 'dodatkowe potwierdzenie logowania',
     short: 'Logowanie wymaga hasła i dodatkowego potwierdzenia.',
-    long: 'MFA (Multi-Factor Authentication) wymaga potwierdzenia tożsamości co najmniej dwoma różnymi czynnikami: coś, co wiesz (hasło), coś, co masz (telefon, token), coś, czym jesteś (biometria). Potocznie mówi się też o uwierzytelnianiu dwuskładnikowym (2FA) albo weryfikacji dwuetapowej. Czynniki muszą być różnego rodzaju: dwa hasła to nadal jeden czynnik. MFA to jedna z najskuteczniejszych i najtańszych kontroli bezpieczeństwa: mocno ogranicza skuteczność ataków na konta z użyciem wykradzionych haseł. Ustawa o KSC wymaga go w stosownych przypadkach, a DORA mówi o silnych mechanizmach uwierzytelniania.'
+    long: 'Przy logowaniu podajesz hasło i potwierdzasz próbę na swoim telefonie. To przykład MFA. Łączysz coś, co znasz, z czymś, co masz. Możesz też użyć np. odcisku palca. Dwa hasła nie wystarczą, bo oba sprawdzają tylko to, co wiesz. Dzięki MFA samo skradzione hasło zwykle nie wystarczy do przejęcia konta. Gdy używasz dwóch różnych sposobów potwierdzenia tożsamości, mówimy o 2FA. Ustawa o KSC wymaga MFA w stosownych przypadkach, a DORA mówi o silnych metodach potwierdzania tożsamości.'
   },
   MSSP: {
     full: 'Managed Security Service Provider',
@@ -195,13 +195,13 @@ export const GLOSSARY = {
     full: 'Threat-Led Penetration Testing',
     meaning: 'testy penetracyjne oparte na analizie zagrożeń',
     short: 'Rozbudowany test odporności na atak, wymagany dla części instytucji finansowych.',
-    long: 'TLPT (Threat-Led Penetration Testing) to zaawansowana forma testu penetracyjnego, w której scenariusze ataków są oparte na aktualnym wywiadzie o zagrożeniach (threat intelligence) specyficznych dla testowanej organizacji i sektora. DORA wymaga TLPT co najmniej raz na 3 lata od instytucji wyznaczonych przez nadzór. Metodyka opiera się na ramach TIBER-EU. Test angażuje red team (atakujący) i blue team (obrońcy).'
+    long: 'W teście TLPT jeden zespół naśladuje atak, a drugi próbuje go wykryć i zatrzymać. Scenariusz wynika z aktualnych zagrożeń dla konkretnej instytucji i jej branży. DORA wymaga takich testów co najmniej raz na 3 lata od instytucji wskazanych przez nadzór. Zasady prowadzenia testów opisuje TIBER-EU.'
   },
   WAF: {
     full: 'Web Application Firewall',
     meaning: 'zapora aplikacji webowych',
     short: 'Filtr chroniący aplikację internetową przed typowymi atakami.',
-    long: 'WAF (Web Application Firewall) to wyspecjalizowana zapora, która stoi przed aplikacjami webowymi i chroni je przed atakami warstwy aplikacji: SQL injection, Cross-Site Scripting (XSS), CSRF i innymi. Analizuje ruch HTTP/HTTPS i blokuje złośliwe żądania. WAF może być sprzętowy, programowy lub chmurowy (np. AWS WAF, Cloudflare WAF, F5). Nie zastępuje usuwania błędów w samej aplikacji.'
+    long: 'WAF sprawdza, co trafia do serwisu internetowego, np. co ktoś wpisuje w formularzu sklepu. Może zablokować próbę przesłania szkodliwego kodu, zanim dotrze on do sklepu. Może działać jako urządzenie, program lub usługa w chmurze. Błędy w samym serwisie nadal trzeba naprawić.'
   },
   NGFW: {
     full: 'Next-Generation Firewall',
@@ -225,7 +225,7 @@ export const GLOSSARY = {
     full: 'System teleinformatyczny S46',
     meaning: 'system do zgłaszania incydentów',
     short: 'Państwowy system, przez który firmy objęte KSC zgłaszają incydenty.',
-    long: 'S46 to system teleinformatyczny opisany w art. 46 ustawy o KSC. Podmioty kluczowe i ważne składają w nim wniosek o wpis do wykazu, a także wczesne ostrzeżenia, zgłoszenia i sprawozdania dotyczące poważnych incydentów. Dostęp warto przygotować przed incydentem, a nie w jego trakcie.'
+    long: 'W systemie S46 organizacje objęte ustawą o KSC składają wniosek o wpis do wykazu podmiotów kluczowych i ważnych. Gdy dojdzie do poważnego incydentu, przez ten sam system wysyłają wczesne ostrzeżenie, zgłoszenie i sprawozdania. Sprawdź wcześniej, czy osoba, która ma wysłać zgłoszenie, może się zalogować. System opisuje art. 46 ustawy o KSC.'
   },
   SZBI: {
     full: 'System Zarządzania Bezpieczeństwem Informacji',
@@ -321,7 +321,7 @@ export const GLOSSARY = {
     full: 'Domain-based Message Authentication, Reporting and Conformance',
     meaning: 'reguła postępowania z pocztą, która nie przechodzi SPF i DKIM',
     short: 'Ustawienie domeny mówiące, co zrobić z podejrzaną wiadomością e-mail.',
-    long: 'DMARC (Domain-based Message Authentication, Reporting and Conformance) łączy wyniki SPF i DKIM z adresem nadawcy widocznym dla użytkownika. Właściciel domeny ustala, co robić z wiadomościami, które nie przechodzą testów: przepuścić, przenieść do spamu albo odrzucić, i dostaje raporty o próbach podszycia. Opisuje go RFC 9989 z maja 2026 roku.'
+    long: 'DMARC pomaga sprawdzić, czy ktoś podszywa się pod firmę w e-mailu. Serwer odbiorcy porównuje domenę widoczną w adresie nadawcy z domenami sprawdzonymi przez SPF i DKIM. Właściciel domeny może poprosić, by podejrzane wiadomości przepuszczać, kierować do spamu albo odrzucać. Może też otrzymywać raporty. Zasady opisuje RFC 9989 z maja 2026 roku.'
   },
   AiTM: {
     full: 'Adversary-in-the-Middle',
@@ -375,7 +375,7 @@ export const GLOSSARY = {
     full: 'International Organization for Standardization',
     meaning: 'Międzynarodowa Organizacja Normalizacyjna',
     short: 'Organizacja tworząca normy, w tym normy bezpieczeństwa informacji.',
-    long: 'ISO (International Organization for Standardization) to globalna organizacja opracowująca normy techniczne. W cyberbezpieczeństwie najważniejsza jest rodzina ISO/IEC 27000: norma 27001 (wymagania dla ISMS), 27002 (dobre praktyki kontroli), 27005 (zarządzanie ryzykiem). Certyfikacja ISO/IEC 27001 to najszerzej uznawana certyfikacja systemu zarządzania bezpieczeństwem informacji. Wymaga audytu przeprowadzonego przez akredytowaną jednostkę certyfikującą.'
+    long: 'ISO to międzynarodowa organizacja, która opracowuje normy. Norma ISO/IEC 27001 opisuje, jak zorganizować ochronę informacji w firmie. Norma 27002 podpowiada, jakie zabezpieczenia stosować, a 27005 pomaga oceniać ryzyko i nim zarządzać. Aby uzyskać akredytowany certyfikat zgodności z ISO/IEC 27001, firma musi przejść niezależny audyt.'
   },
 };
 

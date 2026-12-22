@@ -85,7 +85,7 @@ function caseSection(meta) {
   return section({
     ...meta,
     block: 'caseStudy',
-    intro: 'Jeden atak od pierwszego alarmu do wniosków. Przy każdym etapie widać, kto działa, jaki termin biegnie i które narzędzie pomaga.',
+    intro: 'Prześledź jeden atak od pierwszego alarmu do ostatniej poprawki. Na każdym etapie zobaczysz, kto podejmuje decyzję, ile ma czasu i z jakich narzędzi korzysta.',
   }, caseStudy({ ...RANSOMWARE_CASE, stages: RANSOMWARE_CASE.stages.map((s, i) => ({
     ...s,
     label: INJECT_CARDS[i].at,
@@ -96,7 +96,7 @@ function caseSection(meta) {
       { label: 'Co pomaga', value: s.tools },
     ],
   })) }),
-    el('p', {}, 'Chcesz przećwiczyć to z zespołem? ', el('a', { href: '#/organizacja?s=3.7' }, 'Te same komunikaty z pytaniami dla ról są w sekcji 3.7'), '.'),
+    el('p', {}, 'Chcesz przećwiczyć to z zespołem? ', el('a', { href: '#/organizacja?s=3.7' }, 'W sekcji 3.7 znajdziesz te same sytuacje i pytania dla każdego uczestnika'), '.'),
     el('a', { href: '#/technologia?s=4.7' }, 'Dlaczego reakcja na hali lub w szpitalu może być inna?'));
 }
 

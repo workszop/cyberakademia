@@ -18,10 +18,10 @@ export const REGULATIONS = [
       'Podmioty kluczowe: duże podmioty z sektorów z załącznika I (m.in. energia, transport, bankowość, zdrowie, woda, infrastruktura cyfrowa), czyli co najmniej 250 pracowników albo ponad 50 mln EUR obrotu i ponad 43 mln EUR sumy bilansowej',
       'Podmioty ważne: pozostałe podmioty z załączników I i II (m.in. produkcja, poczta, chemia, dostawcy usług zarządzanych w zakresie bezpieczeństwa) od średniej wielkości, czyli co najmniej 50 pracowników albo ponad 10 mln EUR obrotu i ponad 10 mln EUR sumy bilansowej. Bez względu na wielkość podmiotami kluczowymi są m.in. dostawcy DNS, rejestry domen najwyższego poziomu i kwalifikowani dostawcy usług zaufania',
       'Obowiązki: wdrożenie SZBI, systematyczne szacowanie ryzyka, zarządzanie incydentami, BCP, bezpieczeństwo łańcucha dostaw, coroczne szkolenie kierownika podmiotu',
-      'Zgłaszanie poważnych incydentów przez system S46 do właściwego CSIRT sektorowego, a dopóki ten nie ogłosi gotowości, zwykle do CSIRT NASK, GOV lub MON: wczesne ostrzeżenie w 24 h od wykrycia, zgłoszenie incydentu w 72 h od wykrycia, sprawozdanie końcowe w ciągu miesiąca od zgłoszenia (art. 11 i 44 nowelizacji)',
-      'Odpowiedzialność kierownika podmiotu (art. 8c KSC): odpowiada za wykonanie obowiązków także wtedy, gdy powierzył je innej osobie. W organie wieloosobowym, który nikogo nie wskazał, odpowiadają wszyscy członkowie',
-      'NIS2 (art. 34) określa progi maksymalnych kar: co najmniej 10 mln EUR lub 2% światowego obrotu dla podmiotów kluczowych i 7 mln EUR lub 1,4% dla ważnych. Polskie kary KSC opisuje art. 73 ustawy; podstawą procentową są przychody z działalności gospodarczej. Większość polskich kar można nałożyć po raz pierwszy od 3.04.2028 (art. 35 nowelizacji). Odroczenie nie obejmuje kary do 100 mln zł z art. 73 ust. 5',
-      'Polska oś czasu dla podmiotów spełniających kryteria w dniu wejścia nowelizacji w życie: 3.04.2026 wejście ustawy, rejestracja do 3.10.2026 (termin minął), wdrożenie obowiązków (m.in. SZBI) do 3.04.2027, pierwszy audyt podmiotów kluczowych do 3.04.2028',
+      'Poważny incydent zgłoś przez S46 do zespołu CSIRT dla swojej branży. Dopóki nie ogłosi gotowości, zgłoszenia przyjmuje zwykle CSIRT NASK, GOV lub MON. Od wykrycia incydentu masz 24 h na wczesne ostrzeżenie i 72 h na zgłoszenie. Na sprawozdanie końcowe masz miesiąc od zgłoszenia (art. 11 i 44 nowelizacji)',
+      'Kierownik odpowiada za wykonanie obowiązków, nawet jeśli zlecił je komuś innemu. Jeśli organizacją kieruje kilka osób i nie wskazały, kto odpowiada za te zadania, odpowiadają wszystkie (art. 8c KSC)',
+      'NIS2 określa, jak wysokie kary muszą móc nakładać państwa UE (art. 34). Dla podmiotów kluczowych górny limit musi wynosić co najmniej 10 mln EUR lub 2% światowego obrotu, a dla ważnych 7 mln EUR lub 1,4%. W Polsce procent liczy się od przychodów z działalności gospodarczej (art. 73 KSC). Większość kar można nakładać od 3.04.2028 (art. 35 nowelizacji). Wyjątkiem jest kara do 100 mln zł z art. 73 ust. 5, którą można nałożyć wcześniej',
+      'Jeśli organizacja spełniała kryteria 3.04.2026, gdy zmieniła się ustawa, termin na rejestrację minął 3.10.2026. Do 3.04.2027 trzeba wykonać obowiązki, w tym wprowadzić zasady ochrony informacji (SZBI). Podmioty kluczowe muszą przejść pierwszy audyt do 3.04.2028',
       'Firma, która przegapiła rejestrację, nadal powinna złożyć wniosek. Organ może też wpisać ją do wykazu sam i wezwać do uzupełnienia danych (art. 7j KSC)'
     ],
     compare: {
@@ -29,8 +29,8 @@ export const REGULATIONS = [
       sinceNote: 'KSC 2.0 w Polsce. Kto spełniał kryteria tego dnia, miał czas na rejestrację do 3.10.2026, a na wdrożenie obowiązków ma do 3.04.2027',
       incident: 'poważne incydenty, przez system S46 do CSIRT sektorowego',
       times: ['24 h ostrzeżenie', '72 h zgłoszenie', '1 mies. sprawozdanie końcowe'],
-      incidentNote: '24 h i 72 h liczy się od wykrycia incydentu. Dopóki CSIRT sektorowy nie ogłosi gotowości, zgłoszenia przyjmuje zwykle CSIRT NASK, GOV lub MON (art. 44 nowelizacji). Podmiot ważny, który jest podmiotem publicznym, nie składa wczesnego ostrzeżenia ani sprawozdań (art. 12c).',
-      fines: 'Polska KSC, art. 73: podmioty kluczowe do 10 mln EUR lub 2% przychodów z działalności gospodarczej (wyższa kwota), ważne do 7 mln EUR lub 1,4% tych przychodów. W szczególnych przypadkach do 100 mln zł. Kierownik: do 300% wynagrodzenia; dla podmiotów publicznych odrębne zasady w art. 73a. Większość tych kar można nałożyć dopiero od 3.04.2028, ale kary do 100 mln zł odroczenie nie obejmuje. To skrót, nie pełny katalog sankcji.'
+      incidentNote: 'Oba terminy (24 h i 72 h) licz od wykrycia incydentu. Zanim zespół CSIRT dla Twojej branży ogłosi gotowość, zgłoszenia przyjmuje zwykle CSIRT NASK, GOV lub MON (art. 44 nowelizacji). Jeśli instytucja publiczna należy do grupy podmiotów ważnych, wysyła zgłoszenie, ale nie wysyła wczesnego ostrzeżenia ani sprawozdań (art. 12c).',
+      fines: 'W Polsce limit kary dla podmiotu kluczowego to wyższa z dwóch kwot: 10 mln EUR lub 2% przychodów z działalności gospodarczej. Dla podmiotu ważnego to 7 mln EUR lub 1,4% takich przychodów (art. 73 KSC). Kierownikowi grozi kara do 300% wynagrodzenia. Dla podmiotów publicznych obowiązują osobne zasady (art. 73a). Większość kar można nakładać od 3.04.2028. W szczególnych przypadkach kara do 100 mln zł jest możliwa wcześniej. To tylko wybrane kary.'
     }
   },
   {
@@ -45,7 +45,7 @@ export const REGULATIONS = [
       'Stosowane od 17 stycznia 2025 roku; weszło w życie 16 stycznia 2023 roku, więc sektor miał dwa lata na przygotowanie',
       'Dotyczy też dostawców ICT: kluczowi dostawcy (np. chmury dla banków) podlegają nadzorowi ESA',
       'Filar 1: Zarządzanie ryzykiem ICT – polityki, procedury, ład zarządczy, aktualizacje i szyfrowanie',
-      'Filar 2: Zarządzanie incydentami – klasyfikacja i zgłaszanie poważnych incydentów do KNF: wstępne powiadomienie w 4 h od sklasyfikowania incydentu jako poważny (najpóźniej 24 h od powzięcia wiedzy o nim), sprawozdanie śródokresowe w 72 h od powiadomienia, sprawozdanie końcowe w ciągu miesiąca od śródokresowego',
+      'Filar 2: Zgłaszanie incydentów. Instytucja ocenia, czy incydent jest poważny. Jeśli tak, ma 4 h od tej decyzji na powiadomienie KNF. Zwykle obowiązuje też limit 24 h od chwili, gdy dowiedziała się o incydencie. Sprawozdanie śródokresowe wysyła w ciągu 72 h od powiadomienia, a końcowe w ciągu miesiąca od ostatniego sprawozdania śródokresowego',
       'Filar 3: Testowanie odporności – regularne testy, a dla instytucji wyznaczonych przez nadzór także testy zaawansowane (TLPT)',
       'Filar 4: Ryzyko dostawców ICT – rejestr umów, ocena koncentracji, plany wyjścia, klauzule umowne',
       'Filar 5: Wymiana informacji – udział w strukturach wymiany informacji o zagrożeniach',
@@ -92,14 +92,14 @@ export const REGULATIONS = [
     scope: 'Dobrowolna, dla organizacji z każdej branży i każdej wielkości. Certyfikacja jest popularna w IT, finansach, administracji i ochronie zdrowia.',
     topic: 'System Zarządzania Bezpieczeństwem Informacji (ISMS), czyli całościowe ramy zarządzania bezpieczeństwem.',
     legalForm: 'Norma międzynarodowa ISO/IEC 27001:2022. Nieobowiązkowa, ale wielu klientów i partnerów wymaga certyfikacji. Punkt odniesienia dla SZBI wymaganego przez NIS2.',
-    description: 'ISO/IEC 27001 to najszerzej uznawana certyfikacja systemu zarządzania bezpieczeństwem informacji. Wymaga udokumentowanego ISMS, zarządzania ryzykiem, wdrożenia kontroli z Załącznika A (93 kontrole w wersji 2022) i regularnych audytów zewnętrznych. Certyfikat pomaga zebrać dowody dla NIS2/KSC, ale nie zastępuje sprawdzenia wymagań ustawy.',
+    description: 'ISO/IEC 27001 opisuje, jak firma ma chronić informacje. Firma zapisuje swoje zasady, ocenia ryzyko i dobiera zabezpieczenia. Załącznik A do normy z 2022 roku zawiera 93 zabezpieczenia, z którymi firma porównuje swój wybór. Aby utrzymać certyfikat, regularnie przechodzi zewnętrzne audyty. Ich wyniki pomagają wykazać, które wymagania NIS2 i KSC firma już spełnia. Pozostałe trzeba sprawdzić osobno.',
     keyFacts: [
       'ISO/IEC 27001:2022 to aktualna wersja normy; Załącznik A (Annex A) zawiera 93 kontrole w 4 obszarach',
       'Oparta na cyklu PDCA: Plan (zaplanuj) → Do (wdróż) → Check (sprawdź) → Act (popraw)',
       'Wymagania: kontekst organizacji, przywództwo, planowanie (ryzyko i szanse), wsparcie, operacje, ocena wyników, doskonalenie',
       'Certyfikacja: audyt przez akredytowaną jednostkę (np. Bureau Veritas, TÜV, DNV), recertyfikacja co 3 lata',
       'Uzupełnienie: ISO/IEC 27002 (dobre praktyki), 27005 (zarządzanie ryzykiem), 27017 (chmura), 27018 (dane osobowe)',
-      'Relacja z NIS2: wdrożony ISMS pokrywa dużą część wymagań NIS2/KSC, ale certyfikat nie oznacza automatycznie zgodności z ustawą',
+      'ISO 27001 pomaga spełnić wiele wymagań NIS2 i KSC. Sam certyfikat nie potwierdza zgodności z ustawą',
       'Koszty certyfikacji zależą od wielkości organizacji; dla MŚP zaczynają się od kilkudziesięciu tysięcy PLN'
     ],
     compare: {
@@ -159,7 +159,7 @@ export const TIMELINE_EVENTS = [
   {
     date: '2026-04-03',
     label: 'KSC 2.0 wchodzi w życie',
-    description: 'Polska ustawa o KSC 2.0 (implementacja NIS2) wchodzi w życie. Podmioty, które spełniały kryteria tego dnia, dostały 12 miesięcy na wdrożenie obowiązków i osobny termin na wpis do wykazu podmiotów kluczowych i ważnych.',
+    description: 'W Polsce zaczynają obowiązywać zmiany w ustawie o KSC, które wprowadzają zasady NIS2. Organizacje, które tego dnia spełniały kryteria, dostały 12 miesięcy na wykonanie obowiązków. Na wpis do wykazu podmiotów kluczowych i ważnych wyznaczono osobny termin.',
     regulation: 'nis2',
     source: 'ksc',
     important: true
@@ -167,7 +167,7 @@ export const TIMELINE_EVENTS = [
   {
     date: '2026-10-03',
     label: 'KSC – termin rejestracji',
-    description: 'Podmioty kluczowe i ważne spełniające kryteria w dniu wejścia nowelizacji w życie miały do tego dnia złożyć wniosek o wpis do wykazu. Jeśli firma tego nie zrobiła, powinna złożyć wniosek jak najszybciej: organ może wpisać ją sam i wezwać do uzupełnienia danych. Firma, która spełni kryteria później, ma na wniosek 6 miesięcy.',
+    description: 'To był termin na złożenie wniosku o wpis do wykazu dla organizacji, które spełniały kryteria już 3.04.2026. Jeśli Twoja firma nie złożyła wniosku, zrób to jak najszybciej. Urząd może sam wpisać firmę i wezwać ją do uzupełnienia danych. Firma, która spełni kryteria później, ma na wniosek 6 miesięcy.',
     regulation: 'nis2',
     source: 'ksc',
     important: true
@@ -211,7 +211,7 @@ export const DORA_PILLARS = [
     id: 'incident-management',
     name: 'Incydenty',
     description: 'Kto ocenia zdarzenie i zgłasza je, gdy jest to wymagane?',
-    detail: 'Instytucje muszą wdrożyć procesy zarządzania incydentami ICT: wykrywanie, klasyfikację (poważne vs. inne), eskalację i zgłaszanie. Poważne incydenty zgłasza się do właściwego organu nadzoru (w Polsce KNF): wstępne powiadomienie w 4 h od sklasyfikowania incydentu jako poważny (najpóźniej 24 h od powzięcia wiedzy o nim), sprawozdanie śródokresowe w 72 h od powiadomienia, sprawozdanie końcowe w ciągu miesiąca od śródokresowego. DORA przewiduje też dobrowolne zgłaszanie cyberzagrożeń, które nie spowodowały jeszcze incydentu.'
+    detail: 'Instytucja ustala, kto wykrywa incydenty, ocenia ich skutki i alarmuje osoby odpowiedzialne. Jeśli incydent jest poważny, trzeba go zgłosić. Instytucja powiadamia KNF jak najszybciej. Ma na to 4 h od uznania incydentu za poważny, ale nie więcej niż 24 h od chwili, gdy się o nim dowiedziała. Jeśli uzna go za poważny dopiero po upływie 24 h, ma 4 h od tej decyzji. Na sprawozdanie śródokresowe ma 72 h od powiadomienia, a na końcowe miesiąc od ostatniego sprawozdania śródokresowego. Może też dobrowolnie zgłosić samo zagrożenie.'
   },
   {
     id: 'testing',
@@ -246,7 +246,7 @@ export const OBLIGATIONS_NIS2 = [
     id: 'incident-handling',
     name: 'Reagowanie',
     description: 'Kto wykrywa problem i zgłasza poważny incydent właściwemu zespołowi?',
-    detail: 'Podmiot musi wdrożyć procesy zarządzania incydentami i zgłaszać poważne incydenty przez system S46 do właściwego CSIRT: wczesne ostrzeżenie bez zbędnej zwłoki, najpóźniej w 24 h od wykrycia poważnego incydentu, zgłoszenie w 72 h od wykrycia, sprawozdanie końcowe w ciągu miesiąca od zgłoszenia. „Poważny incydent” to taki, który zakłóca lub może zakłócić świadczenie usług. KSC definiuje kryteria klasyfikacji. Za niezgłoszenie grożą kary administracyjne.'
+    detail: 'Ustal, kto w firmie reaguje na incydenty i kto je zgłasza. Jeśli usługa przestaje działać lub jest zagrożona, sprawdź w ustawie o KSC, czy incydent jest poważny. Jeśli tak, wyślij przez S46 wczesne ostrzeżenie do właściwego CSIRT bez zbędnej zwłoki, najpóźniej w ciągu 24 h od wykrycia. Na zgłoszenie masz 72 h od wykrycia, a na sprawozdanie końcowe miesiąc od zgłoszenia. Za brak zgłoszenia grozi kara.'
   },
   {
     id: 'supply-chain',
@@ -258,7 +258,7 @@ export const OBLIGATIONS_NIS2 = [
     id: 'governance',
     name: 'Nadzór zarządu',
     description: 'Jak zarząd zatwierdza działania i sprawdza ich skuteczność?',
-    detail: 'NIS2 przełamuje zasadę, że cyberbezpieczeństwo to „sprawa IT”. Zarząd musi: zatwierdzać środki zarządzania ryzykiem cyberbezpieczeństwa, regularnie szkolić się z cyberbezpieczeństwa, monitorować realizację polityk bezpieczeństwa. W KSC odpowiada kierownik podmiotu, także gdy zlecił zadania komuś innemu, i może dostać karę do 300% wynagrodzenia. Ten mechanizm ma wymusić faktyczne zaangażowanie kadry kierowniczej zamiast przerzucania tematu na CISO.'
+    detail: 'Zarząd zatwierdza zabezpieczenia, regularnie się szkoli i sprawdza, czy firma przestrzega ustalonych zasad. Zlecenie tych zadań zespołowi IT nie zwalnia kierownika z odpowiedzialności. Według ustawy o KSC kierownikowi może grozić kara do 300% wynagrodzenia.'
   },
 ];
 
