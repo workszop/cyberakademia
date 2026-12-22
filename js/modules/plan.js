@@ -28,7 +28,7 @@ const STEP_SOURCES = {
   2: [['kscAct', 'KSC']],
   3: [['kscAct', 'KSC'], ['dora', 'DORA']],
   4: [['ksc', 'Harmonogram KSC']],
-  5: [['nis2', 'NIS2: art. 23'], ['doraReporting', 'DORA: terminy zgłoszeń']],
+  5: [['kscReporting', 'KSC: art. 11 i 44'], ['doraReporting', 'DORA: terminy zgłoszeń']],
   6: [['kscAct', 'KSC'], ['dora', 'DORA']],
   7: [['ksc', 'Harmonogram KSC'], ['dora', 'DORA']],
 };

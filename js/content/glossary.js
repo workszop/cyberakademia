@@ -51,7 +51,7 @@ export const GLOSSARY = {
     full: 'Computer Security Incident Response Team',
     meaning: 'zespół reagowania na incydenty bezpieczeństwa',
     short: 'Zespół przyjmujący zgłoszenia i pomagający reagować na incydenty.',
-    long: 'CSIRT (Computer Security Incident Response Team) to zespół zajmujący się przyjmowaniem zgłoszeń o incydentach, ich analizą i koordynowaniem reagowania. Dyrektywa NIS2 i ustawa o KSC posługują się tym terminem w odniesieniu do krajowych struktur (CSIRT NASK, CSIRT GOV, CSIRT MON). Organizacje objęte KSC muszą zgłaszać poważne incydenty do właściwego CSIRT.'
+    long: 'CSIRT (Computer Security Incident Response Team) to zespół zajmujący się przyjmowaniem zgłoszeń o incydentach, ich analizą i koordynowaniem reagowania. Dyrektywa NIS2 i ustawa o KSC posługują się tym terminem w odniesieniu do krajowych struktur (CSIRT NASK, CSIRT GOV, CSIRT MON). Organizacje objęte KSC zgłaszają poważne incydenty do CSIRT sektorowego, a dopóki ten nie ogłosi gotowości, zwykle do CSIRT NASK, GOV lub MON.'
   },
   DLP: {
     full: 'Data Loss Prevention',
@@ -129,13 +129,13 @@ export const GLOSSARY = {
     full: 'Krajowy System Cyberbezpieczeństwa',
     meaning: 'polskie obowiązki cyberbezpieczeństwa',
     short: 'Polska ustawa określająca obowiązki cyberbezpieczeństwa wybranych organizacji.',
-    long: 'KSC (Krajowy System Cyberbezpieczeństwa) to polska ustawa implementująca dyrektywę NIS2. Nowelizacja KSC 2.0 weszła w życie 3 kwietnia 2026 roku. Ustawa dzieli podmioty na kluczowe i ważne, nakłada obowiązki wdrożenia SZBI, szacowania ryzyka, zgłaszania incydentów do CSIRT oraz audytów (podmioty kluczowe co najmniej raz na 3 lata). Za naruszenia grożą kary do 10 mln EUR lub 2% przychodów (podmioty kluczowe) i do 7 mln EUR lub 1,4% przychodów (podmioty ważne).'
+    long: 'KSC (Krajowy System Cyberbezpieczeństwa) to polska ustawa implementująca dyrektywę NIS2. Nowelizacja KSC 2.0 weszła w życie 3 kwietnia 2026 roku. Ustawa dzieli podmioty na kluczowe i ważne, nakłada obowiązki wdrożenia SZBI, szacowania ryzyka, zgłaszania incydentów do CSIRT oraz audytów (podmioty kluczowe co najmniej raz na 3 lata). Większość kar można nakładać od 3 kwietnia 2028 roku: do 10 mln EUR lub 2% przychodów (podmioty kluczowe) i do 7 mln EUR lub 1,4% przychodów (podmioty ważne).'
   },
   MFA: {
     full: 'Multi-Factor Authentication',
     meaning: 'dodatkowe potwierdzenie logowania',
     short: 'Logowanie wymaga hasła i dodatkowego potwierdzenia.',
-    long: 'MFA (Multi-Factor Authentication) wymaga potwierdzenia tożsamości co najmniej dwoma różnymi czynnikami: coś, co wiesz (hasło), coś, co masz (telefon, token), coś, czym jesteś (biometria). Potocznie mówi się też o uwierzytelnianiu dwuskładnikowym (2FA) albo weryfikacji dwuetapowej. Czynniki muszą być różnego rodzaju: dwa hasła to nadal jeden czynnik. MFA to jedna z najskuteczniejszych i najtańszych kontroli bezpieczeństwa: mocno ogranicza skuteczność ataków na konta z użyciem wykradzionych haseł. Wymagają go NIS2, DORA i standardy branżowe.'
+    long: 'MFA (Multi-Factor Authentication) wymaga potwierdzenia tożsamości co najmniej dwoma różnymi czynnikami: coś, co wiesz (hasło), coś, co masz (telefon, token), coś, czym jesteś (biometria). Potocznie mówi się też o uwierzytelnianiu dwuskładnikowym (2FA) albo weryfikacji dwuetapowej. Czynniki muszą być różnego rodzaju: dwa hasła to nadal jeden czynnik. MFA to jedna z najskuteczniejszych i najtańszych kontroli bezpieczeństwa: mocno ogranicza skuteczność ataków na konta z użyciem wykradzionych haseł. Ustawa o KSC wymaga go w stosownych przypadkach, a DORA mówi o silnych mechanizmach uwierzytelniania.'
   },
   MSSP: {
     full: 'Managed Security Service Provider',
@@ -195,13 +195,13 @@ export const GLOSSARY = {
     full: 'Threat-Led Penetration Testing',
     meaning: 'testy penetracyjne oparte na analizie zagrożeń',
     short: 'Rozbudowany test odporności na atak, wymagany dla części instytucji finansowych.',
-    long: 'TLPT (Threat-Led Penetration Testing) to zaawansowana forma testu penetracyjnego, w której scenariusze ataków są oparte na aktualnym wywiadzie o zagrożeniach (threat intelligence) specyficznych dla testowanej organizacji i sektora. DORA wymaga, by największe instytucje finansowe przeprowadzały TLPT co 3 lata. W UE obowiązuje standard TIBER-EU. Test angażuje red team (atakujący) i blue team (obrońcy).'
+    long: 'TLPT (Threat-Led Penetration Testing) to zaawansowana forma testu penetracyjnego, w której scenariusze ataków są oparte na aktualnym wywiadzie o zagrożeniach (threat intelligence) specyficznych dla testowanej organizacji i sektora. DORA wymaga TLPT co najmniej raz na 3 lata od instytucji wyznaczonych przez nadzór. Metodyka opiera się na ramach TIBER-EU. Test angażuje red team (atakujący) i blue team (obrońcy).'
   },
   WAF: {
     full: 'Web Application Firewall',
     meaning: 'zapora aplikacji webowych',
     short: 'Filtr chroniący aplikację internetową przed typowymi atakami.',
-    long: 'WAF (Web Application Firewall) to wyspecjalizowana zapora, która stoi przed aplikacjami webowymi i chroni je przed atakami warstwy aplikacji: SQL injection, Cross-Site Scripting (XSS), CSRF i innymi. Analizuje ruch HTTP/HTTPS i blokuje złośliwe żądania. WAF może być sprzętowy, programowy lub chmurowy (np. AWS WAF, Cloudflare WAF, F5). Wymagany dla aplikacji przetwarzających dane wrażliwe.'
+    long: 'WAF (Web Application Firewall) to wyspecjalizowana zapora, która stoi przed aplikacjami webowymi i chroni je przed atakami warstwy aplikacji: SQL injection, Cross-Site Scripting (XSS), CSRF i innymi. Analizuje ruch HTTP/HTTPS i blokuje złośliwe żądania. WAF może być sprzętowy, programowy lub chmurowy (np. AWS WAF, Cloudflare WAF, F5). Nie zastępuje usuwania błędów w samej aplikacji.'
   },
   NGFW: {
     full: 'Next-Generation Firewall',
@@ -220,6 +220,12 @@ export const GLOSSARY = {
     meaning: 'technologie informacyjno-komunikacyjne',
     short: 'Technologie informatyczne i telekomunikacyjne używane przez organizację.',
     long: 'ICT (Information and Communication Technologies) to wszystkie technologie służące do przetwarzania i przesyłania informacji: sprzęt, oprogramowanie, sieci, usługi chmurowe i telekomunikacyjne. DORA używa pojęcia „ryzyko ICT” i nakłada na podmioty finansowe obowiązki zarządzania nim, w tym ryzykiem związanym z zewnętrznymi dostawcami usług ICT.'
+  },
+  S46: {
+    full: 'System teleinformatyczny S46',
+    meaning: 'system do zgłaszania incydentów',
+    short: 'Państwowy system, przez który firmy objęte KSC zgłaszają incydenty.',
+    long: 'S46 to system teleinformatyczny opisany w art. 46 ustawy o KSC. Podmioty kluczowe i ważne składają w nim wniosek o wpis do wykazu, a także wczesne ostrzeżenia, zgłoszenia i sprawozdania dotyczące poważnych incydentów. Dostęp warto przygotować przed incydentem, a nie w jego trakcie.'
   },
   SZBI: {
     full: 'System Zarządzania Bezpieczeństwem Informacji',
@@ -315,7 +321,7 @@ export const GLOSSARY = {
     full: 'Domain-based Message Authentication, Reporting and Conformance',
     meaning: 'reguła postępowania z pocztą, która nie przechodzi SPF i DKIM',
     short: 'Ustawienie domeny mówiące, co zrobić z podejrzaną wiadomością e-mail.',
-    long: 'DMARC (Domain-based Message Authentication, Reporting and Conformance) łączy wyniki SPF i DKIM z adresem nadawcy widocznym dla użytkownika. Właściciel domeny ustala, co robić z wiadomościami, które nie przechodzą testów: przepuścić, przenieść do spamu albo odrzucić, i dostaje raporty o próbach podszycia. Opisuje go RFC 7489.'
+    long: 'DMARC (Domain-based Message Authentication, Reporting and Conformance) łączy wyniki SPF i DKIM z adresem nadawcy widocznym dla użytkownika. Właściciel domeny ustala, co robić z wiadomościami, które nie przechodzą testów: przepuścić, przenieść do spamu albo odrzucić, i dostaje raporty o próbach podszycia. Opisuje go RFC 9989 z maja 2026 roku.'
   },
   AiTM: {
     full: 'Adversary-in-the-Middle',
@@ -369,7 +375,7 @@ export const GLOSSARY = {
     full: 'International Organization for Standardization',
     meaning: 'Międzynarodowa Organizacja Normalizacyjna',
     short: 'Organizacja tworząca normy, w tym normy bezpieczeństwa informacji.',
-    long: 'ISO (International Organization for Standardization) to globalna organizacja opracowująca normy techniczne. W cyberbezpieczeństwie najważniejsza jest rodzina ISO/IEC 27000: norma 27001 (wymagania dla ISMS), 27002 (dobre praktyki kontroli), 27005 (zarządzanie ryzykiem). Certyfikacja ISO/IEC 27001 to jedyna powszechnie uznawana certyfikacja systemu zarządzania bezpieczeństwem informacji. Wymaga audytu przeprowadzonego przez akredytowaną jednostkę certyfikującą.'
+    long: 'ISO (International Organization for Standardization) to globalna organizacja opracowująca normy techniczne. W cyberbezpieczeństwie najważniejsza jest rodzina ISO/IEC 27000: norma 27001 (wymagania dla ISMS), 27002 (dobre praktyki kontroli), 27005 (zarządzanie ryzykiem). Certyfikacja ISO/IEC 27001 to najszerzej uznawana certyfikacja systemu zarządzania bezpieczeństwem informacji. Wymaga audytu przeprowadzonego przez akredytowaną jednostkę certyfikującą.'
   },
 };
 
@@ -393,7 +399,7 @@ const TERM_GROUPS = {
   IPS: 'technologia', ISMS: 'zarządzanie', MSSP: 'role', NIST: 'standardy',
   CSF: 'standardy', GDPR: 'regulacje', SIEM: 'technologia', SOAR: 'technologia',
   TLPT: 'testy', WAF: 'technologia', NGFW: 'technologia', ICT: 'technologia',
-  SZBI: 'zarządzanie', KNF: 'regulacje', UODO: 'regulacje', DPIA: 'regulacje',
+  S46: 'regulacje', SZBI: 'zarządzanie', KNF: 'regulacje', UODO: 'regulacje', DPIA: 'regulacje',
   SLA: 'dostawcy', ZTNA: 'logowanie', MTTD: 'metryki', MTTR: 'metryki',
   PaaS: 'chmura', SaaS: 'chmura', SPF: 'poczta', DKIM: 'poczta', DMARC: 'poczta',
   AiTM: 'logowanie', SBOM: 'dostawcy', OT: 'technologia', ICS: 'technologia', ISO: 'standardy',

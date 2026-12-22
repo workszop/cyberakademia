@@ -10,16 +10,16 @@ export const ROLES = [
     id: 'zarzad',
     name: 'Zarząd / rada nadzorcza',
     summary: 'Ustala kierunek, akceptuje ryzyko i zapewnia zasoby.',
-    responsibility: 'Zatwierdzanie strategii i polityk cyberbezpieczeństwa, nadzór nad programem bezpieczeństwa, zatwierdzanie apetytu na ryzyko, zapewnienie zasobów. NIS2 i DORA wprost nakładają na zarząd odpowiedzialność osobistą za cyberbezpieczeństwo organizacji.',
+    responsibility: 'Zatwierdzanie strategii i polityk cyberbezpieczeństwa, nadzór nad programem bezpieczeństwa, zatwierdzanie apetytu na ryzyko, zapewnienie zasobów. NIS2 i KSC przypisują odpowiedzialność kierownictwu, a DORA mówi o „ostatecznej odpowiedzialności” organu zarządzającego za ryzyko ICT. Prawo krajowe pozwala karać także konkretne osoby.',
     reports_to: null,
     keyActions: [
       'Zatwierdza politykę bezpieczeństwa informacji',
       'Określa apetyt na ryzyko cyberbezpieczeństwa',
       'Zapewnia budżet na bezpieczeństwo',
       'Odbiera regularne raporty od CISO',
-      'Odpowiada osobiście za naruszenia (NIS2/DORA)'
+      'Ponosi odpowiedzialność za wykonanie obowiązków (KSC/DORA)'
     ],
-    trap: '„To sprawa IT – my nie musimy się tym zajmować”. NIS2 i DORA wprost nakładają odpowiedzialność osobistą na zarząd!'
+    trap: '„To sprawa IT – my nie musimy się tym zajmować”. Zlecenie zadań działowi IT nie zdejmuje odpowiedzialności z zarządu (art. 8c KSC, art. 5 DORA).'
   },
   {
     id: 'ciso',
@@ -240,7 +240,7 @@ export const IR_PHASES = [
     summary: 'Sprawdź, co wywołało alarm i czy trzeba to zgłosić.',
     description: 'Identyfikacja potencjalnego incydentu przez SIEM, EDR, użytkownika lub zewnętrzne zgłoszenie.',
     detail: 'Incydent może zostać wykryty przez: alert SIEM/EDR, zgłoszenie pracownika, kontakt z CSIRT, artykuł w mediach, komunikat dostawcy. Liczy się czas wykrycia (MTTD – Mean Time to Detect). Po wykryciu następuje wstępna ocena: czy to prawdziwy incydent, czy false positive? Im szybsze wykrycie, tym mniejsze szkody. Przy APT od kompromitacji do wykrycia wciąż mijają zwykle tygodnie lub miesiące.',
-    regulatoryLink: 'NIS2/KSC: wczesne ostrzeżenie do CSIRT w 24 h od powzięcia wiedzy o poważnym incydencie. DORA: wstępne powiadomienie KNF w 4 h od sklasyfikowania incydentu jako poważny, najpóźniej 24 h od powzięcia wiedzy o nim.'
+    regulatoryLink: 'NIS2/KSC: wczesne ostrzeżenie do CSIRT w 24 h od wykrycia poważnego incydentu. DORA: wstępne powiadomienie KNF w 4 h od sklasyfikowania incydentu jako poważny, najpóźniej 24 h od powzięcia wiedzy o nim.'
   },
   {
     id: 'analysis',
@@ -255,7 +255,7 @@ export const IR_PHASES = [
     name: 'Powstrzymanie',
     summary: 'Ogranicz rozprzestrzenianie ataku, nie tracąc potrzebnych śladów i ciągłości działania.',
     description: 'Ograniczenie zasięgu incydentu: izolacja zainfekowanych systemów, blokowanie ataków.',
-    detail: 'Celem jest zatrzymanie rozprzestrzeniania się ataku, w miarę możliwości bez całkowitego wyłączania systemów. Containment krótkoterminowy: izolacja sieci/systemów (EDR: isolate host), zmiana haseł, blokowanie złośliwych IP/domen. Długoterminowy: segmentacja, hardening dostępów. Przed izolacją trzeba zabezpieczyć dowody forensyczne (memory dump, logi). Bezpieczeństwo trzeba tu wyważyć z ciągłością działania.',
+    detail: 'Celem jest zatrzymanie rozprzestrzeniania się ataku, w miarę możliwości bez całkowitego wyłączania systemów. Containment krótkoterminowy: izolacja sieci/systemów (EDR: isolate host), zmiana haseł, blokowanie złośliwych IP/domen. Długoterminowy: segmentacja, hardening dostępów. Gdy atak się rozprzestrzenia, najpierw odłącz system od sieci, ale nie wyłączaj zasilania: ślady w pamięci zostaną do zabezpieczenia. Potem zbierz dowody (zrzut pamięci, logi). Bezpieczeństwo trzeba tu wyważyć z ciągłością działania.',
     regulatoryLink: null
   },
   {
@@ -310,7 +310,7 @@ export const PROCESSES = [
     name: 'Informacje o zagrożeniach',
     summary: 'Zbieraj informacje o zagrożeniach i wykorzystuj je do lepszej ochrony.',
     description: 'Zbieranie i praktyczne wykorzystanie wiedzy o aktualnych zagrożeniach, aktorach i technikach ataków.',
-    fullDescription: 'TI dzieli się na: (1) strategiczną: raporty o trendach, profile grup APT, dla zarządu/CISO; (2) taktyczną: informacje o kampaniach ataków dla managera SOC; (3) operacyjną: IoC (IP, domeny, hashe), TTPs dla analityków; (4) techniczną: szczegóły techniczne eksploitów dla L3. Źródła TI: OSINT (MITRE ATT&CK, VirusTotal), komercyjne feedy, ISAC (branżowe centra wymiany), CSIRT. TI zasila SIEM/SOAR, co pozwala proaktywnie blokować zagrożenia i ukierunkować threat hunting.',
+    fullDescription: 'TI dzieli się na: (1) strategiczną: raporty o trendach, profile grup APT, dla zarządu/CISO; (2) operacyjną: informacje o konkretnych kampaniach i ich sprawcach, dla managera SOC; (3) taktyczną: techniki i sposoby działania napastników (TTPs), dla analityków; (4) techniczną: wskaźniki ataku (IoC: adresy IP, domeny, hashe plików), dla narzędzi i analityków. Źródła TI: OSINT (MITRE ATT&CK, VirusTotal), komercyjne feedy, ISAC (branżowe centra wymiany), CSIRT. TI zasila SIEM/SOAR, co pozwala proaktywnie blokować zagrożenia i ukierunkować threat hunting.',
     regulatoryReq: 'DORA: wymiana informacji o zagrożeniach to jeden z 5 filarów. NIS2: zachęca do udziału w strukturach wymiany.',
     keyMetrics: ['Liczba nowych IoC wdrożonych', 'True positive rate TI feedów', 'Czas od publikacji TI do wdrożenia blokad', 'Zagrożenia zidentyfikowane proaktywnie (przed alertem SIEM)']
   },
@@ -319,7 +319,7 @@ export const PROCESSES = [
     name: 'Praca w czasie awarii i powrót usług',
     summary: 'Ustal, jak utrzymać najważniejsze usługi i jak odtworzyć systemy po awarii.',
     description: 'Business Continuity Plan i Disaster Recovery Plan: jak utrzymać działanie organizacji po poważnych incydentach.',
-    fullDescription: 'BCP (Business Continuity Plan) to szerszy plan ciągłości działania: określa, jak organizacja funkcjonuje w trakcie poważnych zakłóceń i po nich. DRP (Disaster Recovery Plan) to techniczna część BCP, skupiona na odtwarzaniu systemów IT. Najważniejsze elementy: BIA (Business Impact Analysis), czyli które procesy są krytyczne i w jakim czasie trzeba je odtworzyć; RTO (Recovery Time Objective), czyli maksymalny akceptowalny czas niedostępności; RPO (Recovery Point Objective), czyli maksymalna utrata danych (punkt, do którego wracamy). DRP trzeba regularnie testować: nieprzetestowany backup należy traktować jak niedziałający.',
+    fullDescription: 'BCP (Business Continuity Plan) to szerszy plan ciągłości działania: określa, jak organizacja funkcjonuje w trakcie poważnych zakłóceń i po nich. DRP (Disaster Recovery Plan) to techniczna część BCP, skupiona na odtwarzaniu systemów IT. Najważniejsze elementy: BIA (Business Impact Analysis), czyli które procesy są krytyczne i w jakim czasie trzeba je odtworzyć; RTO (Recovery Time Objective), czyli maksymalny akceptowalny czas niedostępności; RPO (Recovery Point Objective), czyli maksymalna utrata danych (punkt, do którego wracamy). DRP trzeba regularnie testować: kopię bez testu odtwarzania należy traktować jak niedziałający.',
     regulatoryReq: 'NIS2/KSC: BCP/DRP jako obowiązkowy element SZBI. DORA: plany ciągłości działania ICT jako element filaru zarządzania ryzykiem. ISO 27001: kontrole z załącznika A dotyczące ciągłości działania.',
     keyMetrics: ['RTO – Recovery Time Objective', 'RPO – Recovery Point Objective', 'Częstotliwość testów BCP/DRP', 'Wyniki ostatniego testu odtwarzania', 'Pokrycie systemów krytycznych planami DR']
   },
@@ -333,9 +333,9 @@ export const GOVERNANCE_FRAMEWORKS = [
     name: 'ISO/IEC 27001',
     summary: 'Formalny system zarządzania bezpieczeństwem informacji, także z możliwością certyfikacji.',
     useCaseShort: 'Gdy potrzebujesz uporządkowanego systemu pracy i zewnętrznego potwierdzenia.',
-    description: 'Międzynarodowa norma systemu zarządzania bezpieczeństwem informacji (ISMS). Jedyna powszechna certyfikacja SZBI.',
-    useCase: 'Dla organizacji, które chcą uporządkować zarządzanie bezpieczeństwem i potwierdzić je certyfikatem akceptowanym przez klientów, partnerów i regulatorów. Dobry punkt startowy dla SZBI wymaganego przez NIS2/KSC.',
-    relation: 'Wdrożony ISMS według ISO 27001 pokrywa znaczną część wymagań NIS2/KSC. Organy nadzorcze mogą uznać certyfikację za dowód spełnienia wymagań. Normę uzupełniają ISO 27002 (kontrole), 27005 (ryzyko), 27017/27018 (chmura/dane osobowe).',
+    description: 'Międzynarodowa norma systemu zarządzania bezpieczeństwem informacji (ISMS). Najszerzej uznawana certyfikacja SZBI.',
+    useCase: 'Dla organizacji, które chcą uporządkować zarządzanie bezpieczeństwem i potwierdzić je certyfikatem rozpoznawanym przez klientów i partnerów. Dobry punkt startowy dla SZBI wymaganego przez NIS2/KSC.',
+    relation: 'Wdrożony ISMS według ISO 27001 pokrywa znaczną część wymagań NIS2/KSC. Certyfikat nie zastępuje sprawdzenia wymagań ustawy. Normę uzupełniają ISO 27002 (kontrole), 27005 (ryzyko), 27017/27018 (chmura/dane osobowe).',
     strengths: ['Uporządkowane, całościowe podejście', 'Certyfikacja akceptowana globalnie', 'Ciągłe doskonalenie (PDCA)', 'Mocne zarządzanie ryzykiem']
   },
   {

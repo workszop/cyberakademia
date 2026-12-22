@@ -127,10 +127,10 @@ function renderLayers(meta) {
     summary: sc.description,
     detail: [
       flow(sc.attackChain),
-      el('div', {},
+      sc.blockedBy.length ? el('div', {},
         el('p', {}, el('b', {}, 'Zatrzymują lub ograniczają:')),
         chips(sc.blockedBy.map(id => layerById(id)).filter(Boolean).map(shortName)),
-      ),
+      ) : null,
       el('p', {}, sc.explanation),
     ],
   }));
@@ -313,7 +313,7 @@ function offensiveTable() {
       },
       {
         th: toolHead(tlpt.name, tlpt.full),
-        cells: [tlpt.description, 'DORA: co 3 lata dla instytucji istotnych, metodyka TIBER-EU.'],
+        cells: [tlpt.description, 'DORA: co najmniej raz na 3 lata dla instytucji wyznaczonych przez nadzór.'],
         detail: facts([
           { label: 'Jak działa', value: tlpt.detail },
           { label: 'TIBER-EU', value: tlpt.tiber },

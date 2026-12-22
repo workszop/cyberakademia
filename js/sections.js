@@ -456,7 +456,7 @@ export function layerStack(layers) {
         l.detail ? el('details', { class: 'step-more' }, el('summary', {}, l.detailLabel || 'Jak działa to zabezpieczenie?'), el('p', {}, l.detail)) : null,
       ),
       el('div', { class: 'ls-tags' },
-        l.blocks?.length ? el('div', { class: 'ls-tag-row ok' }, el('span', { class: 'ls-tag-label' }, 'Blokuje'), chips(l.blocks)) : null,
+        l.blocks?.length ? el('div', { class: 'ls-tag-row ok' }, el('span', { class: 'ls-tag-label' }, 'Ogranicza'), chips(l.blocks)) : null,
         l.notBlocks?.length ? el('div', { class: 'ls-tag-row no' }, el('span', { class: 'ls-tag-label' }, 'Nie blokuje'), chips(l.notBlocks)) : null,
       ),
     )),

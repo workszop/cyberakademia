@@ -162,7 +162,7 @@ export const RISK_POSITIONS = {
 };
 
 // ── Zegar zgłoszeń incydentu (2.2) ──────────────────────────────────────────
-// Terminy sprawdzone 21.12.2026 w tekstach: NIS2 art. 23 ust. 4, rozporządzenie
+// Terminy sprawdzone 22.12.2026 w tekstach: KSC art. 11, 12b i 44, rozporządzenie
 // delegowane 2025/301 art. 5, RODO art. 33 i 34. T+0 = wykrycie incydentu.
 
 export const CLOCK_SCENARIOS = [
@@ -175,7 +175,7 @@ export const CLOCK_SCENARIOS = [
   {
     id: 'szpital',
     label: 'Zaszyfrowane pliki w szpitalu',
-    assumption: 'Przykład: szpital objęty KSC jako podmiot kluczowy lub ważny. Atak zaszyfrował dane pacjentów. Przyjmujemy, że trzeba zgłosić zarówno incydent do CSIRT, jak i naruszenie danych do UODO.',
+    assumption: 'Przykład: szpital jest podmiotem kluczowym w rozumieniu KSC i wdrożył już obowiązki. Atak zaszyfrował dane pacjentów. Przyjmujemy, że trzeba zgłosić zarówno incydent do CSIRT, jak i naruszenie danych do UODO.',
     regimes: ['ksc', 'rodo'],
   },
   {
@@ -187,7 +187,7 @@ export const CLOCK_SCENARIOS = [
 ];
 
 export const CLOCK_NOTES = {
-  ksc: 'Jeśli incydent nadal trwa, zamiast sprawozdania końcowego złóż w terminie informację o postępach. Na końcowe sprawozdanie masz miesiąc od zakończenia obsługi incydentu.',
+  ksc: 'Zgłoszenia trafiają przez system S46 do CSIRT sektorowego. Dopóki ten nie ogłosi gotowości, przyjmuje je zwykle CSIRT NASK, GOV lub MON. Jeśli incydent nadal trwa, zamiast sprawozdania końcowego złóż w terminie informację o postępach. Na końcowe sprawozdanie masz miesiąc od zakończenia obsługi incydentu.',
   dora: 'W tym przykładzie bank klasyfikuje awarię w pierwszej dobie. Ma 4 h od klasyfikacji, ale nie więcej niż 24 h od powzięcia wiedzy o incydencie. Kolejne terminy zależą od chwili wysłania poprzedniego zgłoszenia.',
   rodo: 'Zakładamy, że naruszenie wymaga zgłoszenia. Zgłoś je bez zbędnej zwłoki. Po 72 h wyjaśnij też przyczynę opóźnienia. Osoby zagrożone powiadamia się osobno, gdy ryzyko dla ich praw lub wolności jest wysokie.',
 };

@@ -4,6 +4,8 @@ export const SOURCES = {
   original: { label: 'Przewodnik źródłowy (PDF, 9.06.2026)', url: './cyberbezpieczenstwo-w-organizacjach_2026_06_09.md.pdf' },
   ksc: { label: 'Ministerstwo Cyfryzacji: harmonogram KSC', url: 'https://www.gov.pl/web/cyfryzacja/nowelizacja-ustawy-o-krajowym-systemie-cyberbezpieczenstwa-zaczyna-obowiazywac' },
   kscAct: { label: 'KSC: nowelizacja, Dz.U. 2026 poz. 252', url: 'https://eli.gov.pl/eli/DU/2026/252/ogl/pol' },
+  kscReporting: { label: 'KSC: art. 11, 12c i 44, Dz.U. 2026 poz. 252', url: 'https://eli.gov.pl/eli/DU/2026/252/ogl/pol' },
+  kscScope: { label: 'KSC: art. 5 i załączniki, Dz.U. 2026 poz. 252', url: 'https://eli.gov.pl/eli/DU/2026/252/ogl/pol' },
   nis1: { label: 'NIS: dyrektywa 2016/1148', url: 'https://eur-lex.europa.eu/eli/dir/2016/1148/oj/pol' },
   nis2: { label: 'NIS2: art. 23 i 34', url: 'https://eur-lex.europa.eu/eli/dir/2022/2555/oj/pol' },
   dora: { label: 'DORA: rozporządzenie 2022/2554', url: 'https://eur-lex.europa.eu/eli/reg/2022/2554/oj/pol' },
@@ -15,7 +17,7 @@ export const SOURCES = {
   backup: { label: 'CISA: zasada 3-2-1 (PDF)', url: 'https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf' },
   cloudShared: { label: 'Microsoft Learn: podział odpowiedzialności w chmurze', url: 'https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility' },
   cisaMfa: { label: 'CISA: MFA odporne na phishing (PDF)', url: 'https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf' },
-  dmarc: { label: 'DMARC: RFC 7489', url: 'https://www.rfc-editor.org/rfc/rfc7489' },
+  dmarc: { label: 'DMARC: RFC 9989', url: 'https://www.rfc-editor.org/info/rfc9989' },
   owaspSecrets: { label: 'OWASP: zarządzanie sekretami', url: 'https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html' },
   nist80061: { label: 'NIST SP 800-61r3: reagowanie na incydenty', url: 'https://csrc.nist.gov/pubs/sp/800/61/r3/final' },
   nist800161: { label: 'NIST SP 800-161r1: ryzyko łańcucha dostaw', url: 'https://csrc.nist.gov/pubs/sp/800/161/r1/final' },
@@ -35,7 +37,7 @@ export const MODULE_NOTES = {
   regulacje: {
     takeaways: ['Które przepisy dotyczą naszej firmy i skąd to wiemy?', 'Kto sprawdzi, czy zdarzenie trzeba zgłosić, komu i w jakim terminie?'],
     sources: ['original', 'ksc', 'kscAct', 'nis2', 'dora', 'doraReporting', 'doraFines', 'rodo', 'rodoAct', 'iso'],
-    checked: 'Sprawdzenie punktowe 6.10.2026: harmonogram KSC i próg zgłaszania naruszeń RODO. Pozostała treść pochodzi z przewodnika i wskazanych aktów; nie przeszła pełnego przeglądu prawnego.',
+    checked: 'Sprawdzenie punktowe 22.12.2026: terminy i adresaci zgłoszeń KSC (art. 11, 12c, 44), odpowiedzialność kierownika (art. 8c), kary (art. 73 i 35 nowelizacji) oraz art. 5, 26 i 27 DORA. Pozostała treść pochodzi z przewodnika i wskazanych aktów; nie przeszła pełnego przeglądu prawnego.',
   },
   organizacja: {
     takeaways: ['Kto podejmuje decyzje po godzinach pracy?', 'Co poprawiliśmy po ostatnim ćwiczeniu?'],

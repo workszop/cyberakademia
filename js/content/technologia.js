@@ -11,9 +11,9 @@ export const DEFENSE_LAYERS = [
     name: 'MFA – dodatkowe potwierdzenie',
     category: 'tożsamość',
     description: 'Wymaga dodatkowego potwierdzenia poza hasłem, więc skradzione hasło zwykle nie wystarcza.',
-    detail: 'MFA (Multi-Factor Authentication) to jedna z najtańszych i najskuteczniejszych kontroli bezpieczeństwa. Nawet jeśli atakujący zna hasło (phishing, wyciek bazy), bez drugiego czynnika (kod SMS, aplikacja uwierzytelniająca albo klucz sprzętowy FIDO2) nie uzyska dostępu. Wymagają go NIS2, DORA i większość standardów branżowych.',
-    blocks: ['phishing', 'brute force', 'credential stuffing', 'ransomware'],
-    doesNotBlock: ['Ataków na sam drugi czynnik (SIM swapping, phishing w czasie rzeczywistym na kod OTP)']
+    detail: 'MFA (Multi-Factor Authentication) to jedna z najtańszych i najskuteczniejszych kontroli bezpieczeństwa. Nawet jeśli atakujący zna hasło (phishing, wyciek bazy), drugi czynnik (kod SMS, aplikacja uwierzytelniająca albo klucz sprzętowy FIDO2) zwykle go zatrzyma. Ustawa o KSC wymaga MFA w stosownych przypadkach.',
+    blocks: ['hasła z wycieków', 'zgadywanie haseł'],
+    doesNotBlock: ['Ataków na sam drugi czynnik (przejęcie numeru telefonu, fałszywa strona przechwytująca kod); przed taką stroną chroni klucz FIDO2 lub passkey']
   },
   {
     id: 'backup',
@@ -39,8 +39,8 @@ export const DEFENSE_LAYERS = [
     category: 'sieć',
     description: 'Filtruje ruch między internetem a firmą i blokuje niebezpieczne połączenia.',
     detail: 'NGFW (Next-Generation Firewall) łączy klasyczny firewall (filtracja pakietów, stateful inspection) z Deep Packet Inspection, systemem IPS (Intrusion Prevention System), identyfikacją aplikacji (a nie tylko portów), odszyfrowywaniem SSL/TLS, filtrowaniem URL i kategorii oraz sandboxingiem plików. NGFW jest „bramą” sieci: kontroluje, co wchodzi i wychodzi.',
-    blocks: ['ataki z zewnątrz', 'pobieranie malware', 'komunikacja z C2', 'DDoS'],
-    doesNotBlock: ['Zagrożeń wewnętrznych; ataków z zaszyfrowanym C2, jeśli nie odszyfrowuje SSL']
+    blocks: ['ataki z zewnątrz', 'pobieranie malware', 'komunikacja z C2'],
+    doesNotBlock: ['Dużych ataków DDoS, które zapychają łącze (tu pomaga operator lub CDN); zagrożeń wewnętrznych; ataków z zaszyfrowanym C2, jeśli nie odszyfrowuje SSL']
   },
   {
     id: 'waf',
@@ -134,7 +134,7 @@ export const ATTACK_SCENARIOS = [
       'Prosi o pilny, poufny przelew na nowe konto',
       'Presja czasu i poufności utrudnia weryfikację'
     ],
-    blockedBy: ['mfa', 'iam-layer', 'siem-layer'],
+    blockedBy: [],
     explanation: 'SPF/DKIM/DMARC blokuje podszywanie się pod prawdziwą domenę firmy, ale nie zatrzyma e-maila z domeny tylko podobnej, takiej jak firma-pl.com. MFA chroni przed odmianą tego ataku, w której przestępca przejmuje prawdziwą skrzynkę prezesa. Najważniejsza kontrola jest tu procesowa: telefoniczna weryfikacja dużych przelewów, bo sama technologia nie wystarczy.'
   },
   {
@@ -275,7 +275,7 @@ export const NETWORK_TOOLS = [
     description: 'Chroni strony i API przed złośliwymi żądaniami.',
     detail: 'WAF (Web Application Firewall) analizuje ruch HTTP/HTTPS i blokuje złośliwe żądania, zanim dotrą do aplikacji. Chroni przed zagrożeniami z listy OWASP Top 10: SQL injection, XSS, CSRF, SSRF, XXE, insecure deserialization i innymi. Tryby: detection (loguje) i prevention (blokuje). WAF może być sprzętowy (on-premise), programowy (reverse proxy) albo chmurowy (CDN WAF). Wymaga strojenia pod konkretną aplikację: zbyt agresywny generuje false positives.',
     examples: ['Cloudflare WAF', 'AWS WAF', 'F5 Advanced WAF', 'ModSecurity (open source)', 'Imperva WAF'],
-    useCases: ['Ochrona aplikacji webowych (sklepy, portale klientów)', 'Ochrona API', 'Wymagany przez PCI DSS, często przy NIS2']
+    useCases: ['Ochrona aplikacji webowych (sklepy, portale klientów)', 'Ochrona API', 'Sklepy i serwisy płatnicze objęte PCI DSS']
   },
   {
     id: 'vpn-tool',
@@ -350,13 +350,13 @@ export const DATA_PROTECTION = [
         name: 'Szyfrowanie w spoczynku (at rest)',
         description: 'Szyfrowanie danych przechowywanych na dyskach, w bazach danych i backupach. Chroni przed fizyczną kradzieżą nośnika.',
         standards: 'Standardem jest AES-256. Dla dysków: BitLocker (Windows), FileVault (macOS), LUKS (Linux). Dla baz danych: TDE (Transparent Data Encryption).',
-        regulatoryReq: 'RODO zaleca szyfrowanie jako środek ochrony. NIS2/DORA: wymagane dla danych wrażliwych. ISO 27001: kontrola A.8.24.'
+        regulatoryReq: 'RODO wymienia szyfrowanie jako przykład środka dobieranego do ryzyka (art. 32). KSC wymaga zasad stosowania kryptografii, a szyfrowania w stosownych przypadkach. ISO 27001: kontrola A.8.24.'
       },
       {
         name: 'Szyfrowanie w tranzycie (in transit)',
         description: 'Szyfrowanie danych przesyłanych przez sieć. Chroni przed podsłuchem (MitM).',
         standards: 'Minimum to TLS 1.2/1.3. HTTPS, SFTP, SSH, VPN. Certyfikaty PKI. Wycofanie starych protokołów: SSL, TLS 1.0/1.1, RC4.',
-        regulatoryReq: 'RODO: obowiązkowe przy przesyłaniu danych osobowych. PCI DSS: wymagany TLS 1.2+. Wymaga go też większość regulacji finansowych.'
+        regulatoryReq: 'RODO nie nakazuje wprost szyfrowania, tylko środki dobrane do ryzyka. Przy przesyłaniu danych osobowych przez internet trudno jednak uzasadnić jego brak. PCI DSS wymaga silnej kryptografii przy przesyłaniu danych kart przez sieci publiczne.'
       }
     ]
   },
@@ -400,8 +400,8 @@ export const OFFENSIVE_TESTING = [
       { name: 'White box', description: 'Tester ma pełną dokumentację: test jest wydajniejszy i szybszy, ale mniej realistyczny.' },
       { name: 'Grey box', description: 'Kompromis: częściowa wiedza (jak u wewnętrznego atakującego lub przy skompromitowanym koncie).' },
     ],
-    scope: 'Może obejmować aplikacje webowe, infrastrukturę sieciową, sieci bezprzewodowe, inżynierię społeczną (phishing) i bezpieczeństwo fizyczne. Zakres dokładnie określa umowa (Rules of Engagement).',
-    regulatoryLink: 'NIS2/KSC: testy penetracyjne są zalecane jako część zarządzania ryzykiem. DORA: regularne testowanie w sektorze finansowym, TLPT dla największych instytucji.',
+    scope: 'Może obejmować aplikacje webowe, infrastrukturę sieciową, sieci bezprzewodowe, socjotechnikę (phishing) i bezpieczeństwo fizyczne. Zakres dokładnie określa umowa (Rules of Engagement).',
+    regulatoryLink: 'NIS2/KSC: testy penetracyjne są zalecane jako część zarządzania ryzykiem. DORA: regularne testowanie w sektorze finansowym, TLPT dla instytucji wyznaczonych przez nadzór.',
     frequency: 'Co najmniej raz w roku dla systemów krytycznych, przy każdej istotnej zmianie infrastruktury i po większych aktualizacjach.'
   },
   {
@@ -424,9 +424,9 @@ export const OFFENSIVE_TESTING = [
     name: 'TLPT',
     full: 'Threat-Led Penetration Testing',
     description: 'Zaawansowany test oparty na aktualnych informacjach o zagrożeniach. Dotyczy części instytucji finansowych objętych DORA.',
-    detail: 'TLPT to regulacyjna forma zaawansowanego testu penetracyjnego, zdefiniowana w standardzie TIBER-EU. Wyróżniają ją: scenariusze ataków oparte na aktualnym threat intelligence dla danej instytucji i sektora (a nie generyczne), zewnętrzni certyfikowani testerzy (red team), ograniczona wiedza wewnętrznego SOC (realistyczny scenariusz), raportowanie wyników do regulatora i możliwość wzajemnego uznawania wyników między krajami (cross-border). DORA wymaga TLPT co 3 lata od instytucji znaczących.',
-    tiber: 'TIBER-EU (Threat Intelligence-based Ethical Red-teaming) to europejski standard TLPT opracowany przez EBC. Definiuje fazy: Preparation, Testing, Closure. Stosują go ECB, NBP i inne banki centralne.',
-    regulatoryLink: 'DORA Art. 26: TLPT co 3 lata dla instytucji istotnych. Wyniki trafiają do EBA/ESMA/EIOPA lub właściwego organu krajowego (w Polsce KNF).'
+    detail: 'TLPT to regulacyjna forma zaawansowanego testu penetracyjnego, zdefiniowana w standardzie TIBER-EU. Wyróżniają ją: scenariusze ataków oparte na aktualnym threat intelligence dla danej instytucji i sektora (a nie generyczne), testerzy o potwierdzonych kwalifikacjach, ograniczona wiedza wewnętrznego SOC (realistyczny scenariusz), raportowanie wyników do regulatora i możliwość wzajemnego uznawania wyników między krajami (cross-border). Testerzy mogą być wewnętrzni za zgodą nadzoru, ale co trzeci test musi wykonać firma zewnętrzna. Banki uznane za istotne korzystają wyłącznie z testerów zewnętrznych.',
+    tiber: 'TIBER-EU (Threat Intelligence-based Ethical Red-teaming) to europejski standard TLPT opracowany przez EBC. Definiuje fazy: Preparation, Testing, Closure. ',
+    regulatoryLink: 'Art. 26 DORA: TLPT co najmniej raz na 3 lata dla instytucji wyznaczonych przez nadzór. Podsumowanie wyników i plan naprawczy trafiają do właściwego organu.'
   },
 ];
 

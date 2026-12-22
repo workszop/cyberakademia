@@ -11,8 +11,8 @@ export const STEPS = [
     n: 1,
     name: 'Sprawdź, które przepisy dotyczą firmy',
     description: 'Ustal, czy firmę obejmują NIS2/KSC, DORA lub RODO. Sprawdź sektor, wielkość firmy i wyjątki.',
-    detail: 'Zakres zależy między innymi od sektora, kodów PKD, wielkości firmy i rodzaju usług. Niektóre podmioty podlegają przepisom niezależnie od wielkości. Ostateczną kwalifikację potwierdź w ustawie lub z prawnikiem. Tester po numerze NIP może pomóc, ale nie zastępuje analizy.',
-    tools: ['Tester po numerze NIP', 'Ustawa o KSC', 'Analiza DORA dla sektora finansowego', 'Porada prawna w niejasnych przypadkach'],
+    detail: 'Zakres zależy między innymi od sektora, kodów PKD, wielkości firmy i rodzaju usług. Niektóre podmioty podlegają przepisom niezależnie od wielkości. Ostateczną kwalifikację potwierdź w ustawie lub z prawnikiem.',
+    tools: ['Ustawa o KSC z załącznikami nr 1 i 2', 'Analiza DORA dla sektora finansowego', 'Porada prawna w niejasnych przypadkach'],
     keyQuestions: [
       'W jakich sektorach działa firma?',
       'Ile osób zatrudniamy i jaki mamy obrót?',
@@ -50,7 +50,7 @@ export const STEPS = [
       'Kiedy i jak zarząd dostaje raport?'
     ],
     output: 'Nazwiska osób odpowiedzialnych, zasady bezpieczeństwa i ustalony rytm raportów.',
-    regulatoryLink: 'NIS2 i DORA przewidują odpowiedzialność zarządu za zarządzanie ryzykiem.'
+    regulatoryLink: 'KSC i DORA przypisują kierownictwu odpowiedzialność za zarządzanie ryzykiem, także gdy zadania wykonuje ktoś inny.'
   },
   {
     n: 4,
@@ -71,8 +71,8 @@ export const STEPS = [
     n: 5,
     name: 'Ustal, kto sprawdza alarmy i zgłasza incydenty',
     description: 'Zapewnij monitoring, instrukcje reagowania i kontakty na wypadek ataku. Ustal dyżur także poza godzinami pracy.',
-    detail: 'Wybierz model: własny zespół, zewnętrzna usługa albo połączenie obu. Przygotuj krótkie instrukcje dla ransomware, phishingu, wycieku danych i przeciążenia usługi. Zapisz kto ocenia alarm, kto podejmuje decyzję i kto wysyła zgłoszenie. Terminy zależą od regulacji, rodzaju zdarzenia i momentu, w którym firma dowiedziała się o incydencie.',
-    tools: ['Monitoring bezpieczeństwa własny lub zewnętrzny', 'Instrukcje reagowania na incydenty', 'Wzory zgłoszeń do właściwego zespołu CSIRT lub KNF', 'Lista kontaktów kryzysowych', 'Umowa wsparcia na wypadek poważnego ataku'],
+    detail: 'Wybierz model: własny zespół, zewnętrzna usługa albo połączenie obu. Przygotuj krótkie instrukcje dla ransomware, phishingu, wycieku danych i przeciążenia usługi. Zapisz kto ocenia alarm, kto podejmuje decyzję i kto wysyła zgłoszenie. Terminy zależą od regulacji, rodzaju zdarzenia i momentu, od którego liczy się czas: w KSC jest to wykrycie incydentu. Firma objęta KSC powinna też wcześniej założyć dostęp do systemu S46, przez który wysyła zgłoszenia.',
+    tools: ['Monitoring bezpieczeństwa własny lub zewnętrzny', 'Instrukcje reagowania na incydenty', 'Dostęp do systemu S46 i wzory zgłoszeń do CSIRT lub KNF', 'Lista kontaktów kryzysowych', 'Umowa wsparcia na wypadek poważnego ataku'],
     keyQuestions: [
       'Kto sprawdza alarmy poza godzinami pracy?',
       'Ile czasu może minąć od ataku do alarmu?',
