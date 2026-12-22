@@ -161,7 +161,17 @@
 @media (prefers-reduced-motion: reduce) { .soc-track span { transition: none; } }
 
 /* Secondary simulator button: outline on the primary pill */
-.sim .btn-ghost { background: transparent; color: var(--fg-1); box-shadow: inset 0 0 0 1px var(--border-2); }
-.sim .btn-ghost:hover { background: var(--bg-2); }
+.sim .btn-ghost, .worksheet-clear { background: transparent; color: var(--fg-1); box-shadow: inset 0 0 0 1px var(--border-2); }
+.sim .btn-ghost:hover, .worksheet-clear:hover { background: var(--bg-2); }
 .sim .btn[aria-disabled="true"] { background: var(--bg-2); color: var(--fg-3); box-shadow: inset 0 0 0 1px var(--border-2); cursor: not-allowed; }
 .sim-buttons .btn { align-self: auto; }
+
+/* ─── Law finder ─── */
+.lf-rows { list-style: none; margin: 0; padding: 0; }
+.lf-row { display: grid; grid-template-columns: 14rem 10rem minmax(0, 1fr); gap: var(--space-3); align-items: baseline; padding: var(--space-3) 0; border-bottom: 1px solid var(--border-1); }
+.lf-row .st { justify-self: start; text-transform: none; letter-spacing: 0; font-family: inherit; font-size: var(--fs-caption); }
+.lf-why { color: var(--fg-2); }
+@media (max-width: 768px) {
+  .lf-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .lf-why { grid-column: 1 / -1; }
+}

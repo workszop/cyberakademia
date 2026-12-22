@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CyberAkademia</title>
   <meta name="description" content="Cyberbezpieczeństwo w organizacji w trzech warstwach: regulacje, organizacja, technologia. Materiał do nauki w języku polskim." />
+  <link rel="canonical" href="https://cyberakademia.qtica.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pl_PL" />
+  <meta property="og:site_name" content="CyberAkademia" />
+  <meta property="og:title" content="CyberAkademia: cyberbezpieczeństwo w trzech warstwach" />
+  <meta property="og:description" content="Cyberbezpieczeństwo w organizacji w trzech warstwach: regulacje, organizacja, technologia. Materiał do nauki w języku polskim." />
+  <meta property="og:url" content="https://cyberakademia.qtica.app/" />
+  <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <style>
     /* Boot gate: keep the page hidden until the app has rendered its first view,
@@ -14,12 +22,11 @@
   <!-- Failsafe reveal after 4 s if the app never starts (a timer, not a CSS
        animation, so the reduced-motion reset cannot cancel it) -->
   <script>setTimeout(function () { document.documentElement.classList.add('app-ready'); }, 4000);</script>
+  <!-- Satoshi: media="print" keeps this stylesheet from blocking the page if the
+       font server hangs; onload switches it on. main.js waits for it briefly. -->
   <link rel="preconnect" href="https://api.fontshare.com" />
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" id="satoshi-css" media="print" onload="this.media='all'" href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" />
   <link rel="stylesheet" href="css/quantica.css" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/shell.css" />

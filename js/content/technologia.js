@@ -11,7 +11,6 @@ export const DEFENSE_LAYERS = [
     name: 'MFA – dodatkowe potwierdzenie',
     category: 'tożsamość',
     description: 'Wymaga dodatkowego potwierdzenia poza hasłem, więc skradzione hasło zwykle nie wystarcza.',
-    detail: 'MFA (Multi-Factor Authentication) to jedna z najtańszych i najskuteczniejszych kontroli bezpieczeństwa. Nawet jeśli atakujący zna hasło (phishing, wyciek bazy), drugi czynnik (kod SMS, aplikacja uwierzytelniająca albo klucz sprzętowy FIDO2) zwykle go zatrzyma. Ustawa o KSC wymaga MFA w stosownych przypadkach.',
     blocks: ['hasła z wycieków', 'zgadywanie haseł'],
     doesNotBlock: ['Ataków na sam drugi czynnik (przejęcie numeru telefonu, fałszywa strona przechwytująca kod); przed taką stroną chroni klucz FIDO2 lub passkey']
   },
@@ -20,7 +19,6 @@ export const DEFENSE_LAYERS = [
     name: 'Backup 3-2-1 – kopie danych',
     category: 'ciągłość',
     description: 'Trzy kopie danych, na dwóch rodzajach nośników, z jedną kopią poza siedzibą. Dodatkowa kopia odłączona lub niezmienialna pomaga przy ransomware.',
-    detail: 'Zasada 3-2-1: 3 kopie danych (produkcja + 2 backupy), 2 różne typy nośników i 1 kopia poza siedzibą. Odległa kopia online nadal może być zagrożona. Rozszerzenie 3-2-1-1-0 dodaje kopię offline, odizolowaną lub immutable (niezmienialną) oraz weryfikację odtwarzania bez błędów. Skuteczność zależy od konfiguracji, odrębnych uprawnień i testów. RPO określa dopuszczalną utratę danych.',
     blocks: ['ransomware', 'przypadkowe usunięcie', 'awaria sprzętu', 'zagrożenie wewnętrzne'],
     doesNotBlock: ['Wycieku danych (backup chroni dostępność, nie poufność)']
   },
@@ -29,7 +27,6 @@ export const DEFENSE_LAYERS = [
     name: 'EDR – ochrona komputerów i serwerów',
     category: 'endpointy',
     description: 'Obserwuje komputery i serwery, wykrywa podejrzane zachowania i pozwala odłączyć urządzenie od sieci.',
-    detail: 'EDR (Endpoint Detection and Response) zastąpił klasyczny antywirus. Monitoruje zachowanie procesów w czasie rzeczywistym: co uruchamiają, co zapisują, z czym się łączą. Wykrywa ataki fileless (bez pliku), living-off-the-land (z użyciem legalnych narzędzi systemowych) i szyfrowanie typowe dla ransomware. Najważniejsze funkcje: izolacja hosta (odcięcie od sieci jednym kliknięciem), zbieranie dowodów forensycznych, wycofanie zmian (rollback).',
     blocks: ['ransomware', 'malware', 'APT', 'ataki bezplikowe', 'atak na łańcuch dostaw'],
     doesNotBlock: ['Ataków sieciowych omijających urządzenia końcowe (tu potrzebny NDR)']
   },
@@ -38,7 +35,6 @@ export const DEFENSE_LAYERS = [
     name: 'NGFW – zapora sieciowa',
     category: 'sieć',
     description: 'Filtruje ruch między internetem a firmą i blokuje niebezpieczne połączenia.',
-    detail: 'NGFW (Next-Generation Firewall) łączy klasyczny firewall (filtracja pakietów, stateful inspection) z Deep Packet Inspection, systemem IPS (Intrusion Prevention System), identyfikacją aplikacji (a nie tylko portów), odszyfrowywaniem SSL/TLS, filtrowaniem URL i kategorii oraz sandboxingiem plików. NGFW jest „bramą” sieci: kontroluje, co wchodzi i wychodzi.',
     blocks: ['ataki z zewnątrz', 'pobieranie malware', 'komunikacja z C2'],
     doesNotBlock: ['Dużych ataków DDoS, które zapychają łącze (tu pomaga operator lub CDN); zagrożeń wewnętrznych; ataków z zaszyfrowanym C2, jeśli nie odszyfrowuje SSL']
   },
@@ -47,7 +43,6 @@ export const DEFENSE_LAYERS = [
     name: 'WAF – ochrona stron i API',
     category: 'aplikacje',
     description: 'Chroni strony i API przed złośliwymi żądaniami.',
-    detail: 'WAF (Web Application Firewall) stoi przed aplikacją webową i analizuje każde żądanie HTTP/HTTPS. Blokuje: SQL injection, Cross-Site Scripting (XSS), Cross-Site Request Forgery (CSRF), command injection, file inclusion, ataki na API. Może działać w trybie detekcji (loguje) lub prewencji (blokuje). Wymaga strojenia pod konkretną aplikację: zbyt agresywny blokuje legalnych użytkowników.',
     blocks: ['SQL injection', 'XSS', 'CSRF', 'ataki na API', 'web scraping'],
     doesNotBlock: ['Zagrożeń z wewnątrz sieci, ataków na inne protokoły niż HTTP']
   },
@@ -56,7 +51,6 @@ export const DEFENSE_LAYERS = [
     name: 'IAM / Zero Trust – kontrola dostępu',
     category: 'tożsamość',
     description: 'Sprawdza użytkownika, urządzenie i potrzebny zasób przed przyznaniem dostępu.',
-    detail: 'IAM (Identity and Access Management) w modelu Zero Trust zakłada, że każde żądanie dostępu trzeba zweryfikować niezależnie od źródła (z wewnątrz czy z zewnątrz sieci). Weryfikacja uwzględnia tożsamość użytkownika (MFA), kondycję urządzenia (compliance), lokalizację, czas i kontekst zachowania. Zasada minimalnych uprawnień: dostęp tylko do niezbędnych zasobów.',
     blocks: ['lateral movement', 'zagrożenie wewnętrzne', 'skradzione dane logowania', 'ransomware'],
     doesNotBlock: ['Exploitów na aplikacje (tu WAF), ataków sieciowych (NGFW)']
   },
@@ -65,7 +59,6 @@ export const DEFENSE_LAYERS = [
     name: 'PAM – ochrona kont administratorów',
     category: 'tożsamość',
     description: 'Ogranicza i rejestruje działania administratorów oraz chroni ich konta.',
-    detail: 'PAM (Privileged Access Management) chroni konta z podwyższonymi uprawnieniami: administratorów systemów, baz danych i sieci oraz konta serwisowe (service accounts). Funkcje: vault haseł (centralne przechowywanie i rotacja), just-in-time access (uprawnienia tylko wtedy, gdy są potrzebne), nagrywanie sesji (zapis wideo tego, co robił administrator), MFA dla wszystkich kont uprzywilejowanych. Konta administratorów to priorytetowy cel ataków, a PAM ogranicza ryzyko ich przejęcia.',
     blocks: ['zagrożenie wewnętrzne', 'lateral movement', 'APT', 'eskalacja uprawnień'],
     doesNotBlock: ['Ataków, które nie korzystają z kont uprzywilejowanych']
   },
@@ -74,7 +67,6 @@ export const DEFENSE_LAYERS = [
     name: 'SIEM – zbieranie alarmów',
     category: 'wykrywanie',
     description: 'Zbiera zapisy z wielu systemów i pokazuje wzorce, które mogą oznaczać atak.',
-    detail: 'SIEM zbiera logi ze wszystkich źródeł (serwery, sieć, aplikacje, chmura), normalizuje je do wspólnego formatu, koreluje zdarzenia w czasie i generuje alerty, gdy wzorzec wskazuje na zagrożenie. Reguły korelacji trzeba regularnie aktualizować. SIEM nie zastąpi analityka: wspiera go, ale nie działa samodzielnie. Przykłady: Splunk, Microsoft Sentinel, IBM QRadar.',
     blocks: ['APT', 'zagrożenie wewnętrzne', 'eksfiltracja danych', 'anomalie'],
     doesNotBlock: ['Zagrożeń, dla których nie ma reguł korelacji (zero-day, nieznane TTP)']
   },
@@ -83,7 +75,6 @@ export const DEFENSE_LAYERS = [
     name: 'DLP – ochrona przed wyciekiem danych',
     category: 'dane',
     description: 'Pilnuje, by wrażliwe dane nie opuszczały organizacji bez zgody.',
-    detail: 'DLP (Data Loss Prevention) chroni dane przed wyciekiem przez monitoring poczty (np. blokuje wysłanie pliku z numerami kart kredytowych), kontrolę urządzeń USB, monitoring chmury (OneDrive, Dropbox) i inspekcję wydruków. Wymaga wcześniejszej klasyfikacji danych, bo DLP musi wiedzieć, co jest wrażliwe. Szczególnie ważne dla RODO (ochrona danych osobowych) i własności intelektualnej.',
     blocks: ['zagrożenie wewnętrzne', 'eksfiltracja danych', 'przypadkowy wyciek'],
     doesNotBlock: ['Wycieku danych przez przejęte konto (jeśli DLP nie odróżnia transferu autoryzowanego od nieautoryzowanego)']
   },
@@ -121,7 +112,6 @@ export const ATTACK_SCENARIOS = [
       'Ransomware próbuje wyłączyć backup',
       'Żądanie okupu'
     ],
-    blockedBy: ['mfa', 'backup', 'edr', 'segmentation', 'ngfw'],
     explanation: 'MFA nie zatrzyma kliknięcia w link, ale utrudni przejęcie konta. EDR może wykryć i zatrzymać szyfrowanie. Segmentacja ograniczy zasięg. Backup 3-2-1 z osobno zabezpieczoną kopią offline lub niezmienialną pomaga odtworzyć dane, jeśli kopia nie została naruszona i testy potwierdziły możliwość odtworzenia.'
   },
   {
@@ -134,7 +124,6 @@ export const ATTACK_SCENARIOS = [
       'Prosi o pilny, poufny przelew na nowe konto',
       'Presja czasu i poufności utrudnia weryfikację'
     ],
-    blockedBy: [],
     explanation: 'SPF/DKIM/DMARC blokuje podszywanie się pod prawdziwą domenę firmy, ale nie zatrzyma e-maila z domeny tylko podobnej, takiej jak firma-pl.com. MFA chroni przed odmianą tego ataku, w której przestępca przejmuje prawdziwą skrzynkę prezesa. Najważniejsza kontrola jest tu procesowa: telefoniczna weryfikacja dużych przelewów, bo sama technologia nie wystarczy.'
   },
   {
@@ -148,7 +137,6 @@ export const ATTACK_SCENARIOS = [
       'Privilege escalation – przejęcie kont administratorów',
       'Eksfiltracja danych przez zaszyfrowany kanał'
     ],
-    blockedBy: ['ngfw', 'pam-layer', 'segmentation', 'siem-layer', 'edr', 'vuln-mgmt-layer'],
     explanation: 'Żadna warstwa nie zatrzyma APT w 100%. Podstawą jest patching (brak podatności VPN). Segmentacja ogranicza lateral movement. EDR wykrywa anomalie behawioralne. SIEM koreluje zdarzenia z wielu źródeł. PAM chroni konta administratorów. Ochrona przed APT to obrona w głąb: wiele warstw działających razem.'
   },
   {
@@ -162,7 +150,6 @@ export const ATTACK_SCENARIOS = [
       'Malware uruchamia się z podpisanym certyfikatem dostawcy',
       'Masowa kompromitacja klientów'
     ],
-    blockedBy: ['edr', 'siem-layer', 'segmentation', 'ngfw'],
     explanation: 'Atak na łańcuch dostaw (supply chain attack) omija tradycyjne zabezpieczenia, bo malware ma podpis zaufanego dostawcy. EDR z wykrywaniem behawioralnym może wychwycić nietypowe zachowanie nawet podpisanego oprogramowania. SIEM koreluje masowe anomalie. Segmentacja ogranicza skutki. Liczy się też ocena bezpieczeństwa dostawców (wymagana przez NIS2/DORA).'
   },
 ];
@@ -176,9 +163,8 @@ export const SOC_TOOLS = [
     full: 'Security Information and Event Management',
     description: 'Zbiera zapisy z wielu systemów i pokazuje podejrzane wzorce.',
     analogy: 'Centrala monitoringu z kamerami i czujnikami z całego budynku. Wszystko spływa w jedno miejsce: operator widzi cały obraz i dostaje alarm, gdy coś nie pasuje do wzorca.',
-    howItWorks: 'Zbiera logi ze wszystkich źródeł (agenty lub syslog), normalizuje je do wspólnego formatu, stosuje reguły korelacji (np. „5 nieudanych logowań z jednego IP w 60 sekund → alert brute-force”) i tworzy incydenty dla analityków. Typowe zastosowania (use cases): wykrywanie ataków brute-force, lateral movement, eksfiltracji danych, anomalii behawioralnych.',
+    howItWorks: 'Zbiera logi ze wszystkich źródeł (agenty lub syslog), normalizuje je do wspólnego formatu, stosuje reguły korelacji (np. „5 nieudanych logowań z jednego IP w 60 sekund → alert brute-force”) i tworzy incydenty dla analityków. Reguły trzeba regularnie aktualizować, a alarmy i tak musi ocenić człowiek. Typowe zastosowania (use cases): wykrywanie ataków brute-force, lateral movement, eksfiltracji danych, anomalii behawioralnych.',
     examples: ['Splunk Enterprise Security', 'Microsoft Sentinel', 'IBM QRadar', 'Elastic SIEM', 'LogRhythm'],
-    pros: ['Pełna widoczność infrastruktury', 'Korelacja zdarzeń z wielu źródeł', 'Zgodność z regulacjami (retencja logów)'],
     cons: ['Wymaga strojenia reguł', 'Wysokie koszty licencji', 'Alert fatigue bez SOAR', 'Wymaga doświadczonych analityków']
   },
   {
@@ -189,7 +175,6 @@ export const SOC_TOOLS = [
     analogy: 'Autopilot dla SOC. Gdy SIEM „widzi” zagrożenie, SOAR sam wykonuje procedurę bez udziału człowieka: blokuje IP, wysyła e-mail, tworzy ticket, powiadamia analityka.',
     howItWorks: 'Playbooki (workflows) definiują sekwencję działań dla różnych typów incydentów. Uruchamia je SIEM albo ręcznie analityk. SOAR integruje się przez API z setkami narzędzi: SIEM, EDR, firewall, ticketing, e-mail, threat intel. Skraca MTTR (Mean Time to Respond) z godzin do minut.',
     examples: ['Palo Alto XSOAR (Cortex)', 'Splunk SOAR', 'Microsoft Sentinel Playbooks', 'IBM Security SOAR', 'Swimlane'],
-    pros: ['Drastyczne skrócenie MTTR', 'Mniej alert fatigue', 'Standaryzacja reagowania', 'Odciążenie analityków L1'],
     cons: ['Wymaga inwestycji w konfigurację', 'Złe playbooki mogą wyrządzić szkody', 'Uzależnienie od integracji API']
   },
   {
@@ -198,9 +183,8 @@ export const SOC_TOOLS = [
     full: 'Endpoint Detection and Response',
     description: 'Obserwuje komputery i serwery, wykrywa podejrzane zachowania i pozwala odłączyć urządzenie.',
     analogy: 'Kamera bezpieczeństwa w każdym komputerze: nagrywa wszystko, co się dzieje (procesy, pliki, sieć), wykrywa podejrzane zachowania i pozwala „cofnąć czas” po incydencie.',
-    howItWorks: 'Agent EDR zainstalowany na każdym urządzeniu monitoruje w czasie rzeczywistym uruchamiane procesy, zmiany plików i rejestru, połączenia sieciowe i wykonywany kod. Wykrywa anomalie behawioralne (nie tylko sygnatury). Funkcje IR: izolacja hosta, memory dump, oś czasu aktywności (timeline), usuwanie malware.',
+    howItWorks: 'Agent EDR zainstalowany na każdym urządzeniu monitoruje w czasie rzeczywistym uruchamiane procesy, zmiany plików i rejestru, połączenia sieciowe i wykonywany kod. Wykrywa anomalie behawioralne (nie tylko sygnatury), także ataki bez pliku i z użyciem legalnych narzędzi systemowych. Funkcje IR: izolacja hosta, memory dump, oś czasu aktywności (timeline), usuwanie malware, wycofanie zmian (rollback).',
     examples: ['CrowdStrike Falcon', 'Microsoft Defender for Endpoint', 'SentinelOne', 'Palo Alto Cortex XDR', 'Carbon Black'],
-    pros: ['Wykrywanie behawioralne (zero-day)', 'Izolacja urządzenia jednym kliknięciem', 'Zdalne forensics', 'Zastąpił AV jako standard'],
     cons: ['Koszt agenta na każdym urządzeniu', 'Wpływ na wydajność systemu', 'False positives przy agresywnym strojeniu']
   },
   {
@@ -211,7 +195,6 @@ export const SOC_TOOLS = [
     analogy: 'EDR widzi wnętrze jednego pokoju, XDR cały budynek naraz: endpointy, sieć, e-mail, chmurę, serwery. Koreluje zdarzenia z różnych warstw, które osobno wyglądają normalnie.',
     howItWorks: 'XDR łączy dane z EDR (endpointy), NDR (sieć), e-mail security, CASB (chmura) i innych źródeł w jedną platformę analizy. Korelacja między źródłami (cross-source) wykrywa zagrożenia niewidoczne w pojedynczych narzędziach. Analityk ma jeden ekran zamiast kilku konsol.',
     examples: ['Microsoft Defender XDR', 'Palo Alto Cortex XDR', 'CrowdStrike Falcon XDR', 'Trend Micro Vision One', 'Cisco XDR'],
-    pros: ['Pełny obraz zagrożeń', 'Mniejsza złożoność (mniej narzędzi)', 'Lepsza detekcja zaawansowanych ataków', 'Szybsza reakcja'],
     cons: ['Uzależnienie od jednego dostawcy (vendor lock-in)', 'Wysoki koszt', 'Integracja ze starszymi systemami (legacy)']
   },
   {
@@ -222,7 +205,6 @@ export const SOC_TOOLS = [
     analogy: 'Kamera obserwująca korytarze między pokojami. EDR widzi, co dzieje się w każdym pokoju (urządzeniu), a NDR to, co przepływa korytarzami (siecią): ruch lateralny, komunikację C2, eksfiltrację.',
     howItWorks: 'Pasywnie analizuje ruch sieciowy (mirror port lub TAP) albo metadane przepływów (NetFlow). Buduje baseline normalnego zachowania i wychwytuje odchylenia od niego. Wykrywa ruch lateralny, komunikację z serwerami C2, skanowanie portów i eksfiltrację danych przez DNS/ICMP.',
     examples: ['Darktrace', 'ExtraHop Reveal(x)', 'Vectra AI', 'Corelight', 'Cisco Stealthwatch'],
-    pros: ['Widoczność urządzeń bez agenta (IoT, OT, legacy)', 'Wykrywa ruch lateralny', 'Bez wpływu na urządzenia końcowe'],
     cons: ['Nie widzi zawartości zaszyfrowanego ruchu (bez deszyfrowania)', 'Wymaga dużej przepustowości do analizy', 'Baseline wymaga czasu nauki']
   },
   {
@@ -233,7 +215,6 @@ export const SOC_TOOLS = [
     analogy: 'Zamiast budować własną wartownię (SOC), wynajmujesz profesjonalną firmę ochroniarską (dostawcę MDR), która pilnuje Twojego obiektu 24/7 i reaguje na zagrożenia.',
     howItWorks: 'Dostawca MDR zapewnia zarówno technologię (SIEM, EDR, XDR), jak i zespół analityków (L1/L2/L3), który obsługuje klienta. Usługa zwykle obejmuje monitoring 24/7, triaż alertów, reagowanie na incydenty (w różnym zakresie: od samego powiadomienia, czyli notify only, po aktywną reakcję) i miesięczne raporty. Najważniejszy zapis umowy: czas reakcji w SLA.',
     examples: ['Arctic Wolf', 'Rapid7 MDR', 'Sophos MDR', 'CrowdStrike Falcon Complete', 'Polscy dostawcy MSSP'],
-    pros: ['Szybkie uruchomienie', 'Bez budowania własnego SOC', 'Dostęp do ekspertów klasy enterprise', 'Ochrona 24/7'],
     cons: ['Dane organizacji w zewnętrznym SOC', 'SLA może być niewystarczające', 'Słabsza znajomość specyfiki firmy', 'Uzależnienie od dostawcy']
   },
 ];
@@ -410,13 +391,12 @@ export const OFFENSIVE_TESTING = [
     description: 'Realistyczne ćwiczenie, w którym zespół próbuje osiągnąć konkretny cel bez uprzedzania obrońców.',
     detail: 'Ćwiczenie red team jest bardziej realistyczne niż pentest. Trwa dłużej (tygodnie lub miesiące), obejmuje pełen zakres wektorów ataku (phishing, fizyczny, cyfrowy), a o ćwiczeniu wie tylko wąska grupa („white cell”), nie cały zespół bezpieczeństwa. Zadaniem jest osiągnięcie konkretnego celu biznesowego (np. „wykraść dane finansowe” lub „wyłączyć system produkcyjny”). Ćwiczenie sprawdza podatności techniczne, a także procesy, ludzi i zdolność wykrywania (detection capabilities).',
     vspentest: 'Pentest: znajdź wszystkie podatności. Red Team: osiągnij cel jak prawdziwy atakujący, który wybiera ścieżkę selektywnie.',
-    regulatoryLink: 'TLPT (DORA) to regulacyjna forma ćwiczenia red team dla sektora finansowego. Metodologię określa standard TIBER-EU.'
   },
   {
     id: 'blue-team',
     name: 'Blue Team',
     description: 'Zespół, który wykrywa ataki, reaguje na nie i poprawia zabezpieczenia.',
-    detail: 'Blue team to operacyjny zespół bezpieczeństwa (analitycy SOC, inżynierowie bezpieczeństwa), który broni organizacji. W ćwiczeniach red/blue team blue team próbuje wykryć działania red teamu i na nie zareagować. Główne metryki: MTTD (czas wykrycia) i MTTC (czas opanowania). Ćwiczenie purple team łączy obie strony: red ujawnia techniki, a blue uczy się je wykrywać.',
+    detail: 'Blue team to operacyjny zespół bezpieczeństwa (analitycy SOC, inżynierowie bezpieczeństwa), który broni organizacji. W ćwiczeniach red/blue team blue team próbuje wykryć działania red teamu i na nie zareagować. Główne metryki: MTTD (czas wykrycia) i MTTC (czas opanowania).',
     purpleTeam: 'Purple team = czerwoni i niebiescy razem: red wykonuje atak → blue obserwuje → wspólnie poprawiają detekcję. To bardziej współpraca niż rywalizacja (adversarial).'
   },
   {
@@ -424,8 +404,7 @@ export const OFFENSIVE_TESTING = [
     name: 'TLPT',
     full: 'Threat-Led Penetration Testing',
     description: 'Zaawansowany test oparty na aktualnych informacjach o zagrożeniach. Dotyczy części instytucji finansowych objętych DORA.',
-    detail: 'TLPT to regulacyjna forma zaawansowanego testu penetracyjnego, zdefiniowana w standardzie TIBER-EU. Wyróżniają ją: scenariusze ataków oparte na aktualnym threat intelligence dla danej instytucji i sektora (a nie generyczne), testerzy o potwierdzonych kwalifikacjach, ograniczona wiedza wewnętrznego SOC (realistyczny scenariusz), raportowanie wyników do regulatora i możliwość wzajemnego uznawania wyników między krajami (cross-border). Testerzy mogą być wewnętrzni za zgodą nadzoru, ale co trzeci test musi wykonać firma zewnętrzna. Banki uznane za istotne korzystają wyłącznie z testerów zewnętrznych.',
-    tiber: 'TIBER-EU (Threat Intelligence-based Ethical Red-teaming) to europejski standard TLPT opracowany przez EBC. Definiuje fazy: Preparation, Testing, Closure. ',
+    detail: 'TLPT to regulacyjna forma zaawansowanego testu penetracyjnego, oparta na ramach TIBER-EU opracowanych przez EBC. Wyróżniają ją: scenariusze ataków oparte na aktualnym threat intelligence dla danej instytucji i sektora (a nie generyczne), testerzy o potwierdzonych kwalifikacjach, ograniczona wiedza wewnętrznego SOC (realistyczny scenariusz), raportowanie wyników do regulatora i możliwość wzajemnego uznawania wyników między krajami (cross-border). Testerzy mogą być wewnętrzni za zgodą nadzoru, ale co trzeci test musi wykonać firma zewnętrzna. Banki uznane za istotne korzystają wyłącznie z testerów zewnętrznych.',
     regulatoryLink: 'Art. 26 DORA: TLPT co najmniej raz na 3 lata dla instytucji wyznaczonych przez nadzór. Podsumowanie wyników i plan naprawczy trafiają do właściwego organu.'
   },
 ];

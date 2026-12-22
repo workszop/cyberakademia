@@ -53,7 +53,7 @@ export function renderSlownik() {
   let showReference = false;
 
   const count = el('span', { class: 'gl-count', 'aria-live': 'polite' }, '');
-  const empty = el('p', { class: 'gl-empty', hidden: true }, 'Nie znaleziono pojęcia. Spróbuj krótszej nazwy lub skrótu.');
+  const empty = el('p', { class: 'gl-empty', hidden: true }, 'Brak wyników. Spróbuj krótszej nazwy lub skrótu.');
 
   const groups = letters.map(letter => el('section', { class: 'gl-group', id: `l-${letter}`, 'data-letter': letter },
     el('div', { class: 'gl-letter mono', 'aria-hidden': 'true' }, letter),

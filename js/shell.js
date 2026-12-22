@@ -14,6 +14,7 @@ import {
 import { sectionDomId } from './sections.js';
 import { pluralPl, SECTION_FORMS } from './text.js';
 
+const SITE_TITLE = 'CyberAkademia';
 const MOBILE_LAYOUT = window.matchMedia('(max-width: 768px)');
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -33,7 +34,7 @@ const shell = {
   helpOpen: false,
   menuTrigger: null,
   helpTrigger: null,
-  leaveGuard: null,    // page hook: returns false to stay (unsaved worksheet)
+  leaveGuard: null,    // page hook: returns false to stay (worksheet not saved)
 };
 
 // ─── DOM refs ─────────────────────────────────────────────
@@ -90,7 +91,7 @@ function nextSectionHref() {
   return next ? `${next.module.route}?s=${next.section.id}` : '#/slownik';
 }
 
-/** Asks the current page whether it may be left (e.g. a worksheet with typed notes). */
+/** Asks the current page whether it may be left (e.g. a worksheet the browser refused to save). */
 function mayLeave() {
   return !shell.leaveGuard || shell.leaveGuard();
 }
@@ -166,7 +167,7 @@ function renderSidebar() {
       el('span', {})),
     el('nav', { class: 'nav-groups', 'aria-label': 'Moduły kursu' }, groups),
     el('div', { class: 'sidebar-foot' },
-      el('div', { class: 'overall' }, el('span', {}, 'Przeczytano'), el('strong', { 'data-course-pct': '' })),
+      el('div', { class: 'overall' }, el('span', {}, 'Przejrzane'), el('strong', { 'data-course-pct': '' })),
       el('div', { class: 'overall-bar', 'aria-hidden': 'true' },
         GROUPS.flatMap(g => g.modules).map(getModule).filter(m => m.sections.length).map(m =>
           el('span', { 'data-layer': m.layer }, el('i', { 'data-bar-module': m.id })))),
@@ -271,8 +272,8 @@ function refreshProgress() {
     const p = getModuleProgress(mod.id);
     document.querySelectorAll(`[data-progress-label="${mod.id}"]`).forEach(l => {
       l.textContent = p.read === p.total
-        ? `Przeczytane: wszystkie ${pluralPl(p.total, SECTION_FORMS)}`
-        : `Przeczytane: ${p.read} z ${p.total} sekcji`;
+        ? `Przejrzane: wszystkie ${pluralPl(p.total, SECTION_FORMS)}`
+        : `Przejrzane: ${p.read} z ${p.total} sekcji`;
     });
     refs.toc.querySelectorAll('[data-toc]').forEach(a => {
       a.classList.toggle('visited', isRead(mod.id, a.dataset.toc));
@@ -366,7 +367,7 @@ function observeSections() {
       const id = e.target.dataset.sentinel;
       if (markRead(mod.id, id)) {
         const s = mod.sections.find(x => x.id === id);
-        announce(`Przeczytano sekcję ${id} ${s ? s.title : ''}`);
+        announce(`Sekcja przejrzana: ${id} ${s ? s.title : ''}`);
       }
       reader.unobserve(e.target);
     });
@@ -599,6 +600,7 @@ export function onRoute({ route, params, module }) {
     if (focusLost) refs.content.focus({ preventScroll: true });
   }
 
+  document.title = module ? `${module.fullTitle} – ${SITE_TITLE}` : SITE_TITLE;
   announce(module ? module.fullTitle : 'Mapa kursu');
 }
 

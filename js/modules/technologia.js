@@ -9,7 +9,7 @@ import { getModule } from '../course.js';
 import {
   moduleHeader, moduleFooter, section,
   layerStack, numberedList, compareTable, split, propertyColumns, statStrip,
-  flow, chips, callout, facts, sectionDomId, sourceLink, bullets,
+  callout, facts, sectionDomId, sourceLink, bullets,
   moreInfo,
 } from '../sections.js';
 import {
@@ -50,25 +50,16 @@ const SEE_LAYER = {
   'mfa-tool': 'mfa',
   'pam-tool': 'pam-layer',
   'dlp-protection': 'dlp-layer',
-  backup321: 'backup',
 };
 
-const TOOL_PRIORITIES = {
-  siem: 'Łączy alarmy z wielu systemów.',
-  soar: 'Wykonuje powtarzalne reakcje szybciej.',
-  'edr-tool': 'Chroni komputery i serwery.',
-  'xdr-tool': 'Łączy sygnały z komputerów, sieci i chmury.',
-  'ndr-tool': 'Pokazuje nietypowy ruch między urządzeniami.',
-  'mdr-tool': 'Daje zewnętrzny monitoring i pomoc w reakcji.',
-  firewall: 'Filtruje połączenia i blokuje niebezpieczny ruch.',
-  'ids-tool': 'Wykrywa podejrzany ruch i zgłasza alarm.',
-  'ips-tool': 'Wykrywa i blokuje podejrzany ruch.',
-  'waf-tool': 'Chroni strony i API przed atakami.',
-  'vpn-tool': 'Daje zdalny dostęp do sieci lub aplikacji.',
-  'iam-tool': 'Porządkuje konta i uprawnienia.',
-  'mfa-tool': 'Dodaje potwierdzenie poza hasłem.',
-  'pam-tool': 'Chroni konta administratorów.',
-  'zero-trust': 'Sprawdza każde żądanie dostępu.',
+// 4.1 says what a layer stops; how it works is told once, in 4.2 or 4.4.
+// Layers missing here (segmentation, vulnerability management) keep their own detail.
+const LAYER_HOME = {
+  ngfw: '4.2.2', waf: '4.2.2',
+  'iam-layer': '4.2.3', mfa: '4.2.3', 'pam-layer': '4.2.3',
+  edr: '4.2.1', 'siem-layer': '4.2.1',
+  'dlp-layer': '4.2.4',
+  backup: '4.4',
 };
 
 const ZERO_TRUST_PRINCIPLES = [
@@ -84,9 +75,6 @@ const layerById = id => DEFENSE_LAYERS.find(l => l.id === id);
 const layerNum = id => LAYER_ORDER.indexOf(id) + 1;
 /** Layer rows are addressable like sub-headings: '4.1.3' → #s-4-1-3 */
 const layerRef = id => `4.1.${layerNum(id)}`;
-
-/** "MFA – uwierzytelnianie wieloskładnikowe" → "MFA" */
-const shortName = layer => layer.name.split(' – ')[0];
 
 function subHeading(num, text) {
   return el('h3', { class: 'sub-h no-terms', id: sectionDomId(num), tabindex: '-1' }, el('span', { class: 'mono' }, num), ' ', text);
@@ -109,14 +97,7 @@ function listText(arr, sep = ', ') {
 function seeLayer(toolId) {
   const layerId = SEE_LAYER[toolId];
   if (!layerId) return null;
-  return { label: 'Zob. 4.1', value: localLink(layerRef(layerId), `Warstwa ${String(layerNum(layerId)).padStart(2, '0')}: ${layerById(layerId).name}. Co blokuje, a czego nie.`) };
-}
-
-function prosCons(t) {
-  return [
-    { label: 'Zalety', value: listText(t.pros, '; ') },
-    { label: 'Ograniczenia', value: listText(t.cons, '; ') },
-  ];
+  return { label: 'Co ogranicza', value: localLink(layerRef(layerId), `Zobacz warstwę ${String(layerNum(layerId)).padStart(2, '0')} w 4.1`) };
 }
 
 // ─── Render: 4.1 ──────────────────────────────────────────
@@ -125,14 +106,7 @@ function renderLayers(meta) {
   const scenarios = ATTACK_SCENARIOS.map(sc => ({
     title: sc.name,
     summary: sc.description,
-    detail: [
-      flow(sc.attackChain),
-      sc.blockedBy.length ? el('div', {},
-        el('p', {}, el('b', {}, 'Zatrzymują lub ograniczają:')),
-        chips(sc.blockedBy.map(id => layerById(id)).filter(Boolean).map(shortName)),
-      ) : null,
-      el('p', {}, sc.explanation),
-    ],
+    detail: sc.explanation,
   }));
 
   return section({
@@ -147,17 +121,14 @@ function renderLayers(meta) {
         id: sectionDomId(layerRef(l.id)),
         title: l.name,
         category: l.category,
-        text: l.description,
+        text: LAYER_HOME[l.id] ? el('p', { class: 'ls-text' }, l.description, ' ', localLink(LAYER_HOME[l.id], `Jak to działa: ${LAYER_HOME[l.id]}`)) : l.description,
         blocks: l.blocks,
         notBlocks: l.doesNotBlock,
+        detail: l.detail,
       }))),
     ),
-    moreInfo('Jak działa każda warstwa?', facts(orderedLayers().map(l => ({
-      label: l.name,
-      value: l.detail,
-    })))),
     el('h3', { class: 'sub-h' }, 'Przykłady ataków'),
-    el('p', { class: 'intro' }, 'Wybierz przykład, aby zobaczyć, co może zatrzymać atak, a co tylko ogranicza szkody.'),
+    el('p', { class: 'intro' }, 'Symulator powyżej pokazuje kolejne kroki tych ataków. Tu znajdziesz wyjaśnienie, dlaczego są skuteczne.'),
     numberedList(scenarios),
   );
 }
@@ -167,16 +138,16 @@ function renderLayers(meta) {
 function socTable() {
   return compareTable({
     caption: 'Narzędzia do wykrywania i reagowania',
-    head: ['Narzędzie', 'Co robi', 'Najważniejsze'],
+    head: ['Narzędzie', 'Co robi', 'Na co uważać'],
     rows: SOC_TOOLS.map(t => ({
       th: toolHead(t.name, t.full),
-      cells: [t.description, TOOL_PRIORITIES[t.id] || 'Pomaga zespołowi wykrywać i obsługiwać incydenty.'],
+      cells: [t.description, listText(t.cons, '; ')],
       detail: facts([
         { label: 'Pełna nazwa', value: t.full },
         { label: 'Przykłady', value: listText(t.examples) },
-        SEE_LAYER[t.id] ? seeLayer(t.id) : { label: 'Jak działa', value: t.howItWorks },
+        { label: 'Jak działa', value: t.howItWorks },
         { label: 'Obraz działania', value: t.analogy },
-        ...prosCons(t),
+        seeLayer(t.id),
       ]),
     })),
   });
@@ -188,12 +159,12 @@ function networkTable() {
     head: ['Narzędzie', 'Co robi', 'Kiedy pomaga'],
     rows: NETWORK_TOOLS.map(t => ({
       th: toolHead(t.name, t.full),
-      cells: [t.description, TOOL_PRIORITIES[t.id] || listText(t.useCases, '; ')],
+      cells: [t.description, listText(t.useCases, '; ')],
       detail: facts([
         { label: 'Pełna nazwa', value: t.full },
         { label: 'Przykłady', value: listText(t.examples) },
-        SEE_LAYER[t.id] ? seeLayer(t.id) : { label: 'Jak działa', value: t.detail },
-        { label: 'Zastosowania', value: listText(t.useCases, '; ') },
+        { label: 'Jak działa', value: t.detail },
+        seeLayer(t.id),
       ]),
     })),
   });
@@ -202,35 +173,17 @@ function networkTable() {
 function identityTable() {
   return compareTable({
     caption: 'Narzędzia tożsamości i dostępu',
-    head: ['Narzędzie', 'Do czego służy', 'Przykłady'],
-    rows: IDENTITY_TOOLS.map(t => {
-      let pairs;
-      if (t.id === 'zero-trust') {
-        pairs = [
-          { label: 'Pełna nazwa', value: t.full },
-          { label: 'Filary', value: listText(t.pillars, '; ') },
-          { label: 'Zob. 4.3', value: localLink('4.3', 'Stary model a Zero Trust i trzy zasady podejścia.') },
-        ];
-      } else if (t.id === 'pam-tool') {
-        // Vault, JIT and session recording are in 4.1 – keep only what 4.1 lacks.
-        pairs = [
-          { label: 'Pełna nazwa', value: t.full },
-          { label: 'Ponadto', value: 'Zasada czterech oczu przy krytycznych operacjach (multi-party approval) i automatyczne wykrywanie kont uprzywilejowanych (discovery).' },
-          { label: 'Rola w Zero Trust', value: t.zeroTrustRelation },
-          seeLayer(t.id),
-        ];
-      } else {
-        // IAM and MFA: their own detail (lifecycle, factor types) is not repeated in 4.1.
-        pairs = [
-          { label: 'Pełna nazwa', value: t.full },
-          { label: 'Jak działa', value: t.detail },
-          { label: 'Rola w Zero Trust', value: t.zeroTrustRelation },
-          seeLayer(t.id),
-        ];
-      }
+    head: ['Narzędzie', 'Do czego służy', 'Rola w Zero Trust'],
+    // Zero Trust is an approach, not a tool: it has its own section, 4.3
+    rows: IDENTITY_TOOLS.filter(t => t.id !== 'zero-trust').map(t => {
+      const pairs = [
+        { label: 'Pełna nazwa', value: t.full },
+        { label: 'Jak działa', value: t.detail },
+        seeLayer(t.id),
+      ];
       return {
         th: toolHead(t.name, t.full),
-        cells: [t.description, t.priority || 'Porządkuje dostęp do zasobów organizacji.'],
+        cells: [t.description, t.zeroTrustRelation],
         detail: facts(pairs),
       };
     }),
@@ -238,7 +191,7 @@ function identityTable() {
 }
 
 function dataTable() {
-  const [encryption, backup, dlp] = ['encryption', 'backup321', 'dlp-protection'].map(id => DATA_PROTECTION.find(t => t.id === id));
+  const [encryption, dlp] = ['encryption', 'dlp-protection'].map(id => DATA_PROTECTION.find(t => t.id === id));
   return compareTable({
     caption: 'Ochrona danych',
     head: ['Obszar', 'Do czego służy', 'Najważniejsze'],
@@ -253,14 +206,6 @@ function dataTable() {
           label: ty.name,
           value: `${ty.description} ${ty.standards} ${ty.regulatoryReq}`,
         }))),
-      },
-      {
-        th: toolHead(backup.name),
-        cells: [backup.description, '3 kopie, 2 nośniki, 1 kopia poza siedzibą; offline lub niezmienialność jako osobne zabezpieczenie; testy odtwarzania.'],
-        detail: facts([
-          { label: 'Zob. 4.4', value: localLink('4.4', 'Zasada 3-2-1, rozszerzenie 3-2-1-1-0 oraz RPO i RTO.') },
-          seeLayer(backup.id),
-        ]),
       },
       {
         th: toolHead(dlp.name),
@@ -287,11 +232,10 @@ function offensiveTable() {
     rows: [
       {
         th: toolHead(pentest.name),
-        cells: [pentest.description, 'Black box, white box albo grey box; zakres określa umowa.'],
+        cells: [pentest.description, pentest.frequency],
         detail: facts([
           ...pentest.types.map(ty => ({ label: ty.name, value: ty.description })),
           { label: 'Zakres', value: pentest.scope },
-          { label: 'Częstotliwość', value: pentest.frequency },
           { label: 'Regulacje', value: pentest.regulatoryLink },
         ]),
       },
@@ -300,15 +244,13 @@ function offensiveTable() {
         cells: [red.description, red.vspentest],
         detail: facts([
           { label: 'Jak działa', value: red.detail },
-          { label: 'Regulacje', value: red.regulatoryLink },
         ]),
       },
       {
         th: toolHead(blue.name),
-        cells: [blue.description, 'Metryki: MTTD (czas wykrycia) i MTTC (czas opanowania).'],
+        cells: [blue.description, blue.purpleTeam],
         detail: facts([
           { label: 'Jak działa', value: blue.detail },
-          { label: 'Purple team', value: blue.purpleTeam },
         ]),
       },
       {
@@ -316,7 +258,6 @@ function offensiveTable() {
         cells: [tlpt.description, 'DORA: co najmniej raz na 3 lata dla instytucji wyznaczonych przez nadzór.'],
         detail: facts([
           { label: 'Jak działa', value: tlpt.detail },
-          { label: 'TIBER-EU', value: tlpt.tiber },
           { label: 'Regulacje', value: tlpt.regulatoryLink },
         ]),
       },
@@ -325,7 +266,7 @@ function offensiveTable() {
 }
 
 function renderTools(meta) {
-  const intro = text => el('p', { class: 'intro' }, text);
+  const intro = (...content) => el('p', { class: 'intro' }, content);
   return section({
     id: meta.id,
     title: meta.title,
@@ -350,7 +291,7 @@ function renderTools(meta) {
     ),
     moreInfo('Jak chronić dane?',
       subHeading('4.2.4', 'Ochrona danych'),
-      intro('Szyfrowanie chroni dane zapisane i przesyłane, kopie pomagają je odzyskać, a DLP pilnuje ich wysyłania. Najpierw określ, które dane są wrażliwe.'),
+      intro('Szyfrowanie chroni dane zapisane i przesyłane, kopie pomagają je odzyskać, a DLP pilnuje ich wysyłania. Najpierw określ, które dane są wrażliwe. Kopie zapasowe opisuje osobna sekcja: ', localLink('4.4', '4.4'), '.'),
       dataTable(),
     ),
     moreInfo('Jak sprawdzić, czy ochrona działa?',
@@ -397,6 +338,7 @@ function renderZeroTrust(meta) {
       el('li', {}, zt.oldModel.weakness),
       el('li', {}, zt.newModel.description),
       el('li', {}, zt.newModel.benefit),
+      el('li', {}, 'Obszary: ', listText(zt.pillars, '; '), '.'),
     )),
     el('h3', { class: 'sub-h' }, 'Trzy zasady'),
     propertyColumns(ZERO_TRUST_PRINCIPLES.map((p, i) => ({

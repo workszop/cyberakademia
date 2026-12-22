@@ -12,7 +12,7 @@ export const STEPS = [
     name: 'Sprawdź, które przepisy dotyczą firmy',
     description: 'Ustal, czy firmę obejmują NIS2/KSC, DORA lub RODO. Sprawdź sektor, wielkość firmy i wyjątki.',
     detail: 'Zakres zależy między innymi od sektora, kodów PKD, wielkości firmy i rodzaju usług. Niektóre podmioty podlegają przepisom niezależnie od wielkości. Ostateczną kwalifikację potwierdź w ustawie lub z prawnikiem.',
-    tools: ['Ustawa o KSC z załącznikami nr 1 i 2', 'Analiza DORA dla sektora finansowego', 'Porada prawna w niejasnych przypadkach'],
+    tools: ['Symulator „Które przepisy sprawdzić najpierw?” w module Regulacje', 'Ustawa o KSC', 'Analiza DORA dla sektora finansowego', 'Porada prawna w niejasnych przypadkach'],
     keyQuestions: [
       'W jakich sektorach działa firma?',
       'Ile osób zatrudniamy i jaki mamy obrót?',

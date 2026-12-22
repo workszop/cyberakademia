@@ -5,7 +5,7 @@
 
 import { el } from '../dom.js';
 import { icon } from '../icons.js';
-import { getModule, COURSE_MODULES, LAYERS } from '../course.js';
+import { getModule, COURSE_MODULES, LAYERS, readingTime } from '../course.js';
 import { getModuleProgress, getCourseProgress, getNextSection, subscribe } from '../store.js';
 import { eyebrow } from '../sections.js';
 
@@ -13,11 +13,11 @@ import { eyebrow } from '../sections.js';
 
 function progressLine(mod) {
   const p = getModuleProgress(mod.id);
-  const label = p.read === 0 ? 'Nieprzeczytany'
-    : p.read === p.total ? 'Przeczytany'
+  const label = p.read === 0 ? 'Do przejrzenia'
+    : p.read === p.total ? 'Przejrzany'
     : `${p.read} z ${p.total} sekcji`;
   return el('div', { class: 'st-meta' },
-    el('span', { class: 'mono' }, `Moduł ${mod.num} · ${mod.time}`),
+    el('span', { class: 'mono' }, `Moduł ${mod.num} · ${readingTime(mod)}`),
     el('span', { class: 'mini', 'aria-hidden': 'true' }, el('i', { style: { '--p': String(p.pct) } })),
     el('span', { class: 'go' }, label, icon('arrow-right', 14)),
   );
@@ -42,7 +42,7 @@ function stratum(mod, { label } = {}) {
 function progressStrip() {
   const c = getCourseProgress();
   return el('div', { class: 'progress-strip', 'data-course-progress': String(c.pct) },
-    el('span', { class: 'ps-summary' }, `Przeczytano ${c.read} z ${c.total} sekcji (${c.pct}%)`),
+    el('span', { class: 'ps-summary' }, `Przejrzane: ${c.read} z ${c.total} sekcji (${c.pct}%)`),
     el('div', { class: 'ps-bar', style: { '--cols': String(COURSE_MODULES.length) }, role: 'progressbar', 'aria-label': 'Postęp lektury kursu',
       'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(c.pct),
       'aria-valuetext': `${c.read} z ${c.total} sekcji` },
@@ -55,7 +55,7 @@ function nextPanel() {
   const next = getNextSection();
   if (!next) {
     return el('div', { class: 'next-panel', 'data-next-section': 'done' },
-      el('div', {}, el('h2', {}, 'Przeczytano wszystkie sekcje'),
+      el('div', {}, el('h2', {}, 'Wszystkie sekcje przejrzane'),
         el('p', {}, 'Wróć do wybranego modułu na mapie lub sprawdź pojęcie w Słowniku.')),
       el('a', { class: 'btn', href: '#/slownik' }, 'Otwórz Słownik', icon('arrow-right', 16)),
     );
@@ -66,7 +66,7 @@ function nextPanel() {
     el('div', {},
       eyebrow(started ? 'Kontynuuj lekturę' : 'Zacznij od podstaw'),
       el('h2', {}, `${mod.title}: ${sec.title}`),
-      el('p', {}, `Moduł ${mod.num} z ${COURSE_MODULES.length} · ${mod.time}`)),
+      el('p', {}, `Moduł ${mod.num} z ${COURSE_MODULES.length} · ${readingTime(mod)}`)),
     el('a', { class: 'btn', href: `${mod.route}?s=${sec.id}` }, started ? 'Czytaj dalej' : 'Zacznij kurs', icon('arrow-right', 16)),
   );
 }
@@ -105,7 +105,7 @@ export function renderHome() {
     progressStrip(),
     el('div', { class: 'start-details' },
       el('p', {}, 'Nie potrzebujesz wiedzy technicznej. Dodatkowe wyjaśnienia możesz pominąć.'),
-      el('p', {}, 'Postęp zapisuje się po dotarciu do końca sekcji.')));
+      el('p', {}, 'Sekcja liczy się jako przejrzana, gdy dotrzesz do jej końca.')));
 
   const map = el('section', { class: 'map', 'aria-labelledby': 'map-h' },
     el('div', { class: 'map-head' }, el('h2', { id: 'map-h' }, 'Mapa kursu')),
@@ -122,7 +122,7 @@ export function renderHome() {
   const side = el('aside', { class: 'side' },
     el('div', { class: 'howto' },
       el('h3', {}, 'Zastosuj w swojej firmie'),
-      el('p', {}, 'Wybierz działanie, osobę odpowiedzialną i termin. Gotowy arkusz możesz wydrukować.')),
+      el('p', {}, 'Wybierz działanie, osobę odpowiedzialną i termin. Arkusz zapisuje się w tej przeglądarce i możesz go wydrukować.')),
     el('a', { class: 'btn btn-ghost', href: '#/plan?s=worksheet' }, 'Przejdź do arkusza', icon('arrow-right', 16)),
     el('p', {}, 'Dotknij podkreślonego pojęcia lub najedź na nie kursorem, żeby zobaczyć wyjaśnienie.'));
 

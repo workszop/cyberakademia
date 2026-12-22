@@ -7,7 +7,7 @@
 
 import { el } from './dom.js';
 import { icon } from './icons.js';
-import { getModule, getNeighbours, LAYERS } from './course.js';
+import { getModule, getNeighbours, LAYERS, readingTime } from './course.js';
 import { MODULE_NOTES, SOURCES } from './editorial.js';
 import { enrichGlossaryDom, forgetExplained } from './glossary.js';
 import { pluralPl, SECTION_FORMS } from './text.js';
@@ -86,7 +86,7 @@ export function moduleHeader(moduleId) {
       el('h1', {}, mod.fullTitle),
       el('p', { class: 'lead' }, mod.lead),
       el('div', { class: 'meta-row' },
-        el('span', {}, icon('clock', 15), mod.time),
+        el('span', {}, icon('clock', 15), readingTime(mod, { full: true })),
         el('span', {}, icon('list', 15), pluralPl(mod.sections.length, SECTION_FORMS)),
       ),
       el('div', { class: 'mod-progress' },
@@ -321,8 +321,8 @@ export function timeline(events, { today = new Date() } = {}) {
     forgetExplained(detail);
     detail.replaceChildren(
       el('div', { class: 'tl-detail-date mono' }, formatDate(ev.date), ev.tag ? el('small', {}, ev.tag) : null),
-      el('div', {}, el('b', {}, ev.label), el('p', {}, ev.description)),
-      ev.source ? sourceLink(ev.source) : null,
+      el('div', {}, el('b', {}, ev.label), el('p', {}, ev.description),
+        ev.source ? el('p', { class: 'source-note' }, 'Źródło: ', sourceLink(ev.source)) : null),
     );
     // The router enriched only the first detail; mark terms in each new one
     enrichGlossaryDom(detail);
@@ -422,18 +422,20 @@ export function statStrip(stats) {
 
 /**
  * Case study told stage by stage.
- * stages: [{ title, situation, decision, explanation, avoid }]
+ * stages: [{ label?, title, situation, decision, facts?, explanation, avoid }]
+ * label replaces 'Etap n'; facts: [{ label, value }] shown under the decision.
  */
 export function caseStudy({ title, intro, stages }) {
   return el('div', { class: 'case' },
     el('div', { class: 'case-head' }, icon('file-text', 20), el('div', {}, el('b', {}, title), para(intro))),
     el('ol', { class: 'case-stages' },
       stages.map((s, i) => el('li', { class: 'case-stage' },
-        el('span', { class: 'case-num mono no-terms' }, `Etap ${i + 1}`),
+        el('span', { class: 'case-num mono no-terms' }, s.label || `Etap ${i + 1}`),
         el('div', { class: 'case-body' },
           el('h3', {}, s.title),
           el('p', { class: 'case-situation' }, s.situation),
           el('div', { class: 'case-decision' }, icon('check-circle', 16), el('div', {}, el('b', {}, 'Decyzja zespołu: '), s.decision)),
+          s.facts ? facts(s.facts) : null,
           s.explanation ? moreInfo(s.detailLabel || 'Dlaczego taka decyzja?', s.explanation) : null,
           s.avoid ? labelled('Czego unikać: ', s.avoid, 'case-avoid') : null,
         ),

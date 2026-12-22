@@ -9,6 +9,7 @@ import { getModule } from '../course.js';
 import { moduleHeader, moduleFooter, section, compareTable, chips, bullets, eyebrow, labelled, sourceLink } from '../sections.js';
 import { STEPS, PRIORITY_MAP } from '../content/sciezka.js';
 import { setLeaveGuard } from '../shell.js';
+import { loadEntries, saveEntry, clearEntries } from '../worksheet.js';
 
 // ─── Constants ────────────────────────────────────────────
 
@@ -33,29 +34,43 @@ const STEP_SOURCES = {
   7: [['ksc', 'Harmonogram KSC'], ['dora', 'DORA']],
 };
 
-const LEAVE_PROMPT = 'Wpisy w arkuszu nie są zapisywane i znikną po opuszczeniu strony. Opuścić stronę?';
+const LEAVE_PROMPT = 'Przeglądarka nie zapisała wpisów w arkuszu i znikną one po opuszczeniu strony. Opuścić stronę?';
+const CLEAR_PROMPT = 'Usunąć wszystkie wpisy z arkusza? Tego nie da się cofnąć.';
+
+const STATUS = {
+  empty: 'Wpisy zapiszą się tylko w tej przeglądarce. Nie trafią na żaden serwer.',
+  restored: 'Wpisy przywrócone z tej przeglądarki. Na wspólnym komputerze wyczyść je po pracy.',
+  saved: 'Wpisy zapisane w tej przeglądarce.',
+  failed: 'Przeglądarka nie pozwala zapisać wpisów. Wydrukuj arkusz lub zapisz go jako PDF przed opuszczeniem strony.',
+  cleared: 'Arkusz jest pusty.',
+};
 
 // ─── 6.1 Od czego zacząć ──────────────────────────────────
 
 function worksheet() {
-  const status = el('p', { class: 'worksheet-status', role: 'status', 'aria-live': 'polite' }, 'Wpisy nie są zapisywane. Wydrukuj lub zapisz jako PDF przed opuszczeniem strony.');
+  const status = el('p', { class: 'worksheet-status', role: 'status', 'aria-live': 'polite' });
+  const saved = loadEntries();
   const inputs = [];
+  let unsaved = false;
 
-  const hasNotes = () => inputs.some(i => i.isConnected && i.value.trim());
+  const setStatus = key => { if (status.textContent !== STATUS[key]) status.textContent = STATUS[key]; };
+  const hasNotes = () => inputs.some(i => i.value.trim());
+  const atRisk = () => unsaved && inputs[0]?.isConnected && hasNotes();
   const fit = input => {
     input.style.height = 'auto';
     input.style.height = input.scrollHeight + 'px';
   };
-  // Warn before in-app navigation and before closing or reloading the tab
+  // Only when the browser refused to store the entries: warn before in-app
+  // navigation and before closing or reloading the tab
   const onBeforeUnload = e => {
     if (!inputs[0]?.isConnected) { window.removeEventListener('beforeunload', onBeforeUnload); return; }
-    if (hasNotes()) e.preventDefault();
+    if (atRisk()) e.preventDefault();
   };
   let guarded = false;
   const guard = () => {
     if (guarded) return;
     guarded = true;
-    setLeaveGuard(() => !hasNotes() || window.confirm(LEAVE_PROMPT));
+    setLeaveGuard(() => !atRisk() || window.confirm(LEAVE_PROMPT));
     window.addEventListener('beforeunload', onBeforeUnload);
   };
   // Re-fit filled fields when the column width changes
@@ -66,28 +81,47 @@ function worksheet() {
     const id = `worksheet-${step.n}-${key}`;
     const mirror = el('div', { class: 'worksheet-print-value', 'aria-hidden': 'true' });
     const input = el('textarea', { id, rows: key === 'owner' || key === 'deadline' ? 1 : 3, 'data-worksheet-field': key });
+    input.value = mirror.textContent = saved[id] || '';
     inputs.push(input);
     input.addEventListener('input', () => {
-      guard();
       mirror.textContent = input.value;
       fit(input);
-      status.textContent = 'Wpis zmieniony tylko na tej stronie. Wydrukuj przed jej opuszczeniem.';
+      unsaved = !saveEntry(id, input.value);
+      if (unsaved) guard();
+      setStatus(unsaved ? 'failed' : 'saved');
+      clearBtn.hidden = !hasNotes();
     });
     return el('div', { class: `worksheet-field worksheet-${key}` }, el('label', { for: id }, title), input, mirror);
   };
-  const toggleFields = el('button', { type: 'button', class: 'btn', 'aria-expanded': 'false', 'aria-controls': 'worksheet-steps' }, 'Wypełnij arkusz');
-  toggleFields.addEventListener('click', () => {
-    const open = toggleFields.getAttribute('aria-expanded') !== 'true';
+  const clearBtn = el('button', { type: 'button', class: 'btn btn-ghost worksheet-clear', 'data-action': 'clear-worksheet', hidden: true }, 'Wyczyść');
+  clearBtn.addEventListener('click', () => {
+    if (!window.confirm(CLEAR_PROMPT)) return;
+    if (!clearEntries()) { setStatus('failed'); return; }
+    unsaved = false;
+    inputs.forEach(input => {
+      input.value = '';
+      input.nextElementSibling.textContent = '';
+      input.style.height = '';
+    });
+    setStatus('cleared');
+    // Move focus first: hiding the focused button would drop it to <body>
+    toggleFields.focus();
+    clearBtn.hidden = true;
+  });
+  const toggleFields = el('button', { type: 'button', class: 'btn', 'aria-controls': 'worksheet-steps' });
+  const setOpen = open => {
     toggleFields.setAttribute('aria-expanded', String(open));
     toggleFields.textContent = open ? 'Zwiń pola arkusza' : 'Wypełnij arkusz';
     sheet.dataset.editing = String(open);
     if (open) inputs.forEach(input => { if (input.value) fit(input); });
-  });
+  };
+  toggleFields.addEventListener('click', () => setOpen(toggleFields.getAttribute('aria-expanded') !== 'true'));
   const sheet = el('div', { id: 'worksheet', class: 'implementation-worksheet', 'data-worksheet': '7-steps', 'data-editing': 'false', 'aria-labelledby': 'worksheet-title' },
     el('div', { class: 'worksheet-head' },
       el('h3', { id: 'worksheet-title' }, 'Arkusz wdrożenia: 7 kroków'),
       toggleFields,
       el('button', { class: 'btn worksheet-print', type: 'button', 'data-action': 'print-worksheet', onclick: () => window.print() }, 'Drukuj arkusz'),
+      clearBtn,
     ),
     status,
     el('ol', { class: 'worksheet-steps', id: 'worksheet-steps' }, STEPS.map(s => {
@@ -122,6 +156,10 @@ function worksheet() {
       );
     })),
   );
+  // Saved entries reopen the worksheet, so the reader sees them at once
+  setOpen(hasNotes());
+  setStatus(hasNotes() ? 'restored' : 'empty');
+  clearBtn.hidden = !hasNotes();
   resizer?.observe(sheet);
   return sheet;
 }

@@ -16,6 +16,7 @@ import {
   DORA_PILLARS,
   OBLIGATIONS_NIS2,
 } from '../content/regulacje.js';
+import { renderLawFinder } from '../demos/law-finder.js';
 import { renderNotificationClock } from '../demos/notification-clock.js';
 
 // ─── Constants ────────────────────────────────────────────
@@ -127,6 +128,7 @@ function secCompare(s) {
       ],
     });
   return section({ ...s, block: 'numberedList', tone: 'tint' },
+    renderLawFinder(),
     numberedList(shortCards),
     renderNotificationClock(),
     moreInfo('Porównaj zakres, terminy zgłoszeń, kary i źródła', referenceTable),

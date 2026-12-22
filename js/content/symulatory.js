@@ -310,3 +310,47 @@ export const SOC_WEIGHTS = {
   mssp: { size: -1, budget: -1, coverage: 1.5, sensitivity: -1 },
   hybrid: { size: 0.5, budget: 0, coverage: 1, sensitivity: 0.5 },
 };
+
+// ── Które przepisy sprawdzić najpierw? (2.2) ────────────────────────────────
+// Branże według załączników nr 1 i 2 do ustawy o KSC (Dz.U. 2026 poz. 252)
+// i art. 2 DORA. Bez progów wielkości: odsyłamy do art. 5 ustawy.
+
+export const LAW_SECTORS = [
+  { id: 'essential', group: 'essential', label: 'Energia, transport, zdrowie, woda, infrastruktura cyfrowa', examples: 'energia, transport, ochrona zdrowia, woda pitna i ścieki, infrastruktura cyfrowa, zarządzanie usługami ICT, przestrzeń kosmiczna' },
+  { id: 'important', group: 'important', label: 'Produkcja, żywność, chemia, odpady, poczta', examples: 'wybrane rodzaje produkcji, żywność, chemikalia, odpady, usługi pocztowe, platformy handlowe i wyszukiwarki, badania naukowe' },
+  { id: 'finance', group: 'finance', label: 'Finanse', examples: 'banki, ubezpieczyciele, instytucje płatnicze, firmy inwestycyjne' },
+  { id: 'public', group: 'public', label: 'Administracja publiczna', examples: 'urzędy, samorządy i inne podmioty publiczne' },
+  { id: 'other', group: 'none', label: 'Inna', examples: 'np. handel stacjonarny, gastronomia, usługi dla ludności' },
+];
+
+export const LAW_SIZES = [
+  { value: 'small', label: 'Mikro lub mała' },
+  { value: 'large', label: 'Średnia lub duża' },
+];
+
+export const LAW_STATUS = {
+  check: 'sprawdź najpierw',
+  maybe: 'może dotyczyć',
+  unlikely: 'raczej nie dotyczy',
+};
+
+export const LAW_TEXTS = {
+  ksc: {
+    essential: 'Ta branża jest w załączniku nr 1 do ustawy. Sprawdź w nim rodzaj działalności, a w art. 5 wielkość firmy i wyjątki.',
+    important: 'Ta branża jest w załączniku nr 2 do ustawy. Sprawdź w nim rodzaj działalności, a w art. 5 wielkość firmy i wyjątki.',
+    small: 'Branża jest w załączniku, ale zwykle liczy się też wielkość. Niektóre firmy podlegają ustawie niezależnie od niej, np. dostawcy usług DNS.',
+    public: 'Załączniki wymieniają rodzaje podmiotów publicznych. Tu wielkość zwykle nie decyduje.',
+    finance: 'Banki i infrastruktura rynków finansowych też są w załączniku nr 1. Ryzyko informatyczne i zgłaszanie incydentów reguluje jednak przede wszystkim DORA.',
+    supplier: 'Branży nie ma w załącznikach, ale klient objęty ustawą może wpisać do umowy wymagania bezpieczeństwa.',
+    none: 'Tej branży nie ma w załącznikach. Sprawdź jeszcze wyjątki w art. 5 i to, czy firma nie prowadzi dodatkowej działalności.',
+  },
+  dora: {
+    finance: 'DORA wymienia rodzaje instytucji finansowych w art. 2. Mniejsze podmioty mogą mieć uproszczone zasady albo wyłączenie.',
+    supplier: 'DORA nakłada obowiązki na instytucję finansową, a ta przenosi część wymagań do umów z dostawcami usług ICT (art. 30).',
+    none: 'DORA dotyczy sektora finansowego i jego dostawców usług ICT.',
+  },
+  rodo: {
+    yes: 'RODO obowiązuje niezależnie od branży i wielkości firmy. Naruszenie danych osobowych może wymagać zgłoszenia do UODO.',
+    no: 'Sprawdź to jeszcze raz: dane osobowe to także lista pracowników, adresy e-mail klientów i nagrania z kamer.',
+  },
+};

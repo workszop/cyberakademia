@@ -14,6 +14,7 @@ import {
 } from '../sections.js';
 import { NIST_FUNCTIONS } from '../content/regulacje.js';
 import { CONNECTIONS, RANSOMWARE_CASE, ANTIPATTERNS, MATURITY_LEVELS } from '../content/spiecie.js';
+import { INJECT_CARDS } from '../content/symulatory.js';
 
 // ─── Constants ────────────────────────────────────────────
 
@@ -84,7 +85,18 @@ function caseSection(meta) {
   return section({
     ...meta,
     block: 'caseStudy',
-  }, caseStudy(RANSOMWARE_CASE),
+    intro: 'Jeden atak od pierwszego alarmu do wniosków. Przy każdym etapie widać, kto działa, jaki termin biegnie i które narzędzie pomaga.',
+  }, caseStudy({ ...RANSOMWARE_CASE, stages: RANSOMWARE_CASE.stages.map((s, i) => ({
+    ...s,
+    label: INJECT_CARDS[i].at,
+    situation: INJECT_CARDS[i].text,
+    facts: [
+      { label: 'Kto działa', value: s.who },
+      { label: 'Termin', value: s.deadline },
+      { label: 'Co pomaga', value: s.tools },
+    ],
+  })) }),
+    el('p', {}, 'Chcesz przećwiczyć to z zespołem? ', el('a', { href: '#/organizacja?s=3.7' }, 'Te same komunikaty z pytaniami dla ról są w sekcji 3.7'), '.'),
     el('a', { href: '#/technologia?s=4.7' }, 'Dlaczego reakcja na hali lub w szpitalu może być inna?'));
 }
 

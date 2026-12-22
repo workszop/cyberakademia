@@ -26,7 +26,7 @@ const MODULES = [
     fullTitle: 'Fundamenty cyberbezpieczeństwa',
     layer: 'base',
     icon: 'shield',
-    time: '~20 min',
+    time: { basic: 5, full: 15 },
     lead: 'Gdy firma traci dostęp do plików, praca może stanąć. Co jeszcze może się zdarzyć i jak ocenić skutki?',
     desc: 'Co możemy stracić?',
     sections: [
@@ -44,7 +44,7 @@ const MODULES = [
     fullTitle: 'Przepisy i normy',
     layer: 'reg',
     icon: 'clipboard-list',
-    time: '~20 min',
+    time: { basic: 7, full: 17 },
     lead: 'Sprawdź, które wymagania mogą dotyczyć Twojej firmy i kiedy trzeba zgłosić incydent.',
     desc: 'Które przepisy nas dotyczą?',
     sections: [
@@ -64,7 +64,7 @@ const MODULES = [
     fullTitle: 'Ludzie i podział zadań',
     layer: 'org',
     icon: 'building-2',
-    time: '~30 min',
+    time: { basic: 6, full: 22 },
     lead: 'Alarm pojawia się w środku nocy. Kto go sprawdzi, kto podejmie decyzję i kto poinformuje klientów?',
     desc: 'Kto podejmuje decyzje?',
     sections: [
@@ -86,7 +86,7 @@ const MODULES = [
     fullTitle: 'Jak działają zabezpieczenia',
     layer: 'tech',
     icon: 'cpu',
-    time: '~40 min',
+    time: { basic: 8, full: 28 },
     lead: 'Zobacz, które zabezpieczenia pomagają wykryć problem, które ograniczają szkody, a które pozwalają wrócić do pracy.',
     desc: 'Co dają zabezpieczenia?',
     sections: [
@@ -107,7 +107,7 @@ const MODULES = [
     fullTitle: 'Jak to działa razem',
     layer: 'synth',
     icon: 'layers',
-    time: '~20 min',
+    time: { basic: 8, full: 15 },
     lead: 'Prześledź decyzje zespołu od pierwszego alarmu do przywrócenia pracy. Sprawdź, jak przepisy, ludzie i narzędzia łączą się w praktyce.',
     desc: 'Jak firma reaguje na atak?',
     sections: [
@@ -126,7 +126,7 @@ const MODULES = [
     fullTitle: 'Plan wdrożenia',
     layer: 'synth',
     icon: 'map',
-    time: '~10 min',
+    time: { basic: 3, full: 9 },
     lead: 'Wybierz pierwsze działania. W arkuszu zapisz, kto je wykona, do kiedy i jak sprawdzicie wynik.',
     desc: 'Co zrobimy najpierw?',
     sections: [
@@ -166,6 +166,17 @@ const ROUTE_ALIASES = {
   '#/spiecie': '#/integracja',
   '#/sciezka': '#/plan',
 };
+
+/**
+ * Reading time in minutes (about 180 words a minute): 'basic' is the text visible
+ * on opening the page, 'full' includes every expandable part. Simulators are extra.
+ */
+export function readingTime(mod, { full = false } = {}) {
+  if (!mod.time) return '';
+  return full
+    ? `podstawy ok. ${mod.time.basic} min, ze szczegółami ok. ${mod.time.full} min`
+    : `ok. ${mod.time.basic} min`;
+}
 
 // Modules that count toward reading progress (have sections).
 export const COURSE_MODULES = MODULES.filter(m => m.sections.length > 0);

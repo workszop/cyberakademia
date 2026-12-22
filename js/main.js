@@ -44,7 +44,15 @@ function reveal() {
   document.documentElement.classList.add('app-ready');
 }
 
+/** Resolves once the Satoshi stylesheet is active (its onload in index.html sets media="all") or has failed. */
+function satoshiCssReady() {
+  const link = document.getElementById('satoshi-css');
+  if (!link || link.media === 'all') return Promise.resolve();
+  return new Promise(resolve => ['load', 'error'].forEach(type => link.addEventListener(type, resolve, { once: true })));
+}
+
+// Until the stylesheet is active the browser does not know Satoshi, so load() would resolve at once
 const fontsReady = document.fonts
-  ? Promise.all(BRAND_FONTS.map(f => document.fonts.load(f).catch(() => null)))
+  ? satoshiCssReady().then(() => Promise.all(BRAND_FONTS.map(f => document.fonts.load(f).catch(() => null))))
   : Promise.resolve();
 Promise.race([fontsReady, new Promise(r => setTimeout(r, FONT_WAIT_MS))]).then(reveal);
