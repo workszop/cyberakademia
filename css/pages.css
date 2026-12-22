@@ -10,6 +10,7 @@
 }
 .start-head h1 { font-size: var(--fs-app-h1); line-height: 1.08; letter-spacing: -0.02em; margin: var(--space-2) 0 var(--space-4); }
 .start-head h1 em { font-style: normal; color: var(--layer-reg); }
+.start-head .lead { max-width: none; }
 .lead .t-reg { color: var(--layer-reg); }
 .lead .t-org { color: var(--layer-org); }
 .lead .t-tech { color: var(--layer-tech); }

@@ -600,7 +600,7 @@ export function onRoute({ route, params, module }) {
     if (focusLost) refs.content.focus({ preventScroll: true });
   }
 
-  document.title = module ? `${module.fullTitle} – ${SITE_TITLE}` : SITE_TITLE;
+  document.title = module ? `${module.fullTitle} – ${SITE_TITLE}` : `${SITE_TITLE} – od regulacji do technologii`;
   announce(module ? module.fullTitle : 'Mapa kursu');
 }
 
